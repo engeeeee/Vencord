@@ -23,24 +23,24 @@ import definePlugin from "@utils/types";
 import { Command, SpotifyTrack } from "@vencord/discord-types";
 import { FluxDispatcher, MessageActions, PendingReplyStore, SpotifyStore } from "@webpack/common";
 
-function makeCommand(name: string, formatUrl: (track: SpotifyTrack) => string): Command {
+function makeCommand(name: string, label: string, formatUrl: (track: SpotifyTrack) => string): Command {
     return {
         name,
-        description: `Share your current Spotify ${name} in chat`,
+        description: `在聊天中分享你当前正在收听的 Spotify ${label}`,
         inputType: ApplicationCommandInputType.BUILT_IN,
         options: [OptionalMessageOption],
         execute(options, { channel }) {
             const track = SpotifyStore.getTrack();
             if (!track) {
                 return sendBotMessage(channel.id, {
-                    content: "You're not listening to any music."
+                    content: "你当前没有在听歌。"
                 });
             }
 
             // local tracks have an id of null
             if (track.id == null) {
                 return sendBotMessage(channel.id, {
-                    content: "Failed to find the track on spotify."
+                    content: "在 Spotify 上找不到此歌曲。"
                 });
             }
 
@@ -64,12 +64,12 @@ function makeCommand(name: string, formatUrl: (track: SpotifyTrack) => string): 
 
 export default definePlugin({
     name: "SpotifyShareCommands",
-    description: "Share your current Spotify track, album or artist via slash command (/track, /album, /artist)",
+    description: "通过斜杠命令分享当前 Spotify 歌曲、专辑或艺人（/track、/album、/artist）",
     tags: ["Media", "Commands"],
     authors: [Devs.katlyn],
     commands: [
-        makeCommand("track", track => `https://open.spotify.com/track/${track.id}`),
-        makeCommand("album", track => `https://open.spotify.com/album/${track.album.id}`),
-        makeCommand("artist", track => track.artists[0].external_urls.spotify)
+        makeCommand("track", "歌曲", track => `https://open.spotify.com/track/${track.id}`),
+        makeCommand("album", "专辑", track => `https://open.spotify.com/album/${track.album.id}`),
+        makeCommand("artist", "艺人", track => track.artists[0].external_urls.spotify)
     ]
 });

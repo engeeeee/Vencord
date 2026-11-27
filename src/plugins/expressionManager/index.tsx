@@ -44,17 +44,20 @@ export const logger = new Logger("ExpressionManager");
 export const settings = definePluginSettings({
     editAndDelete: {
         type: OptionType.BOOLEAN,
-        description: 'Add "Edit" and "Delete" options to the expression picker context menu',
+        displayName: "编辑和删除",
+        description: "在表情选择器的右键菜单中添加「编辑」和「删除」选项",
         default: true
     },
     stickerCopyAndOpen: {
         type: OptionType.BOOLEAN,
-        description: 'Add "Copy Sticker Link" and "Open Sticker Link" options to the sticker context menu',
+        displayName: "复制和打开贴纸链接",
+        description: "在贴纸右键菜单中添加「复制贴纸链接」和「打开贴纸链接」选项",
         default: true
     },
     recents: {
         type: OptionType.BOOLEAN,
-        description: 'Add "Remove from Recents" option to the context menu of frequently used expressions',
+        displayName: "从最近使用中移除",
+        description: "在常用表情的右键菜单中添加「从最近使用中移除」选项",
         default: true
     }
 });
@@ -64,7 +67,7 @@ export function buildCloneItem(type: string, action: () => void) {
         <Menu.MenuItem
             id="vc-em-clone"
             key="vc-em-clone"
-            label={`Clone ${type}`}
+            label={`克隆${type}`}
             leadingAccessory={{ type: "icon", icon: PlusIcon }}
             action={action}
         />
@@ -99,7 +102,7 @@ function buildManageExpressionItems(id: string, type: string) {
             <Menu.MenuItem
                 key="vc-em-edit"
                 id="vc-em-edit"
-                label={`Edit ${expressionName}`}
+                label={`编辑${expressionName}`}
                 leadingAccessory={{ type: "icon", icon: PencilIcon }}
                 action={() => {
                     if (type === "sticker") {
@@ -112,22 +115,22 @@ function buildManageExpressionItems(id: string, type: string) {
             <Menu.MenuItem
                 key="vc-em-delete"
                 id="vc-em-delete"
-                label={`Delete ${expressionName}`}
+                label={`删除${expressionName}`}
                 leadingAccessory={{ type: "icon", icon: DeleteIcon }}
                 color="danger"
                 action={() => {
                     confirmAction({
-                        title: `Delete ${expression.name}`,
-                        subtitle: `Are you sure you want to delete this ${type}?`,
-                        confirmText: "Delete",
+                        title: `删除 ${expression.name}`,
+                        subtitle: `确定要删除此${type}吗？`,
+                        confirmText: "删除",
                         async onConfirm() {
                             const url = type === "emoji"
                                 ? Constants.Endpoints.GUILD_EMOJI(guild.id, id)
                                 : Constants.Endpoints.GUILD_STICKER(guild.id, id);
 
                             await RestAPI.del(url).then(
-                                () => showToast({ text: `${expressionName} deleted successfully.`, variant: "success" }),
-                                () => showToast({ text: `Failed to delete ${expressionName}`, variant: "critical" })
+                                () => showToast({ text: `已删除${expressionName}。`, variant: "success" }),
+                                () => showToast({ text: `无法删除${expressionName}`, variant: "critical" })
                             );
                         }
                     });
@@ -182,7 +185,7 @@ function buildRemoveFrecentItem({ type, id, name }: Record<"type" | "id" | "name
         <Menu.MenuItem
             id="vc-em-remove-frecent"
             key="vc-em-remove-frecent"
-            label="Remove From Recents"
+            label="从最近使用中移除"
             leadingAccessory={{ type: "icon", icon: HistoryIcon }}
             action={async e => {
                 const onConfirm = () => {
@@ -196,9 +199,9 @@ function buildRemoveFrecentItem({ type, id, name }: Record<"type" | "id" | "name
                 // The confirm modal closes the reaction popup, so skip confirmation
                 const confirmed = e.shiftKey || isReaction ||
                     await confirmAction({
-                        title: "Remove From Recents",
-                        subtitle: `This will reset all usage history for this ${type} and cannot be undone. Are you sure?`,
-                        confirmText: "Do it"
+                        title: "从最近使用中移除",
+                        subtitle: `这会清除该${type}的全部使用记录，且无法撤销。确定要继续吗？`,
+                        confirmText: "确认移除"
                     });
 
                 if (confirmed) onConfirm();
@@ -320,7 +323,7 @@ const patchMessageContextMenu: NavContextMenuPatchCallback = (children, props: R
             <Menu.MenuItem
                 key="vc-em-upload-as-emoji"
                 id="vc-em-upload-as-emoji"
-                label="Upload as Emoji"
+                label="上传为表情"
                 leadingAccessory={{ type: "icon", icon: PlusIcon }}
                 action={() => openEmojiUploadModal(mediaItem.url)}
             />
@@ -347,7 +350,7 @@ const patchForumTagContextMenu: NavContextMenuPatchCallback = (children, { tag }
 migratePluginSettings("ExpressionManager", "ExpressionCloner", "EmoteCloner");
 export default definePlugin({
     name: "ExpressionManager",
-    description: "Clone Emotes & Stickers. Adds context menu options to quickly clone, edit, or delete them. Also adds Copy & Save options for stickers",
+    description: "克隆表情和贴纸。在右键菜单中添加快速克隆、编辑和删除选项，也可复制和保存贴纸",
     tags: ["Emotes", "Servers"],
     searchTerms: ["StickerCloner", "ExpressionCloner", "EmoteCloner", "EmojiCloner"],
     authors: [Devs.Ven, Devs.Nuckyz, Devs.scattagain, Devs.sadan],

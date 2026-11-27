@@ -53,13 +53,13 @@ function ThemesTab() {
                     className="vc-settings-tab-bar-item"
                     id={ThemeTab.LOCAL}
                 >
-                    Local Themes
+                    本地主题
                 </TabBar.Item>
                 <TabBar.Item
                     className="vc-settings-tab-bar-item"
                     id={ThemeTab.ONLINE}
                 >
-                    Online Themes
+                    在线主题
                 </TabBar.Item>
             </TabBar>
 
@@ -67,10 +67,9 @@ function ThemesTab() {
                 <CspErrorCard />
 
                 <Card variant="warning">
-                    <Heading className={Margins.bottom8}>Theme Performance</Heading>
+                    <Heading className={Margins.bottom8}>主题性能</Heading>
                     <Paragraph>
-                        Themes and custom CSS have the potential to cause major lag! If you experience performance issues, try
-                        disabling your themes and CSS to see if they're the cause. The most common cause of lag is the <code>:has()</code> operator.
+                        主题和自定义 CSS 可能造成严重卡顿。如果遇到性能问题，请尝试禁用主题和 CSS 以排查原因。最常见的卡顿原因是 <code>:has()</code> 选择器。
                     </Paragraph>
                 </Card>
 
@@ -85,10 +84,10 @@ function UserscriptThemesTab() {
     return (
         <SettingsTab>
             <Card variant="danger">
-                <Heading className={Margins.bottom8}>Themes are not supported on the Userscript!</Heading>
+                <Heading className={Margins.bottom8}>用户脚本不支持主题</Heading>
 
                 <Paragraph>
-                    You can instead install themes with the <Link href={getStylusWebStoreUrl()}>Stylus extension</Link>!
+                    你可以改用 <Link href={getStylusWebStoreUrl()}>Stylus 扩展安装主题</Link>!
                 </Paragraph>
             </Card>
         </SettingsTab>
@@ -96,5 +95,5 @@ function UserscriptThemesTab() {
 }
 
 export default IS_USERSCRIPT
-    ? wrapTab(UserscriptThemesTab, "Themes")
-    : wrapTab(ThemesTab, "Themes");
+    ? wrapTab(UserscriptThemesTab, "主题")
+    : wrapTab(ThemesTab, "主题");

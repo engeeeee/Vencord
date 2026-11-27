@@ -59,7 +59,7 @@ function restore({ channelId, guildId }: PreviousChannel) {
 
 export default definePlugin({
     name: "KeepCurrentChannel",
-    description: "Attempt to navigate to the channel you were in before switching accounts or loading Discord.",
+    description: "切换账号或加载 Discord 后，尝试返回之前所在的频道。",
     tags: ["Utility", "Organisation"],
     authors: [Devs.Nuckyz],
 

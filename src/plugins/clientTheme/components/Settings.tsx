@@ -69,8 +69,8 @@ export function ThemeSettingsComponent() {
         <div className={cl("settings")}>
             <div className={cl("container")}>
                 <div className={cl("settings-labels")}>
-                    <Heading className={Margins.bottom8}>Theme Color</Heading>
-                    <Paragraph>Add a color to your Discord client theme</Paragraph>
+                    <Heading className={Margins.bottom8}>主题颜色</Heading>
+                    <Paragraph>为你的 Discord 客户端主题添加颜色</Paragraph>
                 </div>
                 <ColorPicker
                     color={parseInt(settings.store.color, 16)}
@@ -81,14 +81,14 @@ export function ThemeSettingsComponent() {
             </div>
             {(contrastWarning || nitroThemeEnabled) && (<>
                 <ErrorCard className={Margins.top8}>
-                    <Heading className={Margins.bottom8}>Your theme won't look good!</Heading>
+                    <Heading className={Margins.bottom8}>颜色对比度过低</Heading>
 
-                    {contrastWarning && <Paragraph>{">"} Selected color won't contrast well with text</Paragraph>}
-                    {nitroThemeEnabled && <Paragraph>{">"} Nitro themes aren't supported</Paragraph>}
+                    {contrastWarning && <Paragraph>{">"} 选中的颜色与文字颜色的对比度不足</Paragraph>}
+                    {nitroThemeEnabled && <Paragraph>{">"} 不支持 Nitro 主题</Paragraph>}
 
                     <div className={cl("buttons-container")}>
-                        {(contrastWarning && fixableContrast) && <Button onClick={() => setDiscordTheme(oppositeTheme)} variant="dangerPrimary">Switch to {oppositeTheme} mode</Button>}
-                        {(nitroThemeEnabled) && <Button onClick={() => setDiscordTheme(currentTheme)} variant="dangerPrimary">Disable Nitro Theme</Button>}
+                        {(contrastWarning && fixableContrast) && <Button onClick={() => setDiscordTheme(oppositeTheme)} variant="dangerPrimary">切换到{isLightTheme ? "深色" : "浅色"}模式</Button>}
+                        {(nitroThemeEnabled) && <Button onClick={() => setDiscordTheme(currentTheme)} variant="dangerPrimary">禁用 Nitro 主题</Button>}
                     </div>
                 </ErrorCard>
             </>)}
@@ -99,7 +99,7 @@ export function ThemeSettingsComponent() {
 export function ResetThemeColorComponent() {
     return (
         <Button onClick={() => onPickColor(0x313338)}>
-            Reset Theme Color
+            重置主题颜色
         </Button>
     );
 }

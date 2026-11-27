@@ -79,7 +79,8 @@ function setActivity(activity: Activity | null) {
 
 export const settings = definePluginSettings({
     scrobblerBackend: {
-        description: "The scrobbler backend to use.",
+        displayName: "音乐记录服务",
+        description: "选择要使用的音乐收听记录服务。",
         type: OptionType.SELECT,
         options: [
             {
@@ -92,139 +93,152 @@ export const settings = definePluginSettings({
                 "value": "listenbrainz"
             },
             {
-                "label": "ListenBrainz Compatible (self-hosted)",
+                "label": "兼容 ListenBrainz（自行托管）",
                 "value": "listenbrainz-compatible"
             }
         ] as const
     },
     instanceBaseURL: {
-        description: "The base url of your ListenBrainz instance.",
+        displayName: "实例基础地址",
+        description: "你的 ListenBrainz 实例的基础地址。",
         type: OptionType.STRING,
         placeholder: "https://example.org",
         onChange: invalidateListenBrainzCache
     },
     instanceAPIBaseUrl: {
-        description: "The base url of your ListenBrainz API.",
+        displayName: "API 基础地址",
+        description: "你的 ListenBrainz API 的基础地址。",
         type: OptionType.STRING,
         placeholder: "https://api.example.org",
         onChange: invalidateListenBrainzCache
     },
     apiKey: {
-        displayName: "API Key",
-        description: "Last.fm API key. Not required but highly recommended to avoid rate limiting with our shared key",
+        displayName: "API 密钥",
+        description: "Last.fm 的 API 密钥。此项可选，建议自行配置以免受到公共密钥的频率限制",
         type: OptionType.STRING,
     },
     username: {
-        description: "Username",
+        displayName: "用户名",
+        description: "音乐服务用户名",
         type: OptionType.STRING,
     },
     shareUsername: {
-        description: "Show link to scrobbler profile",
+        displayName: "共享个人资料",
+        description: "显示音乐记录服务个人资料的链接",
         type: OptionType.BOOLEAN,
         default: false,
     },
     clickableLinks: {
-        description: "Make track, artist and album names clickable links",
+        displayName: "可点击链接",
+        description: "让歌曲、艺人和专辑名称显示为可点击的链接",
         type: OptionType.BOOLEAN,
         default: true,
     },
     hideWithSpotify: {
-        description: "Hide presence if Spotify is running",
+        displayName: "Spotify 运行时隐藏",
+        description: "Spotify 正在运行时隐藏此活动状态",
         type: OptionType.BOOLEAN,
         default: true,
     },
     hideWithActivity: {
-        description: "Hide presence if you have any other presence",
+        displayName: "显示其他活动时隐藏",
+        description: "已有其他活动状态时隐藏此活动状态",
         type: OptionType.BOOLEAN,
         default: false,
     },
     statusName: {
-        description: "Custom status text. You can use the following variables: {artist} | {album} | {title}",
+        displayName: "自定义状态文字",
+        description: "自定义状态文字。可使用变量：{artist}、{album} 和 {title}",
         type: OptionType.STRING,
         default: "some music",
     },
     statusDisplayType: {
-        description: "Show the track / artist name in the member list",
+        displayName: "状态显示内容",
+        description: "选择是否在成员列表中显示歌曲或艺人名称",
         type: OptionType.SELECT,
         options: [
             {
-                label: "Don't show (shows generic listening message)",
+                label: "不显示（仅显示通用收听提示）",
                 value: "off"
             },
             {
-                label: "Show artist name",
+                label: "显示艺人名称",
                 value: "artist",
                 default: true
             },
             {
-                label: "Show track name",
+                label: "显示歌曲名称",
                 value: "track"
             }
         ]
     },
     nameFormat: {
-        description: "Show name of song and artist in status name",
+        displayName: "状态名称格式",
+        description: "选择歌曲名和艺人名在状态中的显示方式",
         type: OptionType.SELECT,
         options: [
             {
-                label: "Use custom status name",
+                label: "使用自定义状态名称",
                 value: NameFormat.StatusName,
                 default: true
             },
             {
-                label: "Use music service name (falls back to custom status text)",
+                label: "使用音乐服务名称（不可用时使用自定义状态文字）",
                 value: NameFormat.ServiceName
             },
             {
-                label: "Use format 'artist - song'",
+                label: "使用「艺人 - 歌曲」格式",
                 value: NameFormat.ArtistFirst
             },
             {
-                label: "Use format 'song - artist'",
+                label: "使用「歌曲 - 艺人」格式",
                 value: NameFormat.SongFirst
             },
             {
-                label: "Use artist name only",
+                label: "仅显示艺人名称",
                 value: NameFormat.ArtistOnly
             },
             {
-                label: "Use song name only",
+                label: "仅显示歌曲名称",
                 value: NameFormat.SongOnly
             },
             {
-                label: "Use album name (falls back to custom status text if song has no album)",
+                label: "使用专辑名称（歌曲没有专辑时使用自定义状态文字）",
                 value: NameFormat.AlbumName
             }
         ],
     },
     useListeningStatus: {
-        description: 'Show "Listening to" status instead of "Playing"',
+        displayName: "显示为收听活动",
+        description: "显示「正在听」，而非「正在玩」",
         type: OptionType.BOOLEAN,
         default: false,
     },
     missingArt: {
-        description: "When album or album art is missing",
+        displayName: "缺少专辑封面时",
+        description: "没有专辑或专辑封面时的显示方式",
         type: OptionType.SELECT,
         options: [
             {
-                label: "Use large scrobbler logo",
+                label: "使用较大的音乐服务徽标",
                 value: "logo",
                 default: true
             },
             {
-                label: "Use generic placeholder",
+                label: "使用通用占位图",
                 value: "placeholder"
             }
         ],
     },
     showLogo: {
-        displayName: "Show Scrobbler Logo",
-        description: "Show the scrobbler service logo by the album cover",
+        displayName: "显示音乐服务徽标",
+        description: "在专辑封面旁显示音乐记录服务的徽标",
         type: OptionType.BOOLEAN,
         default: true,
     },
     showAlbumCover: {
-        description: "Show album cover. Disabling this will display a placeholder. Useful if your music has inappropriate art",
+        displayName: "显示专辑封面",
+        description: "关闭后将显示占位图，适合隐藏不宜显示的封面",
         type: OptionType.BOOLEAN,
         default: true,
     }
@@ -249,16 +263,16 @@ function CustomInstanceAboutComponent() {
     if (!instanceAPIBaseUrl || !instanceBaseURL)
         return (
             <Card variant="danger">
-                <Heading className={Margins.bottom8}>Invalid ListenBrainz compatible instance</Heading>
-                <Paragraph>Provide both the <b>API Base URL</b> and the <b>Instance Base URL</b> for your custom ListenBrainz instance or switch back to ListenBrainz/Last.FM</Paragraph>
+                <Heading className={Margins.bottom8}>兼容 ListenBrainz 的实例无效</Heading>
+                <Paragraph>请提供 <b>API 基础地址</b> 和 <b>实例基础地址</b> 以使用自定义 ListenBrainz 实例，或切换回 ListenBrainz 或 Last.fm。</Paragraph>
             </Card>
         );
 
     if (!cspAllowed)
         return (
             <Card variant="warning">
-                <Heading className={Margins.bottom8}>Allow Vencord to connect to ListenBrainz instance</Heading>
-                <Paragraph>To use your custom ListenBrainz instance, you must first allow Vencord to connect to it.</Paragraph>
+                <Heading className={Margins.bottom8}>允许 Vencord 连接 ListenBrainz 实例</Heading>
+                <Paragraph>要使用自定义 ListenBrainz 实例，请先允许 Vencord 与其连接。</Paragraph>
                 <Button
                     size="small"
                     className={Margins.top8}
@@ -272,7 +286,7 @@ function CustomInstanceAboutComponent() {
                         promptToRestart("relaunch");
                     }}
                 >
-                    Allow Instance
+                    允许连接
                 </Button>
             </Card>
         );
@@ -284,7 +298,7 @@ migratePluginSettings("MusicRichPresence", "LastFMRichPresence");
 migratePluginSetting("MusicRichPresence", "showLastFmLogo", "showLogo");
 export default definePlugin({
     name: "MusicRichPresence",
-    description: "Rich Presence for Last.FM/Listenbrainz",
+    description: "为 Last.fm 和 ListenBrainz 提供丰富状态",
     tags: ["Activity", "Media"],
     searchTerms: ["lastfm", "LastFMRichPresence"],
     authors: [Devs.Rini, Devs.Ven, Devs.angelcube, Devs.RuiNtD, Devs.blahajZip, Devs.archeruwu],
@@ -296,9 +310,9 @@ export default definePlugin({
             return (
                 <Card>
                     <Heading tag="h4" className={Margins.bottom20}>Last.FM</Heading>
-                    <Heading className={Margins.bottom8}>How to create an API key</Heading>
-                    <Paragraph>Set <strong>Application name</strong> and <strong>Application description</strong> to anything and leave the rest blank.</Paragraph>
-                    <LinkButton size="small" href="https://www.last.fm/api/account/create" className={Margins.top8}>Create API Key</LinkButton>
+                    <Heading className={Margins.bottom8}>如何创建 API 密钥</Heading>
+                    <Paragraph>任意填写 <strong>Application name（应用名称）</strong> 和 <strong>Application description（应用描述）</strong> ，其余项目留空。</Paragraph>
+                    <LinkButton size="small" href="https://www.last.fm/api/account/create" className={Margins.top8}>创建 API 密钥</LinkButton>
                 </Card>
             );
 
@@ -372,7 +386,7 @@ export default definePlugin({
 
         if (settings.store.shareUsername) {
             buttons.push({
-                label: `${scrobbler.name} Profile`,
+                label: `${scrobbler.name} 个人资料`,
                 url: scrobbler.getUserURL(settings.store.username!)
             });
         }

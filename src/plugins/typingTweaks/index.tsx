@@ -37,17 +37,20 @@ const settings = definePluginSettings({
     showAvatars: {
         type: OptionType.BOOLEAN,
         default: true,
-        description: "Show avatars in the typing indicator"
+        displayName: "显示头像",
+        description: "在输入状态中显示头像"
     },
     showRoleColors: {
         type: OptionType.BOOLEAN,
         default: true,
-        description: "Show role colors in the typing indicator"
+        displayName: "显示身份组颜色",
+        description: "在输入状态中显示身份组颜色"
     },
     alternativeFormatting: {
         type: OptionType.BOOLEAN,
         default: true,
-        description: "Show a more useful message when several users are typing"
+        displayName: "改进多人输入提示",
+        description: "多人同时输入时显示更具体的提示"
     }
 });
 
@@ -60,7 +63,7 @@ export const buildSeveralUsers = ErrorBoundary.wrap(function buildSeveralUsers({
                     {", "}
                 </React.Fragment>
             ))}
-            and {count} others are typing...
+            和另外 {count} 人正在输入…
         </>
     );
 }, { noop: true });
@@ -101,7 +104,7 @@ const TypingUser = ErrorBoundary.wrap(function TypingUser({ user, guildId }: Typ
 
 export default definePlugin({
     name: "TypingTweaks",
-    description: "Show avatars and role colours in the typing indicator",
+    description: "在输入状态中显示头像和身份组颜色",
     tags: ["Appearance", "Customisation"],
     authors: [Devs.zt, Devs.sadan],
     settings,

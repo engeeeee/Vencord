@@ -26,7 +26,7 @@ export interface AvatarDecoration {
 
 export default definePlugin({
     name: "Decor",
-    description: "Create and use your own custom avatar decorations, or pick your favorite from the presets.",
+    description: "制作并使用自己的头像装饰，或从预设中挑选喜欢的装饰。",
     tags: ["Appearance", "Customisation"],
     authors: [Devs.FieryFlames],
     patches: [

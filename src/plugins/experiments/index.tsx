@@ -34,7 +34,7 @@ const altKey = IS_MAC ? "opt" : "alt";
 
 export default definePlugin({
     name: "Experiments",
-    description: "Enable Access to Experiments & other dev-only features in Discord!",
+    description: "在 Discord 中启用实验功能和其他仅限开发者使用的功能",
     tags: ["Developers", "Utility"],
     authors: [
         Devs.Megu,
@@ -121,7 +121,7 @@ export default definePlugin({
     settingsAboutComponent: () => {
         return (
             <Paragraph size="md">
-                Tip: You can open Discord's DevTools via {" "}
+                提示：可通过以下快捷键打开 Discord 的开发者工具： {" "}
                 <div className={KbdStyles.combo} style={{ display: "inline-flex" }}>
                     <kbd className={KbdStyles.key}>{modKey}</kbd>{" "}
                     <kbd className={KbdStyles.key}>{altKey}</kbd>{" "}
@@ -134,20 +134,18 @@ export default definePlugin({
     WarningCard: ErrorBoundary.wrap(() => (
         <ErrorCard id="vc-experiments-warning-card" className={Margins.bottom16}>
             <Flex flexDirection="column" gap={8}>
-                <Heading tag="h3">Hold on!!</Heading>
+                <Heading tag="h3">请稍等</Heading>
 
                 <Paragraph>
-                    Experiments are unreleased Discord features. They might not work, or even break your client or get your account disabled.
+                    实验功能是 Discord 尚未发布的功能。它们可能无法使用，也可能导致客户端异常或账号被停用。
                 </Paragraph>
 
                 <Paragraph>
-                    Only use experiments if you know what you're doing. Vencord is not responsible for any damage caused by enabling experiments.
-
-                    If you don't know what an experiment does, ignore it. Do not ask us what experiments do either, we probably don't know.
+                    请仅在了解影响的情况下使用实验功能。Vencord 不对由此造成的损失负责。如果不了解某项实验功能的用途，请保留默认状态。我们可能也不清楚它的用途，请勿就此询问我们。
                 </Paragraph>
 
                 <Paragraph>
-                    <b>You cannot use server-side features like checking the "Send to Client" box.</b>
+                    <b>你无法使用服务端功能，例如勾选「Send to Client」。</b>
                 </Paragraph>
             </Flex>
         </ErrorCard>

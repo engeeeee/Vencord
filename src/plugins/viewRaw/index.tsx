@@ -98,33 +98,43 @@ function cleanMessage(msg: Message) {
     return msg;
 }
 
-function openViewRawModal(data: object, type: string, msgContent?: string) {
+const DataTypeLabels = {
+    Guild: "服务器",
+    Role: "身份组",
+    User: "用户",
+    Channel: "频道",
+    Message: "消息",
+    Profile: "个人资料"
+} as const;
+
+function openViewRawModal(data: object, type: keyof typeof DataTypeLabels, msgContent?: string) {
+    const label = DataTypeLabels[type];
     const json = JSON.stringify(sortObject(data), null, 4);
 
     openModal(props => (
         <ErrorBoundary>
             <Modal
                 {...props}
-                title={`Raw ${type} Data`}
+                title={`${label}原始数据`}
                 size="xl"
                 actions={[
                     {
-                        text: `Copy ${type} Data`,
+                        text: `复制${label}数据`,
                         variant: "secondary",
-                        onClick: () => copyWithToast(json, `${type} data copied to clipboard!`)
+                        onClick: () => copyWithToast(json, `已将${label}数据复制到剪贴板`)
                     },
                     msgContent && {
-                        text: "Copy Raw Content",
+                        text: "复制原始内容",
                         variant: "secondary",
-                        onClick: () => copyWithToast(msgContent, "Content copied to clipboard!")
+                        onClick: () => copyWithToast(msgContent, "已复制内容到剪贴板")
                     }
                 ].filter(isTruthy)}
             >
                 {!!msgContent && (
                     <>
-                        <Heading className={Margins.bottom8}>Message Content</Heading>
+                        <Heading className={Margins.bottom8}>消息内容</Heading>
                         <CodeBlock className="vc-viewRaw-codeBlock" content={msgContent} lang="" />
-                        <Heading className={classes(Margins.top16, Margins.bottom8)}>Message Data</Heading>
+                        <Heading className={classes(Margins.top16, Margins.bottom8)}>消息数据</Heading>
                     </>
                 )}
                 <CodeBlock className="vc-viewRaw-codeBlock" content={json} lang="json" />
@@ -137,37 +147,41 @@ const openViewRawModalMessage = (msg: Message) => openViewRawModal(cleanMessage(
 
 const copyMessage = (msg: Message) => {
     const message = msg.messageSnapshots?.[0]?.message ?? msg;
-    if (!message.content) return showToast({ text: "Can't copy empty message.", variant: "critical" });
+    if (!message.content) return showToast({ text: "无法复制空消息。", variant: "critical" });
     copyWithToast(message.content);
 };
 
 const settings = definePluginSettings({
     clickMethod: {
-        description: "Change the button to view the raw content/data of any message.",
+        displayName: "点击方式",
+        description: "选择如何查看消息的原始内容或数据。",
         type: OptionType.SELECT,
         options: [
-            { label: "Left Click to view the raw content.", value: "Left", default: true },
-            { label: "Right click to view the raw content.", value: "Right" }
+            { label: "左键点击查看原始内容。", value: "Left", default: true },
+            { label: "右键点击查看原始内容。", value: "Right" }
         ]
     },
     messageContextMenu: {
-        description: "Show in message context menu",
+        displayName: "消息右键菜单",
+        description: "在消息右键菜单中显示",
         type: OptionType.BOOLEAN,
         default: false
     },
     sortKeys: {
-        description: "Alphabetically sort the keys of the raw data.",
+        displayName: "键名排序",
+        description: "按字母顺序排列原始数据的键名。",
         type: OptionType.BOOLEAN,
         default: true
     },
     stripSensitiveData: {
-        description: "Remove sensitive data from the raw data, such as your email and phone number.",
+        displayName: "移除敏感数据",
+        description: "从原始数据中移除电子邮箱和电话号码等敏感数据。",
         type: OptionType.BOOLEAN,
         default: true
     }
 });
 
-function MakeContextCallback(name: "Guild" | "Role" | "User" | "Channel" | "Message" | "Profile", getData?: (props: any) => any): NavContextMenuPatchCallback {
+function MakeContextCallback(name: keyof typeof DataTypeLabels, getData?: (props: any) => any): NavContextMenuPatchCallback {
     return (children, props) => {
         const value = getData ? getData(props) : props[name.toLowerCase()];
         if (!value) return;
@@ -188,7 +202,7 @@ function MakeContextCallback(name: "Guild" | "Role" | "User" | "Channel" | "Mess
         (devContainer ?? children).splice(-1, 0,
             <Menu.MenuItem
                 id={id}
-                label="View Raw"
+                label="查看原始数据"
                 action={action}
                 icon={CopyRawIcon}
                 leadingAccessory={{ type: "icon", icon: CopyRawIcon }}
@@ -207,7 +221,7 @@ const devContextCallback: NavContextMenuPatchCallback = (children, { id }: { id:
     children.push(
         <Menu.MenuItem
             id={"vc-view-role-raw"}
-            label="View Raw"
+            label="查看原始数据"
             action={() => openViewRawModal(role, "Role")}
             icon={CopyRawIcon}
             leadingAccessory={{ type: "icon", icon: CopyRawIcon }}
@@ -217,7 +231,7 @@ const devContextCallback: NavContextMenuPatchCallback = (children, { id }: { id:
 
 export default definePlugin({
     name: "ViewRaw",
-    description: "Copy and view the raw content/data of any message, channel or guild",
+    description: "复制和查看任意消息、频道或服务器的原始内容及数据",
     tags: ["Chat", "Developers"],
     authors: [Devs.KingFish, Devs.Ven, Devs.rad, Devs.ImLvna],
     settings,
@@ -256,8 +270,8 @@ export default definePlugin({
             };
 
             const label = settings.store.clickMethod === "Right"
-                ? "Copy Raw (Left Click) / View Raw (Right Click)"
-                : "View Raw (Left Click) / Copy Raw (Right Click)";
+                ? "左键复制原始数据 / 右键查看原始数据"
+                : "左键查看原始数据 / 右键复制原始数据";
 
             return {
                 label,

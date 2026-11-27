@@ -36,29 +36,33 @@ const focusChanged = () => !WindowStore.isFocused() && (isDeletePressed = false)
 const settings = definePluginSettings({
     enableDeleteOnClick: {
         type: OptionType.BOOLEAN,
-        description: "Enable delete on click while holding backspace",
+        displayName: "启用点击删除",
+        description: "按住退格键并点击可删除消息",
         default: true
     },
     enableDoubleClickToEdit: {
         type: OptionType.BOOLEAN,
-        description: "Enable double click to edit",
+        displayName: "启用双击编辑",
+        description: "双击消息可编辑",
         default: true
     },
     enableDoubleClickToReply: {
         type: OptionType.BOOLEAN,
-        description: "Enable double click to reply",
+        displayName: "启用双击回复",
+        description: "双击消息可回复",
         default: true
     },
     requireModifier: {
         type: OptionType.BOOLEAN,
-        description: "Only do double click actions when shift/ctrl is held",
+        displayName: "需要修饰键",
+        description: "仅在按住 Shift 或 Ctrl 时执行双击操作",
         default: false
     }
 });
 
 export default definePlugin({
     name: "MessageClickActions",
-    description: "Hold Backspace and click to delete, double click to edit/reply",
+    description: "按住退格键并点击可删除，双击可编辑或回复消息",
     tags: ["Chat", "Shortcuts"],
     authors: [Devs.Ven],
 

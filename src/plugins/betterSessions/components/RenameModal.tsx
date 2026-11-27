@@ -44,22 +44,22 @@ export function RenameModal({ props, session, state }: { props: RenderModalProps
     return (
         <Modal
             {...props}
-            title="Rename"
+            title="重命名"
             actions={[
                 {
-                    text: "Cancel",
+                    text: "取消",
                     variant: "secondary",
                     onClick: () => props.onClose()
                 },
                 {
-                    text: "Save",
+                    text: "保存",
                     variant: "primary",
                     onClick: onSaveClick
                 }
             ]}
         >
             <div>
-                <Heading className={Margins.bottom8}>New device name</Heading>
+                <Heading className={Margins.bottom8}>新的设备名称</Heading>
                 <TextInput
                     style={{ marginBottom: "10px" }}
                     placeholder={getDefaultName(session.client_info)}
@@ -78,7 +78,7 @@ export function RenameModal({ props, session, state }: { props: RenderModalProps
                     }}
                     onClick={() => setValue("")}
                 >
-                    Reset Name
+                    重置名称
                 </TextButton>
             </div>
         </Modal>

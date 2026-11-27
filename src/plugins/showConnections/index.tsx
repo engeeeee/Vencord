@@ -47,18 +47,20 @@ const getSpacingPx = (spacing: Spacing | undefined) => (spacing ?? Spacing.COMPA
 const settings = definePluginSettings({
     iconSize: {
         type: OptionType.NUMBER,
-        description: "Icon size (px)",
+        displayName: "图标大小",
+        description: "图标大小（像素）",
         default: 32,
         min: 1
     },
     iconSpacing: {
         type: OptionType.SELECT,
-        description: "Icon margin",
+        displayName: "图标间距",
+        description: "图标外边距",
         default: Spacing.COZY,
         options: [
-            { label: "Compact", value: Spacing.COMPACT },
-            { label: "Cozy", value: Spacing.COZY }, // US Spelling :/
-            { label: "Roomy", value: Spacing.ROOMY }
+            { label: "紧凑", value: Spacing.COMPACT },
+            { label: "适中", value: Spacing.COZY }, // US Spelling :/
+            { label: "宽松", value: Spacing.ROOMY }
         ]
     }
 });
@@ -155,7 +157,7 @@ function CompactConnectionComponent({ connection, theme }: { connection: Connect
 
 export default definePlugin({
     name: "ShowConnections",
-    description: "Show connected accounts in user popouts and the DM sidebar",
+    description: "在用户资料弹窗和私信侧边栏中显示已关联的账号",
     tags: ["Friends", "Appearance"],
     authors: [Devs.TheKodeToad],
     settings,

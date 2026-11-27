@@ -58,7 +58,7 @@ if (!IS_VANILLA) {
                 const { submenu } = template[0];
                 if (Array.isArray(submenu)) {
                     submenu.push({
-                        label: "Quit (Hidden)",
+                        label: "退出（隐藏）",
                         visible: false,
                         acceleratorWorksWhenHidden: true,
                         accelerator: "Control+Q",

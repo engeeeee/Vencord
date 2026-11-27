@@ -23,7 +23,7 @@ import definePlugin from "@utils/types";
 
 export default definePlugin({
     name: "PlainFolderIcon",
-    description: "Dont show the small guild icons in folders",
+    description: "隐藏文件夹中的小型服务器图标",
     tags: ["Appearance", "Customisation"],
     authors: [Devs.botato],
 

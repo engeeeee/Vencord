@@ -26,11 +26,11 @@ export async function checkCloudUrlCsp() {
         return true;
     }
 
-    const res = await VencordNative.csp.requestAddOverride(Settings.cloud.url, ["connect-src"], "Cloud Sync");
+    const res = await VencordNative.csp.requestAddOverride(Settings.cloud.url, ["connect-src"], "云端同步");
     if (res === "ok") {
         promptToRestart("relaunch", {
-            title: "Cloud Integration enabled",
-            subtitle: `${host} has been added to the whitelist. Please restart the app for the changes to take effect.`
+            title: "已启用云端集成",
+            subtitle: `已将 ${host} 加入允许列表。请重启应用以使更改生效。`
         });
     }
     return false;
@@ -93,8 +93,8 @@ export async function authorizeCloud() {
         var { clientId, redirectUri } = await oauthConfiguration.json();
     } catch {
         showNotification({
-            title: "Cloud Integration",
-            body: "Setup failed (couldn't retrieve OAuth configuration)."
+            title: "云端集成",
+            body: "设置失败，无法获取 OAuth 配置。"
         });
         Settings.cloud.authenticated = false;
         return;
@@ -123,22 +123,22 @@ export async function authorizeCloud() {
                     logger.info("Authorized with secret");
                     await setAuthorization(secret);
                     showNotification({
-                        title: "Cloud Integration",
-                        body: "Cloud integrations enabled!"
+                        title: "云端集成",
+                        body: "已启用云端集成。"
                     });
                     Settings.cloud.authenticated = true;
                 } else {
                     showNotification({
-                        title: "Cloud Integration",
-                        body: "Setup failed (no secret returned?)."
+                        title: "云端集成",
+                        body: "设置失败，未收到密钥。"
                     });
                     Settings.cloud.authenticated = false;
                 }
             } catch (e: any) {
                 logger.error("Failed to authorize", e);
                 showNotification({
-                    title: "Cloud Integration",
-                    body: `Setup failed (${e.toString()}).`
+                    title: "云端集成",
+                    body: `设置失败（${e.toString()}）。`
                 });
                 Settings.cloud.authenticated = false;
             }

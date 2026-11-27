@@ -28,7 +28,8 @@ let lastState = false;
 const settings = definePluginSettings({
     persistState: {
         type: OptionType.BOOLEAN,
-        description: "Whether to persist the state of the silent message toggle when changing channels",
+        displayName: "保留开关状态",
+        description: "切换频道时是否保留静默消息开关状态",
         default: false,
         onChange(newValue: boolean) {
             if (newValue === false) lastState = false;
@@ -36,7 +37,8 @@ const settings = definePluginSettings({
     },
     autoDisable: {
         type: OptionType.BOOLEAN,
-        description: "Automatically disable the silent message toggle again after sending one",
+        displayName: "发送后自动关闭",
+        description: "发送一条静默消息后自动关闭静默开关",
         default: true
     }
 });
@@ -92,7 +94,7 @@ const SilentMessageToggle: ChatBarButtonFactory = ({ isMainChat }) => {
 
     return (
         <ChatBarButton
-            tooltip={enabled ? "Disable Silent Message" : "Enable Silent Message"}
+            tooltip={enabled ? "关闭静默发送" : "启用静默发送"}
             onClick={() => setEnabledValue(!enabled)}
         >
             {enabled ? <SilentMessageIcon /> : <SilentMessageDisabledIcon />}
@@ -103,7 +105,7 @@ const SilentMessageToggle: ChatBarButtonFactory = ({ isMainChat }) => {
 export default definePlugin({
     name: "SilentMessageToggle",
     authors: [Devs.Nuckyz, Devs.CatNoir],
-    description: "Adds a button to the chat bar to toggle sending a silent message.",
+    description: "在聊天输入栏添加切换静默发送的按钮。",
     tags: ["Chat", "Utility"],
     settings,
 

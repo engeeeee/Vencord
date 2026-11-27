@@ -1,19 +1,19 @@
 # ShowHiddenThings
 
-Displays various hidden & moderator-only things regardless of permissions.
+显示多种隐藏内容和仅管理员可见的内容，无需相应权限。
 
-## Features
+## 功能
 
-- Show member timeout icons in chat
+- 在聊天中显示成员禁言图标
 ![](https://github.com/Vendicated/Vencord/assets/47677887/75e1f6ba-8921-4188-9c2d-c9c3f9d07101)
 
-- Show the invites paused tooltip in the server list
+- 在服务器列表中提示邀请已暂停
 ![](https://github.com/Vendicated/Vencord/assets/47677887/b6a923d2-ac55-40d9-b4f8-fa6fc117148b)
 
-- Show the member mod view context menu item in all servers
+- 在所有服务器中显示成员管理视图的右键菜单项
 
 ![](https://github.com/Vendicated/Vencord/assets/47677887/3dac95dd-841c-4c15-ad87-2db7bd1e4dab)
 
-- Disable filters in Server Discovery search that hide servers that don't meet discovery criteria
+- 取消「服务器探索」搜索中过滤不符合探索条件的服务器的规则
 
-- Disable filters in Server Discovery search that hide NSFW & disallowed servers
+- 取消「服务器探索」搜索中过滤年龄限制或不允许显示的服务器的规则

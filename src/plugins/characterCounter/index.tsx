@@ -18,7 +18,8 @@ const cl = classNameFactory("vc-charCounter-");
 const settings = definePluginSettings({
     colorEffects: {
         type: OptionType.BOOLEAN,
-        description: "Enable yellow/red colouring as you get closer to the character limit",
+        displayName: "颜色提示",
+        description: "接近字符限制时以黄色或红色提示",
         default: true,
     }
 });
@@ -33,7 +34,7 @@ function getCounterColor(percentage: number) {
 
 export default definePlugin({
     name: "CharacterCounter",
-    description: "Adds a character counter to the chat input",
+    description: "为聊天输入栏添加字符计数",
     authors: [Devs.thororen, Devs.creations],
     tags: ["Utility"],
     settings,

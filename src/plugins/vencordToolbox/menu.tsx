@@ -27,7 +27,7 @@ function buildPluginMenu() {
     return (
         <Menu.MenuItem
             id="plugins"
-            label="Plugins"
+            label="插件"
             action={() => openSettingsTabModal(PluginsTab)}
         >
             {pluginEntries}
@@ -91,7 +91,7 @@ export function buildPluginMenuEntries(includeEmpty = false) {
                         const baseProps = {
                             id: `${p.name}-${key}`,
                             key: key,
-                            label: wordsToTitle(wordsFromCamel(key)),
+                            label: ("displayName" in option && option.displayName) || wordsToTitle(wordsFromCamel(key)),
                             disabled: isSettingDisabled(p.settings, option)
                         };
 
@@ -103,7 +103,7 @@ export function buildPluginMenuEntries(includeEmpty = false) {
                                         checked={s[key]}
                                         action={() => {
                                             s[key] = !s[key];
-                                            if (option.restartNeeded) showToast({ text: "Restart to apply the change" });
+                                            if (option.restartNeeded) showToast({ text: "重启后生效" });
                                         }}
                                     />
                                 );
@@ -120,7 +120,7 @@ export function buildPluginMenuEntries(includeEmpty = false) {
                                                 checked={s[key] === opt.value}
                                                 action={() => {
                                                     s[key] = opt.value;
-                                                    if (option.restartNeeded) showToast({ text: "Restart to apply the change" });
+                                                    if (option.restartNeeded) showToast({ text: "重启后生效" });
                                                 }}
                                             />
                                         ))}
@@ -171,7 +171,7 @@ export function buildPluginMenuEntries(includeEmpty = false) {
 
                                     <Menu.MenuItem
                                         id={`${p.name}-open`}
-                                        label={"Open Settings"}
+                                        label={"打开设置"}
                                         action={() => openPluginModal(p)}
                                     />
                                 </>
@@ -188,7 +188,7 @@ export function buildThemeMenu() {
     return (
         <Menu.MenuItem
             id="themes"
-            label="Themes"
+            label="主题"
             action={() => openSettingsTabModal(ThemesTab)}
         >
             {buildThemeMenuEntries()}
@@ -205,19 +205,19 @@ export function buildThemeMenuEntries() {
             <Menu.MenuCheckboxItem
                 id="toggle-quickcss"
                 checked={useQuickCss}
-                label={"Enable QuickCSS"}
+                label={"启用 QuickCSS"}
                 action={() => {
                     Settings.useQuickCss = !useQuickCss;
                 }}
             />
             <Menu.MenuItem
                 id="edit-quickcss"
-                label="Edit QuickCSS"
+                label="编辑 QuickCSS"
                 action={() => VencordNative.quickCss.openEditor()}
             />
             <Menu.MenuItem
                 id="manage-themes"
-                label="Manage Themes"
+                label="管理主题"
                 action={() => openSettingsTabModal(ThemesTab)}
             />
             {!!themes?.length && (
@@ -304,7 +304,7 @@ export function renderPopout(onClose: () => void) {
         >
             <Menu.MenuItem
                 id="notifications"
-                label="Open Notification Log"
+                label="打开通知日志"
                 action={openNotificationLogModal}
             />
 

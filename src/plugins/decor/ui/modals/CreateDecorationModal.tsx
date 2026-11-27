@@ -58,15 +58,15 @@ function CreateDecorationModal(props: RenderModalProps) {
     return <Modal
         {...props}
         size="lg"
-        title="Create Decoration"
+        title="创建装饰"
         actions={[
             {
-                text: "Cancel",
+                text: "取消",
                 variant: "secondary",
                 onClick: props.onClose
             },
             {
-                text: "Submit for Review",
+                text: "提交审核",
                 variant: "primary",
                 onClick: () => {
                     setSubmitting(true);
@@ -80,37 +80,37 @@ function CreateDecorationModal(props: RenderModalProps) {
         <div className={cl("create-decoration-modal-content", DecorationModalClasses.modal)}>
             <ErrorBoundary>
                 <Card variant="warning">
-                    Make sure your decoration does not violate <Link
+                    提交前，请确认你的装饰符合 <Link
                         href="https://github.com/decor-discord/.github/blob/main/GUIDELINES.md"
                     >
-                        the guidelines
-                    </Link> before submitting it.
+                        准则
+                    </Link> 。
                 </Card>
                 <div className={cl("create-decoration-modal-form-preview-container")}>
                     <div className={cl("create-decoration-modal-form")}>
                         {error !== null && <Paragraph size="xs" style={{ color: "var(--text-danger, var(--text-default))" }}>{error.message}</Paragraph>}
                         <section>
-                            <Heading className={Margins.bottom8}>File</Heading>
+                            <Heading className={Margins.bottom8}>文件</Heading>
                             <FileUpload
                                 filename={file?.name}
-                                placeholder="Choose a file"
-                                buttonText="Browse"
-                                filters={[{ name: "Decoration file", extensions: ["png", "apng"] }]}
+                                placeholder="选择文件"
+                                buttonText="浏览"
+                                filters={[{ name: "装饰文件", extensions: ["png", "apng"] }]}
                                 onFileSelect={setFile}
                             />
                             <Paragraph className={Margins.top8}>
-                                File should be APNG or PNG.
+                                文件格式须为 APNG 或 PNG。
                             </Paragraph>
                         </section>
                         <section>
-                            <Heading className={Margins.bottom8}>Name</Heading>
+                            <Heading className={Margins.bottom8}>名称</Heading>
                             <TextInput
-                                placeholder="Companion Cube"
+                                placeholder="同伴方块"
                                 value={name}
                                 onChange={setName}
                             />
                             <Paragraph className={Margins.top8}>
-                                This name will be used when referring to this decoration.
+                                引用此装饰时将使用这个名称。
                             </Paragraph>
                         </section>
                     </div>
@@ -122,7 +122,7 @@ function CreateDecorationModal(props: RenderModalProps) {
                     </div>
                 </div>
                 <Card variant="info" defaultPadding className={Margins.bottom8}>
-                    To receive updates on your decoration's review, join <Link
+                    要接收装饰审核进度，请加入 <Link
                         href={`https://discord.gg/${INVITE_KEY}`}
                         onClick={async e => {
                             e.preventDefault();
@@ -139,8 +139,8 @@ function CreateDecorationModal(props: RenderModalProps) {
                             }
                         }}
                     >
-                        Decor's Discord server
-                    </Link> and allow direct messages.
+                        Decor 的 Discord 服务器
+                    </Link> 并允许接收私信。
                 </Card>
             </ErrorBoundary>
         </div>

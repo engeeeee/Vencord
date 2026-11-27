@@ -32,7 +32,7 @@ const createMessageRecord = findByCodeLazy(".createFromServer(", ".isBlockedForM
 
 export default definePlugin({
     name: "ValidReply",
-    description: 'Fixes "Message could not be loaded" upon hovering over the reply',
+    description: "修复鼠标悬停在回复上时出现「无法加载消息」的问题",
     tags: ["Chat", "Utility"],
     authors: [Devs.newwares],
     patches: [

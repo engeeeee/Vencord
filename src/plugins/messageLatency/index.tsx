@@ -28,30 +28,34 @@ const DISCORD_KT_DELAY = 1471228928;
 
 export default definePlugin({
     name: "MessageLatency",
-    description: "Displays an indicator for messages that took ≥n seconds to send",
+    description: "如果消息发送耗时达到设定秒数，就显示延迟标记",
     tags: ["Chat", "Utility"],
     authors: [Devs.arHSM],
 
     settings: definePluginSettings({
         latency: {
             type: OptionType.NUMBER,
-            description: "Threshold in seconds for latency indicator",
+            displayName: "延迟阈值",
+            description: "以秒为单位设置显示延迟标记的阈值",
             default: 2,
             min: 0
         },
         detectDiscordKotlin: {
             type: OptionType.BOOLEAN,
-            description: "Detect old Discord Android clients",
+            displayName: "检测旧版 Discord 安卓客户端",
+            description: "检测旧版 Discord 安卓客户端",
             default: true
         },
         showMillis: {
             type: OptionType.BOOLEAN,
-            description: "Show milliseconds",
+            displayName: "显示毫秒",
+            description: "显示毫秒",
             default: false
         },
         ignoreSelf: {
             type: OptionType.BOOLEAN,
-            description: "Don't add indicator to your own messages",
+            displayName: "忽略自己的消息",
+            description: "不给自己发送的消息添加延迟标记",
             default: false
         }
     }),
@@ -75,7 +79,14 @@ export default definePlugin({
             milliseconds: Math.floor(delta % 1000)
         };
 
-        const str = (k: DiffKey) => diff[k] > 0 ? `${diff[k]} ${diff[k] > 1 ? k : k.substring(0, k.length - 1)}` : null;
+        const units: Record<DiffKey, string> = {
+            days: "天",
+            hours: "小时",
+            minutes: "分钟",
+            seconds: "秒",
+            milliseconds: "毫秒"
+        };
+        const str = (k: DiffKey) => diff[k] > 0 ? `${diff[k]} ${units[k]}` : null;
         const keys = Object.keys(diff) as DiffKey[];
 
         const ts = keys.reduce((prev, k) => {
@@ -85,14 +96,14 @@ export default definePlugin({
                 isNonNullish(s)
                     ? (prev !== ""
                         ? (showMillis ? k === "milliseconds" : k === "seconds")
-                            ? " and "
+                            ? "和"
                             : " "
                         : "") + s
                     : ""
             );
         }, "");
 
-        return ts || "0 seconds";
+        return ts || "0 秒";
     },
 
     latencyTooltipData(message: Message) {
@@ -152,9 +163,9 @@ export default definePlugin({
 
             let text: string;
             if (!d.delta) {
-                text = "User is suspected to be on an old Discord Android client";
+                text = "此用户可能正在使用旧版 Discord 安卓客户端";
             } else {
-                text = (d.ahead ? `This user's clock is ${d.delta} ahead.` : `This message was sent with a delay of ${d.delta}.`) + (d.isDiscordKotlin ? " User is suspected to be on an old Discord Android client." : "");
+                text = (d.ahead ? `此用户的时钟快了 ${d.delta}。` : `发送此消息时延迟了 ${d.delta}。`) + (d.isDiscordKotlin ? "此用户可能正在使用旧版 Discord 安卓客户端。" : "");
             }
 
             return <Tooltip
@@ -187,7 +198,7 @@ export default definePlugin({
             role="img"
             fill="none"
             style={{ marginRight: "8px", verticalAlign: -1 }}
-            aria-label={delta ?? "Old Discord Android client"}
+            aria-label={delta ?? "旧版 Discord 安卓客户端"}
             aria-hidden="false"
             {...props}
         >

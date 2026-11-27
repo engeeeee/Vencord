@@ -22,7 +22,7 @@ import definePlugin from "@utils/types";
 export default definePlugin({
     name: "ServerListAPI",
     authors: [Devs.kemo],
-    description: "Api required for plugins that modify the server list",
+    description: "修改服务器列表的插件所需的 API",
     patches: [
         {
             find: "#{intl::DISCODO_DISABLED}",

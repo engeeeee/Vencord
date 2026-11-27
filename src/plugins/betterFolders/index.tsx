@@ -82,54 +82,63 @@ function filterTreeWithTargetNode(children: any, predicate: (node: any) => boole
 export const settings = definePluginSettings({
     sidebar: {
         type: OptionType.BOOLEAN,
-        description: "Display servers from folder on dedicated sidebar",
+        displayName: "独立侧边栏",
+        description: "在独立侧边栏中显示文件夹内的服务器",
         restartNeeded: true,
         default: true
     },
     sidebarAnim: {
         type: OptionType.BOOLEAN,
-        description: "Animate opening the folder sidebar",
+        displayName: "侧边栏动画",
+        description: "打开文件夹侧边栏时播放动画",
         default: true
     },
     closeAllFolders: {
         type: OptionType.BOOLEAN,
-        description: "Close all folders when selecting a server not in a folder",
+        displayName: "选中文件夹外的服务器时关闭全部",
+        description: "选择文件夹之外的服务器时关闭所有文件夹",
         default: false
     },
     closeAllHomeButton: {
         type: OptionType.BOOLEAN,
-        description: "Close all folders when clicking on the home button",
+        displayName: "点击主页时关闭全部",
+        description: "点击主页按钮时关闭所有文件夹",
         restartNeeded: true,
         default: false
     },
     closeOthers: {
         type: OptionType.BOOLEAN,
-        description: "Close other folders when opening a folder",
+        displayName: "关闭其他文件夹",
+        description: "打开一个文件夹时关闭其他文件夹",
         default: false
     },
     closeServerFolder: {
         type: OptionType.BOOLEAN,
-        description: "Close folder when selecting a server in that folder",
+        displayName: "选择服务器时关闭文件夹",
+        description: "选择文件夹内的服务器时关闭该文件夹",
         default: false,
     },
     forceOpen: {
         type: OptionType.BOOLEAN,
-        description: "Force a folder to open when switching to a server of that folder",
+        displayName: "自动打开所属文件夹",
+        description: "切换到文件夹内的服务器时自动打开该文件夹",
         default: false
     },
     keepIcons: {
         type: OptionType.BOOLEAN,
-        description: "Keep showing guild icons in the primary guild bar folder when it's open in the BetterFolders sidebar",
+        displayName: "保留服务器图标",
+        description: "文件夹在 BetterFolders 侧边栏中打开时，仍在主服务器栏的文件夹中显示服务器图标",
         restartNeeded: true,
         default: false
     },
     showFolderIcon: {
         type: OptionType.SELECT,
-        description: "Show the folder icon above the folder guilds in the BetterFolders sidebar",
+        displayName: "显示文件夹图标",
+        description: "在 BetterFolders 侧边栏中，将文件夹图标显示在其服务器列表上方",
         options: [
-            { label: "Never", value: FolderIconDisplay.Never },
-            { label: "Always", value: FolderIconDisplay.Always, default: true },
-            { label: "When more than one folder is expanded", value: FolderIconDisplay.MoreThanOneFolderExpanded }
+            { label: "从不", value: FolderIconDisplay.Never },
+            { label: "始终", value: FolderIconDisplay.Always, default: true },
+            { label: "展开多个文件夹时", value: FolderIconDisplay.MoreThanOneFolderExpanded }
         ],
         restartNeeded: true
     }
@@ -141,7 +150,7 @@ const GRID_STYLE_NAME = "vc-betterFolders-sidebar-grid";
 
 export default definePlugin({
     name: "BetterFolders",
-    description: "Shows server folders on dedicated sidebar and adds folder related improvements",
+    description: "在独立侧边栏显示服务器文件夹，并改进文件夹相关操作",
     authors: [Devs.juby, Devs.AutumnVN, Devs.Nuckyz],
     tags: ["Organisation", "Servers", "Appearance"],
     settings,

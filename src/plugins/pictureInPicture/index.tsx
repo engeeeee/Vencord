@@ -14,7 +14,8 @@ import { Tooltip } from "@webpack/common";
 
 const settings = definePluginSettings({
     loop: {
-        description: "Whether to make the PiP video loop or not",
+        displayName: "循环播放",
+        description: "是否循环播放画中画视频",
         type: OptionType.BOOLEAN,
         default: true,
         restartNeeded: false
@@ -23,7 +24,7 @@ const settings = definePluginSettings({
 
 export default definePlugin({
     name: "PictureInPicture",
-    description: "Adds picture in picture to videos (next to the Download button)",
+    description: "在视频的下载按钮旁添加画中画按钮",
     tags: ["Media", "Utility"],
     authors: [Devs.Lumap],
     settings,
@@ -39,7 +40,7 @@ export default definePlugin({
 
     PictureInPictureButton: ErrorBoundary.wrap(() => {
         return (
-            <Tooltip text="Toggle Picture in Picture">
+            <Tooltip text="切换画中画">
                 {tooltipProps => (
                     <div
                         {...tooltipProps}

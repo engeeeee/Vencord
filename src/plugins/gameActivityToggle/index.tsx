@@ -49,15 +49,17 @@ const ShowCurrentGame = getUserSettingLazy<boolean>("status", "showCurrentGame")
 const settings = definePluginSettings({
     oldIcon: {
         type: OptionType.BOOLEAN,
-        description: "Use the old icon style before Discord icon redesign",
+        displayName: "使用旧图标",
+        description: "使用 Discord 重新设计前的旧版图标",
         default: false
     },
     location: {
         type: OptionType.SELECT,
-        description: "Where to show the game activity toggle button",
+        displayName: "按钮位置",
+        description: "选择游戏活动开关按钮的位置",
         options: [
-            { label: "Next to Mute/Deafen", value: "PANEL", default: true },
-            { label: "Vencord Toolbox", value: "TOOLBOX" }
+            { label: "静音和拒听按钮旁", value: "PANEL", default: true },
+            { label: "Vencord 工具箱", value: "TOOLBOX" }
         ],
         get hidden() {
             return !isPluginEnabled(VencordToolboxPlugin.name);
@@ -109,7 +111,7 @@ function GameActivityToggleButton(props: { nameplate?: any; }) {
     if (location !== "PANEL" && isPluginEnabled(VencordToolboxPlugin.name)) return null;
 
     const buttonProps = {
-        tooltipText: showCurrentGame ? "Disable Game Activity" : "Enable Game Activity",
+        tooltipText: showCurrentGame ? "关闭游戏活动" : "启用游戏活动",
         icon: Icon,
         role: "switch",
         ariaChecked: !showCurrentGame,
@@ -133,7 +135,7 @@ function GameActivityToggleButton(props: { nameplate?: any; }) {
                 <Menu.Menu navId="vc-gameActivityToggle-menu" onClose={closePopout}>
                     <Menu.MenuCheckboxItem
                         id="vc-toggle-spotify"
-                        label="Share Spotify Activity"
+                        label="共享 Spotify 活动"
                         checked={shareSpotifyActivity}
                         action={async () => {
                             ConnectedAccountActions.setShowActivity(spotifyAccount.type, spotifyAccount.id, !shareSpotifyActivity);
@@ -156,7 +158,7 @@ function GameActivityToggleButton(props: { nameplate?: any; }) {
 
 export default definePlugin({
     name: "GameActivityToggle",
-    description: "Adds a button next to the mic and deafen button to toggle game activity. Right click it to toggle Spotify activity.",
+    description: "在麦克风和拒听按钮旁添加游戏活动开关。右键点击可切换 Spotify 活动共享。",
     tags: ["Activity", "Shortcuts"],
     authors: [Devs.Nuckyz, Devs.RuukuLada],
     dependencies: ["UserSettingsAPI"],
@@ -183,7 +185,7 @@ export default definePlugin({
         return (
             <Menu.MenuCheckboxItem
                 id="game-activity-toggle-toolbox"
-                label="Enable Game Activity"
+                label="启用游戏活动"
                 checked={showCurrentGame}
                 action={() => ShowCurrentGame.updateSetting(old => !old)}
             />

@@ -19,7 +19,7 @@ const makePatch: (showIcon: boolean) => NavContextMenuPatchCallback = showIcon =
     group?.push(
         <Menu.MenuItem
             id="vc-server-info"
-            label="Server Info"
+            label="服务器信息"
             leadingAccessory={showIcon ? { type: "icon", icon: InfoIcon } : undefined}
             action={() => openGuildInfoModal(guild)}
         />
@@ -28,7 +28,7 @@ const makePatch: (showIcon: boolean) => NavContextMenuPatchCallback = showIcon =
 
 export default definePlugin({
     name: "ServerInfo",
-    description: "Allows you to view info about a server",
+    description: "可查看服务器的详细信息",
     tags: ["Servers", "Utility"],
     authors: [Devs.Ven, Devs.Nuckyz],
     dependencies: ["DynamicImageModalAPI"],

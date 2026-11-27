@@ -1,9 +1,9 @@
 # Volume Booster
 
-Allows you to boost the volume over 200% on desktop and over 100% on other clients.
+桌面端可将音量提高到 200% 以上，其他客户端可提高到 100% 以上。
 
-Works on users, bots, and streams!
+适用于用户、机器人和直播。
 
-![the volume being moved up to 270% on vesktop](https://github.com/user-attachments/assets/793e012e-c069-4fa4-a3d5-61c2f55edd3e)
+![在 Vesktop 中将音量调到 270%](https://github.com/user-attachments/assets/793e012e-c069-4fa4-a3d5-61c2f55edd3e)
 
-![the volume being moved up to 297% on a stream](https://github.com/user-attachments/assets/77463eb9-2537-4821-a3ab-82f60633ccbc)
+![将直播的音量调到 297%](https://github.com/user-attachments/assets/77463eb9-2537-4821-a3ab-82f60633ccbc)

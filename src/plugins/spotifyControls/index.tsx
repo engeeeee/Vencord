@@ -27,19 +27,22 @@ import { Player } from "./PlayerComponent";
 
 export const settings = definePluginSettings({
     hoverControls: {
-        description: "Show controls on hover",
+        displayName: "悬停显示控件",
+        description: "鼠标悬停时显示控件",
         type: OptionType.BOOLEAN,
         default: false,
         onChange: v => toggleHoverControls(v)
     },
     useSpotifyUris: {
         type: OptionType.BOOLEAN,
-        description: "Open Spotify URIs instead of Spotify URLs. Will only work if you have Spotify installed and might not work on all platforms",
+        displayName: "使用 Spotify URI",
+        description: "打开 Spotify URI，而非网页链接。需要安装 Spotify，且部分平台可能不支持",
         default: false
     },
     previousButtonRestartsTrack: {
         type: OptionType.BOOLEAN,
-        description: "Restart currently playing track when pressing the previous button if playtime is >3s",
+        displayName: "上一首按钮优先从头播放",
+        description: "当前歌曲已播放超过 3 秒时，点击上一首按钮会从头播放当前歌曲",
         default: true
     }
 });
@@ -50,7 +53,7 @@ function toggleHoverControls(value: boolean) {
 
 export default definePlugin({
     name: "SpotifyControls",
-    description: "Adds a Spotify player above the account panel",
+    description: "在账号面板上方添加 Spotify 播放器",
     tags: ["Media", "Activity"],
     authors: [Devs.Ven, Devs.afn, Devs.KraXen72, Devs.Av32000, Devs.nin0dev],
     settings,
@@ -102,8 +105,8 @@ export default definePlugin({
                 <ErrorBoundary
                     fallback={() => (
                         <div className="vc-spotify-fallback">
-                            <p>Failed to render Spotify Modal :(</p>
-                            <p >Check the console for errors</p>
+                            <p>无法显示 Spotify 弹窗</p>
+                            <p >请在控制台查看错误详情</p>
                         </div>
                     )}
                 >

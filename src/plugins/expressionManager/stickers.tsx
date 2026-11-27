@@ -76,7 +76,7 @@ async function fetchBlob(sticker: PartialSticker) {
         const res = await fetch(url);
 
         if (!res.ok)
-            throw new Error(`Failed to fetch ${url}: ${res.status}`);
+            throw new Error(`无法获取 ${url}：${res.status}`);
 
         const contentLength = res.headers.get("Content-Length");
         if (Number(contentLength) > MAX_STICKER_SIZE_BYTES) {
@@ -89,7 +89,7 @@ async function fetchBlob(sticker: PartialSticker) {
             return blob;
     }
 
-    throw new Error(`Failed to fetch sticker within size limit of ${MAX_STICKER_SIZE_BYTES / 1024}KiB`);
+    throw new Error(`无法获取大小在 ${MAX_STICKER_SIZE_BYTES / 1024} KiB 内的贴纸`);
 }
 
 async function doClone(guildId: string, sticker: PartialSticker) {
@@ -114,15 +114,15 @@ async function doClone(guildId: string, sticker: PartialSticker) {
             }
         });
 
-        showToast({ text: `Successfully cloned ${sticker.name} to ${GuildStore.getGuild(guildId)?.name ?? "your server"}!`, variant: "success" });
+        showToast({ text: `已将 ${sticker.name} 克隆到 ${GuildStore.getGuild(guildId)?.name ?? "your server"}。`, variant: "success" });
     } catch (e: any) {
-        let message = "Something went wrong (check console!)";
+        let message = "发生错误，请查看控制台。";
         try {
             message = JSON.parse(e.text).message;
         } catch { }
 
         logger.error(`Failed to clone ${sticker.name} to guild ${guildId}`, e);
-        showToast({ text: `Failed to clone: ${message}`, variant: "critical" });
+        showToast({ text: `克隆失败：${message}`, variant: "critical" });
     }
 }
 
@@ -157,14 +157,14 @@ export function CloneModal({ sticker }: { sticker: PartialSticker; }) {
 
     return (
         <>
-            <Heading tag="h4" className={Margins.bottom8}>Custom Name</Heading>
+            <Heading tag="h4" className={Margins.bottom8}>自定义名称</Heading>
             <CheckedTextInput
                 initialValue={name}
                 onChange={v => {
                     sticker.name = v;
                     setName(v);
                 }}
-                validate={v => (v.length >= 2 && v.length <= 30) || "Name must be between 2 and 30 characters and only contain alphanumeric characters"}
+                validate={v => (v.length >= 2 && v.length <= 30) || "名称长度须为 2 至 30 个字符，仅可使用字母和数字"}
             />
 
             <Flex flexWrap="wrap" justifyContent="center" alignItems="center" className={Margins.top16}>
@@ -231,7 +231,7 @@ function openCloneStickerModal(stickerData: PartialSticker) {
                             height={24}
                             width={24}
                         />
-                        <Heading>Clone {sticker.name}</Heading>
+                        <Heading>克隆 {sticker.name}</Heading>
                     </Flex>
                 }
             >
@@ -263,15 +263,15 @@ export function buildStickerLinkItems(sticker: StickerItem, ParentComponent = Me
             <Menu.MenuItem
                 id="vc-copy-sticker-link"
                 key="vc-copy-sticker-link"
-                label="Copy Sticker Link"
+                label="复制贴纸链接"
                 leadingAccessory={{ type: "icon", icon: LinkIcon }}
-                action={() => copyWithToast(formatStickerURL(sticker, 512), "Link copied!")}
+                action={() => copyWithToast(formatStickerURL(sticker, 512), "已复制链接")}
             />
 
             <Menu.MenuItem
                 id="vc-open-sticker-link"
                 key="vc-open-sticker-link"
-                label="Open Sticker Link"
+                label="打开贴纸链接"
                 leadingAccessory={{ type: "icon", icon: LinkIcon }}
                 trailingIndicator={{ type: "icon", icon: TopRightArrow }}
                 action={() => VencordNative.native.openExternal(formatStickerURL(sticker, 512))}

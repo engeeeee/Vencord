@@ -12,7 +12,8 @@ import { FluxDispatcher } from "@webpack/common";
 
 const settings = definePluginSettings({
     idleTimeout: {
-        description: "Minutes before Discord goes idle (0 to disable auto-idle)",
+        displayName: "闲置超时",
+        description: "经过多少分钟无操作后进入闲置状态（设为 0 可关闭自动闲置）",
         type: OptionType.SLIDER,
         markers: makeRange(0, 60, 5),
         default: 10,
@@ -20,7 +21,8 @@ const settings = definePluginSettings({
         restartNeeded: true // Because of the setInterval patch
     },
     remainInIdle: {
-        description: "When you come back to Discord, remain idle until you confirm you want to go online",
+        displayName: "保持闲置",
+        description: "返回 Discord 时继续保持闲置，直到你确认恢复在线",
         type: OptionType.BOOLEAN,
         default: true
     }
@@ -28,7 +30,7 @@ const settings = definePluginSettings({
 
 export default definePlugin({
     name: "CustomIdle",
-    description: "Allows you to set the time before Discord goes idle (or disable auto-idle)",
+    description: "可自定义 Discord 进入闲置状态前的等待时间，也可关闭自动闲置",
     tags: ["Activity", "Customisation"],
     authors: [Devs.newwares],
     settings,
@@ -63,7 +65,7 @@ export default definePlugin({
             return;
         }
 
-        const backOnlineMessage = "Welcome back! Click the button to go online. Click the X to stay idle until reload.";
+        const backOnlineMessage = "欢迎回来！点击按钮恢复在线，或点击关闭图标保持闲置，直到重新加载。";
         if (
             currentNotice?.message === backOnlineMessage ||
             noticesQueue.some(notice => notice.message === backOnlineMessage)
@@ -71,7 +73,7 @@ export default definePlugin({
 
         showNotice({
             message: backOnlineMessage,
-            buttonText: "Exit idle",
+            buttonText: "退出闲置",
             color: NoticeColors.DEFAULT,
             callback({ dismiss }) {
                 dismiss();

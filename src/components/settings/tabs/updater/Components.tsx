@@ -62,7 +62,7 @@ export function Newer(props: CommonProps) {
     return (
         <>
             <Paragraph className={Margins.bottom8}>
-                Your local copy has more recent commits. Please stash or reset them.
+                本地有更新的提交。请先暂存或重置这些提交。
             </Paragraph>
             <Changes {...props} updates={changes} />
         </>
@@ -80,14 +80,14 @@ export function Updatable(props: CommonProps) {
         <>
             {!updates && updateError ? (
                 <>
-                    <Paragraph>Failed to check updates. Check the console for more info</Paragraph>
+                    <Paragraph>检查更新失败。请查看控制台了解详情</Paragraph>
                     <ErrorCard style={{ padding: "1em" }}>
-                        <p>{updateError.stderr || updateError.stdout || "An unknown error occurred"}</p>
+                        <p>{updateError.stderr || updateError.stdout || "发生了未知错误"}</p>
                     </ErrorCard>
                 </>
             ) : (
                 <Paragraph className={Margins.bottom8}>
-                    {isOutdated ? (updates.length === 1 ? "There is 1 Update" : `There are ${updates.length} Updates`) : "Up to Date!"}
+                    {isOutdated ? (updates.length === 1 ? "有 1 项更新" : `有 ${updates.length} 项更新`) : "已是最新版本"}
                 </Paragraph>
             )}
 
@@ -102,15 +102,15 @@ export function Updatable(props: CommonProps) {
                                 setUpdates([]);
 
                                 promptToRestart("relaunch", {
-                                    title: "Update Success!",
-                                    subtitle: "Successfully updated. Restart now to apply the changes?",
-                                    confirmText: "Restart",
-                                    cancelText: "Not now!"
+                                    title: "更新成功",
+                                    subtitle: "更新成功。要立即重启以应用更改吗？",
+                                    confirmText: "重启",
+                                    cancelText: "稍后"
                                 });
                             }
                         })}
                     >
-                        Update Now
+                        立即更新
                     </Button>
                 )}
                 <Button
@@ -123,11 +123,11 @@ export function Updatable(props: CommonProps) {
                         } else {
                             setUpdates([]);
 
-                            showToast({ text: "No updates found!", position: "bottom" });
+                            showToast({ text: "未发现更新", position: "bottom" });
                         }
                     })}
                 >
-                    Check for Updates
+                    检查更新
                 </Button>
             </Flex>
         </>

@@ -50,7 +50,7 @@ export function __getDecorators(props: DecoratorProps, type: "guild" | "dm"): JS
                 return null;
 
             return (
-                <ErrorBoundary noop key={key} message={`Failed to render ${key} Member List Decorator`}>
+                <ErrorBoundary noop key={key} message={`无法渲染 ${key} 的成员列表装饰`}>
                     <Decorator {...props} type={type} />
                 </ErrorBoundary>
             );

@@ -1,5 +1,5 @@
 # ConsoleJanitor
 
-Disables annoying console messages/errors. This plugin mainly removes errors/warnings that happen all the time and Discord logger messages.
+屏蔽干扰性的控制台消息和错误。此插件主要移除反复出现的错误、警告和 Discord 日志。
 
-One of the disabled messages is the "Window state not initialized" warning, for example.
+例如，它会屏蔽「Window state not initialized」警告。

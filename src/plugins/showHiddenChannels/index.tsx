@@ -46,11 +46,12 @@ const enum ShowMode {
 
 export const settings = definePluginSettings({
     showMode: {
-        description: "The mode used to display hidden channels.",
+        displayName: "显示模式",
+        description: "选择隐藏频道的显示样式。",
         type: OptionType.SELECT,
         options: [
-            { label: "Plain style with Lock Icon instead", value: ShowMode.LockIcon, default: true },
-            { label: "Muted style with hidden eye icon on the right", value: ShowMode.HiddenIconWithMutedStyle },
+            { label: "普通样式，使用锁图标", value: ShowMode.LockIcon, default: true },
+            { label: "静音样式，右侧显示隐藏图标", value: ShowMode.HiddenIconWithMutedStyle },
         ],
         restartNeeded: true
     }
@@ -62,7 +63,7 @@ function isUncategorized(objChannel: { channel: Channel; comparator: number; }) 
 
 export default definePlugin({
     name: "ShowHiddenChannels",
-    description: "Shows hidden channels. Discord heavily limited this functionality. More info in the plugin settings.",
+    description: "显示隐藏频道。Discord 已限制此功能，详情见插件设置。",
     tags: ["Servers", "Utility"],
     authors: [Devs.BigDuck, Devs.AverageReactEnjoyer, Devs.D3SOX, Devs.Ven, Devs.Nuckyz, Devs.Nickyux, Devs.Rini],
     settings,
@@ -71,13 +72,12 @@ export default definePlugin({
         return (
             <Card variant="danger">
                 <Flex flexDirection="column" gap="0.5em">
-                    <Heading tag="h3">Limited Functionality</Heading>
+                    <Heading tag="h3">功能受限</Heading>
                     <Paragraph>
-                        Discord patched most of this plugin's functionality (<Link href="https://docs.discord.com/developers/change-log#channel-obfuscation-for-users-and-bots">read their announcement</Link>).
-                        Hidden channels now show up as "No Access" instead, and seeing things like the name, topic, or people with access is no longer possible.
+                        Discord 已修复此插件的大部分功能（<Link href="https://docs.discord.com/developers/change-log#channel-obfuscation-for-users-and-bots">阅读公告</Link>）。隐藏频道现在会显示为「无权访问」，无法再查看其名称、主题或哪些人有访问权限。
                     </Paragraph>
                     <Paragraph>
-                        There is nothing we can do to fix this. However, you can still know that channels exist and see who's connected to private voice channels.
+                        我们无法恢复这些功能。你仍然可以看到哪些隐藏频道存在，以及有谁连接到了私密语音频道。
                     </Paragraph>
                 </Flex>
             </Card>
@@ -450,7 +450,7 @@ export default definePlugin({
     ), { noop: true }),
 
     HiddenChannelIcon: ErrorBoundary.wrap(() => (
-        <Tooltip text="Hidden Channel">
+        <Tooltip text="隐藏频道">
             {({ onMouseLeave, onMouseEnter }) => (
                 <svg
                     onMouseLeave={onMouseLeave}

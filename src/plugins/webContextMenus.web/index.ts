@@ -42,7 +42,8 @@ const settings = definePluginSettings({
     // menu handler instead of the web one, which breaks the other menus that aren't enabled
     addBack: {
         type: OptionType.BOOLEAN,
-        description: "Add back the Discord context menus for images, links and the chat input bar",
+        displayName: "恢复菜单",
+        description: "恢复 Discord 图片、链接和聊天输入栏的右键菜单",
         default: false,
         restartNeeded: true,
         // Web slate menu has proper spellcheck suggestions and image context menu is also pretty good,
@@ -77,7 +78,7 @@ function fixImageUrl(urlString: string) {
 
 export default definePlugin({
     name: "WebContextMenus",
-    description: "Re-adds context menus missing in the web version of Discord: Links & Images (Copy/Open Link/Image), Text Area (Copy, Cut, Paste, SpellCheck)",
+    description: "恢复 Discord 网页版缺少的右键菜单：链接和图片（复制、打开链接或图片）以及输入框（复制、剪切、粘贴、拼写检查）",
     tags: ["Utility"],
     authors: [Devs.Ven],
     enabledByDefault: true,

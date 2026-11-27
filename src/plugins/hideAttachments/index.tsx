@@ -53,7 +53,7 @@ async function toggleHide(channelId: string, messageId: string) {
 
 export default definePlugin({
     name: "HideMedia",
-    description: "Hide attachments and embeds for individual messages via hover button",
+    description: "通过悬浮按钮隐藏单条消息的附件和嵌入内容",
     tags: ["Chat", "Appearance"],
     authors: [Devs.Ven, Devs.c0nnorgg],
     dependencies: ["MessageUpdaterAPI"],
@@ -80,7 +80,7 @@ export default definePlugin({
             const isHidden = hiddenMessages.has(msg.id);
 
             return {
-                label: isHidden ? "Show Media" : "Hide Media",
+                label: isHidden ? "显示媒体内容" : "隐藏媒体内容",
                 icon: isHidden ? ImageVisible : ImageInvisible,
                 onClick: () => toggleHide(msg.channel_id, msg.id)
             };
@@ -90,7 +90,7 @@ export default definePlugin({
     renderMediaHidden(message: BasicMessage) {
         return (
             <span className={classes("vc-hideAttachments-accessory", !message.content && "vc-hideAttachments-no-content")}>
-                Media Hidden
+                媒体内容已隐藏
             </span>
         );
     },

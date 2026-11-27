@@ -1,11 +1,11 @@
 # OpenInApp
 
-Open links in their respective apps instead of your browser
+用与链接对应的应用打开链接。
 
-## Currently supports:
+## 目前支持
 
 - Spotify
 - Steam
 - EpicGames
 - Tidal
-- Apple Music (iTunes)
+- Apple Music（iTunes）

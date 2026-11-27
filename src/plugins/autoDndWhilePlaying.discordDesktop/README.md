@@ -1,5 +1,5 @@
 # AutoDNDWhilePlaying
 
-This plugin automatically updates your online status (online, idle, dnd) when launching games.
+启动游戏时，此插件会自动更新在线状态（在线、闲置或请勿打扰）。
 
-It will change your status back to the prior status when the game is closed.
+游戏关闭后会恢复到原先的状态。

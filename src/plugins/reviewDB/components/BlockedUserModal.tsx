@@ -15,7 +15,7 @@ import { Modal, openModal, Tooltip, useState } from "@webpack/common";
 
 function UnblockButton(props: { onClick?(): void; }) {
     return (
-        <Tooltip text="Unblock user">
+        <Tooltip text="解除屏蔽">
             {tooltipProps => (
                 <div
                     {...tooltipProps}
@@ -65,9 +65,9 @@ function BlockedUsersList() {
     if (pending)
         return null;
     if (error)
-        return <Paragraph>Failed to fetch blocks: ${String(error)}</Paragraph>;
+        return <Paragraph>获取屏蔽列表失败：{String(error)}</Paragraph>;
     if (!blocks.length)
-        return <Paragraph>No blocked users.</Paragraph>;
+        return <Paragraph>未屏蔽任何用户。</Paragraph>;
 
     return (
         <>
@@ -87,10 +87,10 @@ export function openBlockModal() {
     openModal(modalProps => (
         <Modal
             {...modalProps}
-            title="Blocked Users"
+            title="已屏蔽的用户"
         >
             <div className={cl("block-modal")}>
-                {Auth.token ? <BlockedUsersList /> : <Paragraph>You are not logged into ReviewDB!</Paragraph>}
+                {Auth.token ? <BlockedUsersList /> : <Paragraph>你尚未登录 ReviewDB。</Paragraph>}
             </div>
         </Modal>
     ));

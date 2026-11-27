@@ -21,7 +21,7 @@ import definePlugin from "@utils/types";
 
 export default definePlugin({
     name: "MessagePopoverAPI",
-    description: "API to add buttons to message popovers.",
+    description: "向消息浮动工具栏添加按钮的 API。",
     authors: [Devs.KingFish, Devs.Ven, Devs.Nuckyz],
     patches: [
         {

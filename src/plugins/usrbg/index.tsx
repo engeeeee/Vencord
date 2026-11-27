@@ -32,15 +32,17 @@ interface UsrbgApiReturn {
 
 const settings = definePluginSettings({
     nitroFirst: {
-        description: "Banner to use if both Nitro and USRBG banners are present",
+        displayName: "横幅优先级",
+        description: "Nitro 和 USRBG 横幅都可用时使用哪种横幅",
         type: OptionType.SELECT,
         options: [
-            { label: "Nitro banner", value: true, default: true },
-            { label: "USRBG banner", value: false },
+            { label: "Nitro 横幅", value: true, default: true },
+            { label: "USRBG 横幅", value: false },
         ]
     },
     voiceBackground: {
-        description: "Use USRBG banners as voice chat backgrounds",
+        displayName: "语音背景",
+        description: "使用 USRBG 横幅作语音聊天背景",
         type: OptionType.BOOLEAN,
         default: true,
         restartNeeded: true
@@ -49,7 +51,7 @@ const settings = definePluginSettings({
 
 export default definePlugin({
     name: "USRBG",
-    description: "Displays user banners from USRBG, allowing anyone to get a banner without Nitro",
+    description: "显示 USRBG 的用户横幅，让没有 Nitro 的用户也能使用横幅",
     tags: ["Appearance", "Customisation"],
     authors: [Devs.AutumnVN, Devs.katlyn, Devs.pylix, Devs.TheKodeToad],
     settings,
@@ -88,7 +90,7 @@ export default definePlugin({
     settingsAboutComponent: () => {
         return (
             <LinkButton href="https://github.com/AutumnVN/usrbg#how-to-request-your-own-usrbg-banner" variant="primary">
-                Get your own USRBG banner
+                获取你的 USRBG 横幅
             </LinkButton>
         );
     },

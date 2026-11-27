@@ -17,23 +17,24 @@ const StatusSettings = getUserSettingLazy<string>("status", "status")!;
 const settings = definePluginSettings({
     statusToSet: {
         type: OptionType.SELECT,
-        description: "Status to set while playing a game",
+        displayName: "游戏期间的在线状态",
+        description: "游玩游戏时切换到的状态",
         options: [
             {
-                label: "Online",
+                label: "在线",
                 value: "online",
             },
             {
-                label: "Idle",
+                label: "闲置",
                 value: "idle",
             },
             {
-                label: "Do Not Disturb",
+                label: "请勿打扰",
                 value: "dnd",
                 default: true
             },
             {
-                label: "Invisible",
+                label: "隐身",
                 value: "invisible",
             }
         ]
@@ -59,7 +60,7 @@ async function setStatus(status: string) {
 
 export default definePlugin({
     name: "AutoDNDWhilePlaying",
-    description: "Automatically updates your online status (online, idle, dnd) when launching games",
+    description: "启动游戏时自动更新在线状态（在线、闲置或请勿打扰）",
     tags: ["Activity", "Utility"],
     authors: [Devs.thororen],
     settings,

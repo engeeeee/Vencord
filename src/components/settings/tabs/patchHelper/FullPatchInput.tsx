@@ -34,21 +34,21 @@ export function FullPatchInput({ onPatch }: FullPatchInputProps) {
         try {
             const { find, replacement } = (0, eval)(`([${patch}][0])`) as Patch;
             if (!find || (typeof find !== "string" && !(find instanceof RegExp))) {
-                throw new Error("Expected a string or RegExp in 'find'");
+                throw new Error("「find」必须是字符串或正则表达式");
             }
 
             const replacements = Array.isArray(replacement) ? replacement : [replacement];
             if (!replacement || replacements.length === 0) {
-                throw new Error("No replacements to test");
+                throw new Error("没有可测试的替换规则");
             }
 
             for (const [index, entry] of replacements.entries()) {
-                const label = `Replacement ${index + 1}`;
+                const label = `替换规则 ${index + 1}`;
                 if (!entry?.match || (typeof entry.match !== "string" && !(entry.match instanceof RegExp))) {
-                    throw new Error(`${label} needs a string or RegExp match`);
+                    throw new Error(`${label}的匹配条件必须是字符串或正则表达式`);
                 }
                 if (typeof entry.replace !== "string" && typeof entry.replace !== "function") {
-                    throw new Error(`${label} needs a string or function replacement`);
+                    throw new Error(`${label}的替换内容必须是字符串或函数`);
                 }
             }
 
@@ -71,10 +71,10 @@ export function FullPatchInput({ onPatch }: FullPatchInputProps) {
     return (
         <>
             <Paragraph>
-                Paste a full patch here. Edit replacement arrays in this field.
+                在此粘贴完整的补丁，也可以直接编辑其中的替换规则数组。
             </Paragraph>
             <TextArea
-                aria-label="Full patch"
+                aria-label="完整补丁"
                 rows={4}
                 inputRef={textAreaRef}
                 value={patch}

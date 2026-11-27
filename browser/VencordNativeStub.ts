@@ -52,7 +52,7 @@ window.VencordNative = {
         getThemeData: (fileName: string) => DataStore.get(fileName, themeStore),
         getSystemValues: async () => ({}),
 
-        openFolder: async () => Promise.reject("themes:openFolder is not supported on web"),
+        openFolder: async () => Promise.reject("网页版不支持打开主题文件夹"),
     },
 
     native: {
@@ -92,7 +92,7 @@ window.VencordNative = {
         openFile: NOOP_ASYNC,
         async openEditor() {
             if (IS_USERSCRIPT) {
-                const shouldOpenWebStore = confirm("QuickCSS is not supported on the Userscript. You can instead use the Stylus extension.\n\nDo you want to open the Stylus web store page?");
+                const shouldOpenWebStore = confirm("用户脚本不支持 QuickCSS。你可以改用 Stylus 扩展。\n\n要打开 Stylus 的扩展商店页面吗？");
                 if (shouldOpenWebStore) {
                     window.open(getStylusWebStoreUrl(), "_blank");
                 }
@@ -105,7 +105,7 @@ window.VencordNative = {
 
             win = open("about:blank", "VencordQuickCss", features)!;
             if (!win) {
-                alert("Failed to open QuickCSS popup. Make sure to allow popups!");
+                alert("无法打开 QuickCSS 窗口。请确认浏览器已允许弹出窗口。");
                 return;
             }
 
@@ -135,7 +135,7 @@ window.VencordNative = {
             }
         },
         set: async (s: Settings) => localStorage.setItem("VencordSettings", JSON.stringify(s)),
-        openFolder: async () => Promise.reject("settings:openFolder is not supported on web"),
+        openFolder: async () => Promise.reject("网页版不支持打开设置文件夹"),
     },
 
     pluginHelpers: {} as any,

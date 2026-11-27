@@ -12,24 +12,26 @@ const settings = definePluginSettings({
     defaultLayout: {
         type: OptionType.SELECT,
         options: [
-            { label: "List", value: 1, default: true },
-            { label: "Gallery", value: 2 }
+            { label: "列表", value: 1, default: true },
+            { label: "图库", value: 2 }
         ],
-        description: "Which layout to use as default"
+        displayName: "默认布局",
+        description: "选择论坛的默认布局"
     },
     defaultSortOrder: {
         type: OptionType.SELECT,
         options: [
-            { label: "Recently Active", value: 0, default: true },
-            { label: "Date Posted", value: 1 }
+            { label: "最近活跃", value: 0, default: true },
+            { label: "发布时间", value: 1 }
         ],
-        description: "Which sort order to use as default"
+        displayName: "默认排序",
+        description: "选择论坛的默认排序方式"
     }
 });
 
 export default definePlugin({
     name: "OverrideForumDefaults",
-    description: "Allows you to override default forum layout/sort order. you can still change it on a per-channel basis",
+    description: "可覆盖论坛的默认布局和排序方式，也可单独调整每个频道",
     tags: ["Servers", "Organisation", "Customisation"],
     authors: [Devs.Inbestigator],
     patches: [

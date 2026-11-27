@@ -43,7 +43,7 @@ function useCategory(categoryId: string | null, initalChannelId: string | null) 
         } else if (initalChannelId) {
             return {
                 id: crypto.randomUUID(),
-                name: `Pin Category ${categoryLen() + 1}`,
+                name: `置顶分类 ${categoryLen() + 1}`,
                 color: DEFAULT_COLOR,
                 collapsed: false,
                 channels: [initalChannelId]
@@ -75,9 +75,9 @@ export function NewCategoryModal({ categoryId, modalProps, initialChannelId }: P
     return (
         <Modal
             {...modalProps}
-            title={`${categoryId ? "Edit" : "New"} Category`}
+            title={`${categoryId ? "编辑" : "新建"}分类`}
             actions={[{
-                text: categoryId ? "Save" : "Create",
+                text: categoryId ? "保存" : "创建",
                 variant: "primary",
                 onClick: onSave,
                 disabled: !name
@@ -91,14 +91,14 @@ export function NewCategoryModal({ categoryId, modalProps, initialChannelId }: P
                 }}
             >
                 <section>
-                    <Heading className={Margins.bottom8}>Name</Heading>
+                    <Heading className={Margins.bottom8}>名称</Heading>
                     <TextInput
                         value={name}
                         onChange={e => setName(e)}
                     />
                 </section>
                 <section>
-                    <Heading className={Margins.bottom8}>Color</Heading>
+                    <Heading className={Margins.bottom8}>颜色</Heading>
                     <ColorPickerWithSwatches
                         className={cl("color-picker")}
                         key={category.id}

@@ -50,7 +50,7 @@ export function _modifyAccessories(
     try {
         for (const [key, accessory] of accessories.entries()) {
             const res = (
-                <ErrorBoundary noop message={`Failed to render ${key} Message Accessory`} key={key}>
+                <ErrorBoundary noop message={`无法渲染 ${key} 的消息附加组件`} key={key}>
                     <accessory.render {...props} />
                 </ErrorBoundary>
             );

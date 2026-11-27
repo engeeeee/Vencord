@@ -16,14 +16,15 @@ import definePlugin, { OptionType } from "@utils/types";
 const settings = definePluginSettings({
     originalImagesInChat: {
         type: OptionType.BOOLEAN,
-        description: "Also load the original image in Chat. WARNING: Read the caveats above",
+        displayName: "在聊天中加载原图",
+        description: "在聊天中也加载原图。请先阅读上方的注意事项",
         default: false,
     }
 });
 
 export default definePlugin({
     name: "FixImagesQuality",
-    description: "Improves quality of images by loading them at their original resolution",
+    description: "以原始分辨率加载图片，提升画质",
     tags: ["Media", "Appearance"],
     authors: [Devs.Nuckyz, Devs.Ven],
     settings,
@@ -42,18 +43,18 @@ export default definePlugin({
         return (
             <Card variant="normal">
                 <Flex flexDirection="column" gap="4px">
-                    <Paragraph size="md" weight="semibold">The default behaviour is the following:</Paragraph>
+                    <Paragraph size="md" weight="semibold">默认行为如下：</Paragraph>
                     <Paragraph>
                         <ul>
-                            <li>&mdash; In chat, optimised but full resolution images will be loaded.</li>
-                            <li>&mdash; In the image modal, the original image will be loaded.</li>
+                            <li>&mdash; 聊天中会加载经过优化的全分辨率图片。</li>
+                            <li>&mdash; 图片弹窗中会加载原图。</li>
                         </ul>
                     </Paragraph>
-                    <Paragraph size="md" weight="semibold" className={Margins.top8}>You can also enable original image in chat, but beware of the following caveats:</Paragraph>
+                    <Paragraph size="md" weight="semibold" className={Margins.top8}>也可以在聊天中加载原图，但需要注意：</Paragraph>
                     <Paragraph>
                         <ul>
-                            <li>&mdash; Animated images (GIF, WebP, etc.) in chat will always animate, regardless of if the App is focused.</li>
-                            <li>&mdash; May cause lag.</li>
+                            <li>&mdash; 聊天中的动态图片（GIF、WebP 等）会持续播放，即使窗口处于非活动状态。</li>
+                            <li>&mdash; 可能引起卡顿。</li>
                         </ul>
                     </Paragraph>
                 </Flex>

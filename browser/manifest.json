@@ -2,8 +2,8 @@
     "manifest_version": 3,
     "minimum_chrome_version": "111",
 
-    "name": "Vencord Web",
-    "description": "The cutest Discord mod now in your browser",
+    "name": "Vencord 网页版",
+    "description": "在浏览器里使用可爱的 Discord 模组 Vencord",
     "author": "Vendicated",
     "homepage_url": "https://github.com/Vendicated/Vencord",
     "icons": {
@@ -54,28 +54,28 @@
 
     "commands": {
         "TOGGLE_MUTE": {
-            "description": "Toggle Mute — Toggle your microphone's transmission on and off."
+            "description": "切换静音，开启或关闭麦克风。"
         },
         "TOGGLE_DEAFEN": {
-            "description": "Toggle Deafen — Toggle your speaker's playback on and off. Also disables your microphone while deafened."
+            "description": "切换拒听，开启或关闭扬声器。拒听时也会关闭麦克风。"
         },
         "TOGGLE_VOICE_MODE": {
-            "description": "Toggle VAD — Toggle to switch between Push-to-talk and Voice Activity mode."
+            "description": "切换语音输入模式，在按键发言与语音活动之间切换。"
         },
         "TOGGLE_STREAMER_MODE": {
-            "description": "Toggle Streamer Mode — Toggle to enable/disable Streamer Mode."
+            "description": "启用或关闭主播模式。"
         },
         "TOGGLE_GO_LIVE_STREAMING": {
-            "description": "Toggle Screen Share — Toggle to start/stop streaming in your current voice channel. Streams can only be started with this keybind if Discord recognises the game you are currently playing."
+            "description": "在当前语音频道开始或停止屏幕共享。Discord 识别到你正在玩的游戏时，才能用此快捷键开始直播。"
         },
         "NAVIGATE_BACK": {
-            "description": "Navigate Back — Might conflict with your browsers native keybinds"
+            "description": "后退，可能与浏览器的快捷键冲突。"
         },
         "NAVIGATE_FORWARD": {
-            "description": "Navigate Forward — Might conflict with your browsers native keybinds"
+            "description": "前进，可能与浏览器的快捷键冲突。"
         },
         "SAVE_CLIP": {
-            "description": "Save Clip — Clips the last 30 seconds to 2 minutes of your stream, depending on your settings."
+            "description": "保存直播剪辑。根据你的设置截取直播的最后 30 秒至 2 分钟。"
         }
     }
 }

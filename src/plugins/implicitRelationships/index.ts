@@ -27,7 +27,8 @@ const settings = definePluginSettings(
         sortByAffinity: {
             type: OptionType.BOOLEAN,
             default: true,
-            description: "Whether to sort implicit relationships by their affinity to you.",
+            displayName: "按亲密度排序",
+            description: "是否按与你互动的亲密度为隐式关系排序。",
             restartNeeded: true
         },
     }
@@ -35,7 +36,7 @@ const settings = definePluginSettings(
 
 export default definePlugin({
     name: "ImplicitRelationships",
-    description: "Shows your implicit relationships in the Friends tab.",
+    description: "在好友选项卡中显示你的隐式关系。",
     tags: ["Friends", "Servers"],
     authors: [Devs.Dolfies],
     settings,
@@ -46,7 +47,7 @@ export default definePlugin({
             find: "#{intl::FRIENDS_ALL_HEADER}",
             replacement: {
                 match: /toString\(\)\}\);case (\i\.\i)\.PENDING/,
-                replace: 'toString()});case $1.IMPLICIT:return "Implicit — "+arguments[1];case $1.BLOCKED'
+                replace: 'toString()});case $1.IMPLICIT:return "隐式关系 — "+arguments[1];case $1.BLOCKED'
             },
         },
         // No friends page
@@ -62,7 +63,7 @@ export default definePlugin({
             find: "#{intl::FRIENDS_SECTION_ONLINE}),className:",
             replacement: {
                 match: /,{id:(\i\.\i)\.PENDING,show:.+?className:(\i\.\i)(?=\},\{id:)/,
-                replace: (rest, relationShipTypes, className) => `,{id:${relationShipTypes}.IMPLICIT,show:true,className:${className},content:"Implicit"}${rest}`
+                replace: (rest, relationShipTypes, className) => `,{id:${relationShipTypes}.IMPLICIT,show:true,className:${className},content:"隐式关系"}${rest}`
             }
         },
         // Sections content

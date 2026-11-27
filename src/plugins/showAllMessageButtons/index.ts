@@ -21,7 +21,7 @@ import definePlugin from "@utils/types";
 
 export default definePlugin({
     name: "ShowAllMessageButtons",
-    description: "Always show all message buttons no matter if you are holding the shift key or not.",
+    description: "始终显示所有消息操作按钮，无需按住 Shift。",
     tags: ["Chat", "Utility"],
     authors: [Devs.Nuckyz],
 

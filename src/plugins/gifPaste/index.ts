@@ -23,7 +23,7 @@ import { ExpressionPickerStore } from "@webpack/common";
 
 export default definePlugin({
     name: "GifPaste",
-    description: "Makes picking a gif in the gif picker insert a link into the chatbox instead of instantly sending it",
+    description: "在 GIF 选择器中选择 GIF 时，将链接填入聊天框",
     tags: ["Media", "Chat"],
     authors: [Devs.Ven],
 

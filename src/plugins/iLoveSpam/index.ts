@@ -21,7 +21,7 @@ import definePlugin from "@utils/types";
 
 export default definePlugin({
     name: "iLoveSpam",
-    description: "Do not hide messages from 'likely spammers'",
+    description: "显示由「疑似垃圾消息发送者」发送的消息",
     tags: ["Utility", "Chat"],
     authors: [Devs.botato, Devs.Nyako],
     patches: [

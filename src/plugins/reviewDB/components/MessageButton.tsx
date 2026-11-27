@@ -25,7 +25,7 @@ const iconClasses = findCssClassesLazy("button", "wrapper", "disabled", "separat
 
 export function DeleteButton({ onClick }: { onClick(): void; }) {
     return (
-        <Tooltip text="Delete Review">
+        <Tooltip text="删除评价">
             {props => (
                 <div
                     {...props}
@@ -42,7 +42,7 @@ export function DeleteButton({ onClick }: { onClick(): void; }) {
 
 export function ReportButton({ onClick }: { onClick(): void; }) {
     return (
-        <Tooltip text="Report Review">
+        <Tooltip text="举报评价">
             {props => (
                 <div
                     {...props}
@@ -64,7 +64,7 @@ export function ReportButton({ onClick }: { onClick(): void; }) {
 
 export function BlockButton({ onClick, isBlocked }: { onClick(): void; isBlocked: boolean; }) {
     return (
-        <Tooltip text={`${isBlocked ? "Unblock" : "Block"} user`}>
+        <Tooltip text={`${isBlocked ? "解除屏蔽" : "屏蔽"}用户`}>
             {props => (
                 <div
                     {...props}

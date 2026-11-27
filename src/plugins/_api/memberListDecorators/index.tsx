@@ -23,7 +23,7 @@ import managedStyle from "./style.css?managed";
 
 export default definePlugin({
     name: "MemberListDecoratorsAPI",
-    description: "API to add decorators to member list (both in servers and DMs)",
+    description: "向服务器和私信的成员列表添加装饰的 API",
     authors: [Devs.TheSun, Devs.Ven],
 
     managedStyle,

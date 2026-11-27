@@ -57,7 +57,7 @@ function ReplyTimestamp({
 
 export default definePlugin({
     name: "ReplyTimestamp",
-    description: "Shows a timestamp on replied-message previews",
+    description: "在回复引用的消息预览上显示时间戳",
     tags: ["Chat", "Appearance"],
     authors: [Devs.Kyuuhachi],
 

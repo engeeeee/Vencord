@@ -20,8 +20,8 @@ import { maybePromptToUpdate } from "@utils/updater";
 
 export function handleComponentFailed() {
     maybePromptToUpdate(
-        "Uh Oh! Failed to render this Page." +
-        " However, there is an update available that might fix it." +
-        " Would you like to update and restart now?"
+        "无法加载此页面。" +
+        "有一个更新可能修复此问题。" +
+        "要立即更新并重启吗？"
     );
 }

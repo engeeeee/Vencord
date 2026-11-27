@@ -23,7 +23,7 @@ import definePlugin from "@utils/types";
 
 export default definePlugin({
     name: "NoticesAPI",
-    description: "Fixes notices being automatically dismissed",
+    description: "修复通知横幅被自动关闭的问题",
     authors: [Devs.Ven],
     required: true,
     patches: [

@@ -10,10 +10,10 @@ import { chooseFile, saveFile } from "@utils/web";
 import { moment, showToast } from "@webpack/common";
 
 const toastSuccess = () =>
-    showToast({ text: "Settings successfully imported. Restart to apply changes!", variant: "success" });
+    showToast({ text: "设置已导入。重启后生效。", variant: "success" });
 
 const toastFailure = (err: any) =>
-    showToast({ text: `Failed to import settings: ${String(err)}`, variant: "critical" });
+    showToast({ text: `无法导入设置：${String(err)}`, variant: "critical" });
 
 const logger = new Logger("SettingsSync:Offline", "#39b7e0");
 
@@ -37,18 +37,18 @@ export async function importSettings(data: string) {
         var parsed = JSON.parse(data);
     } catch (err) {
         console.log(data);
-        throw new Error("Failed to parse JSON: " + String(err));
+        throw new Error("无法解析 JSON：" + String(err));
     }
 
     if (!isSafeObject(parsed))
-        throw new Error("Unsafe Settings");
+        throw new Error("设置文件不安全");
 
     if ("settings" in parsed && "quickCss" in parsed) {
         Object.assign(PlainSettings, parsed.settings);
         await VencordNative.settings.set(parsed.settings);
         await VencordNative.quickCss.set(parsed.quickCss);
     } else
-        throw new Error("Invalid Settings. Is this even a Vencord Settings file?");
+        throw new Error("设置文件无效。请确认这是 Vencord 设置文件。");
 }
 
 export async function exportSettings({ minify }: { minify?: boolean; } = {}) {
@@ -73,7 +73,7 @@ export async function uploadSettingsBackup(showToast = true): Promise<void> {
     if (IS_DISCORD_DESKTOP) {
         const [file] = await DiscordNative.fileManager.openFiles({
             filters: [
-                { name: "Vencord Settings Backup", extensions: ["json"] },
+                { name: "Vencord 设置备份", extensions: ["json"] },
                 { name: "all", extensions: ["*"] }
             ]
         });

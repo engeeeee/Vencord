@@ -122,8 +122,8 @@ function ChangeDecorationModal(props: RenderModalProps) {
 
     const data = [
         {
-            title: "Your Decorations",
-            subtitle: "You can delete your own decorations by right clicking on them.",
+            title: "你的装饰",
+            subtitle: "右键点击你自己的装饰即可删除。",
             sectionKey: "ownDecorations",
             items: ["none", ...ownDecorations, "create"]
         },
@@ -138,16 +138,16 @@ function ChangeDecorationModal(props: RenderModalProps) {
 
     return <Modal
         {...props}
-        title="Change Decoration"
+        title="更改装饰"
         size="lg"
         actions={[
             {
-                text: "Cancel",
+                text: "取消",
                 variant: "secondary",
                 onClick: props.onClose
             },
             {
-                text: "Apply",
+                text: "应用",
                 variant: "primary",
                 onClick: () => {
                     selectDecoration(tryingDecoration!).then(props.onClose);
@@ -157,7 +157,7 @@ function ChangeDecorationModal(props: RenderModalProps) {
         ]}
         preview={
             <div className={cl("modal-footer-btn-container", Margins.top8)}>
-                <Tooltip text="Join Decor's Discord Server for notifications on your decoration's review, and when new presets are released">
+                <Tooltip text="加入 Decor 的 Discord 服务器，以接收装饰审核结果和新预设发布通知">
                     {tooltipProps => <Button
                         {...tooltipProps}
                         onClick={async () => {
@@ -175,16 +175,16 @@ function ChangeDecorationModal(props: RenderModalProps) {
                         }}
                         variant="link"
                     >
-                        Discord Server
+                        Discord 服务器
                     </Button>}
                 </Tooltip>
                 <Button
                     onClick={() => {
                         confirmAction({
-                            title: "Log Out",
-                            subtitle: "Are you sure you want to log out of Decor?",
-                            confirmText: "Log Out",
-                            cancelText: "Cancel",
+                            title: "退出登录",
+                            subtitle: "确定要退出 Decor 登录吗？",
+                            confirmText: "退出登录",
+                            cancelText: "取消",
                             onConfirm() {
                                 useAuthorizationStore.getState().remove(UserStore.getCurrentUser().id);
                                 props.onClose();
@@ -193,7 +193,7 @@ function ChangeDecorationModal(props: RenderModalProps) {
                     }}
                     variant="dangerSecondary"
                 >
-                    Log Out
+                    退出登录
                 </Button>
             </div>
         }
@@ -210,7 +210,7 @@ function ChangeDecorationModal(props: RenderModalProps) {
                                     onSelect={() => setTryingDecoration(null)}
                                 />;
                             case "create":
-                                return <Tooltip text="You already have a decoration pending review" shouldShow={hasDecorationPendingReview}>
+                                return <Tooltip text="你已有一项装饰等待审核" shouldShow={hasDecorationPendingReview}>
                                     {tooltipProps => <DecorationGridCreate
                                         className={cl("change-decoration-modal-decoration")}
                                         {...tooltipProps}
@@ -219,7 +219,7 @@ function ChangeDecorationModal(props: RenderModalProps) {
                                 </Tooltip>;
                         }
                     } else {
-                        return <Tooltip text={"Pending review"} shouldShow={item.reviewed === false}>
+                        return <Tooltip text={"等待审核"} shouldShow={item.reviewed === false}>
                             {tooltipProps => (
                                 <DecorDecorationGridDecoration
                                     {...tooltipProps}
@@ -245,7 +245,7 @@ function ChangeDecorationModal(props: RenderModalProps) {
                 />
                 {isActiveDecorationPreset &&
                     <Heading className={Margins.bottom8} style={{ color: "var(--text-strong, var(--text-default))" }}>
-                        Part of the {activeDecorationPreset.name} Preset
+                        属于 {activeDecorationPreset.name} 预设
                     </Heading>
                 }
                 {typeof activeSelectedDecoration === "object" &&
@@ -258,12 +258,12 @@ function ChangeDecorationModal(props: RenderModalProps) {
                 }
                 {activeDecorationHasAuthor && (
                     <Paragraph key={`createdBy-${activeSelectedDecoration.authorId}`}>
-                        Created by {Parser.parse(`<@${activeSelectedDecoration.authorId}>`)}
+                        创作者 {Parser.parse(`<@${activeSelectedDecoration.authorId}>`)}
                     </Paragraph>
                 )}
                 {isActiveDecorationPreset && (
                     <Button onClick={() => copyWithToast(activeDecorationPreset.id)}>
-                        Copy Preset ID
+                        复制预设 ID
                     </Button>
                 )}
             </div>

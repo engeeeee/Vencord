@@ -34,7 +34,8 @@ import { Modal, openModal, Parser, useState } from "@webpack/common";
 
 const settings = definePluginSettings({
     replaceMessageContents: {
-        description: "Replace timestamps in message contents",
+        displayName: "替换消息中的时间戳",
+        description: "将消息中的时间文字转换为时间戳",
         type: OptionType.BOOLEAN,
         default: true,
     },
@@ -69,17 +70,17 @@ function PickerModal(props: RenderModalProps) {
     return (
         <Modal
             {...props}
-            title="Timestamp Picker"
+            title="时间戳选择器"
             actions={[
                 {
-                    text: "Copy",
+                    text: "复制",
                     variant: "secondary",
                     onClick() {
                         copyWithToast(formatted);
                     }
                 },
                 {
-                    text: "Insert",
+                    text: "插入",
                     variant: "primary",
                     onClick() {
                         insertTextIntoChatInputBox(formatted + " ");
@@ -98,7 +99,7 @@ function PickerModal(props: RenderModalProps) {
                 }}
             />
 
-            <Heading className={cl("format-heading")}>Format</Heading>
+            <Heading className={cl("format-heading")}>格式</Heading>
             <Grid columns={3} className={cl("format-grid")}>
                 {Formats.map(m =>
                     <Button
@@ -112,7 +113,7 @@ function PickerModal(props: RenderModalProps) {
             </Grid>
 
             <Heading>
-                Raw Markdown:
+                Markdown 源码：
                 <InlineCode className={cl("raw-code")}>{formatted}</InlineCode>
             </Heading>
         </Modal>
@@ -143,7 +144,7 @@ const SendTimestampButton: ChatBarButtonFactory = ({ isAnyChat }) => {
 
     return (
         <ChatBarButton
-            tooltip="Insert Timestamp"
+            tooltip="插入时间戳"
             onClick={() => openModal(props => <PickerModal {...props} />)}
             buttonProps={{ "aria-haspopup": "dialog" }}
         >
@@ -154,7 +155,7 @@ const SendTimestampButton: ChatBarButtonFactory = ({ isAnyChat }) => {
 
 export default definePlugin({
     name: "SendTimestamps",
-    description: "Send timestamps easily via chat box button & text shortcuts. Read the extended description!",
+    description: "可通过聊天输入栏按钮和文字快捷方式发送时间戳。详见插件的用法说明。",
     tags: ["Chat", "Commands"],
     authors: [Devs.Ven, Devs.Tyler, Devs.Grzesiek11],
     settings,
@@ -183,14 +184,13 @@ export default definePlugin({
         return (
             <>
                 <Paragraph>
-                    To quickly send time only timestamps, include timestamps formatted as `HH:MM` (including the backticks!) in your message.
+                    要快速发送仅含时间的时间戳，可在消息中输入 `HH:MM`，记得保留反引号。
                 </Paragraph>
                 <Paragraph>
-                    See below for examples.
-                    If you need anything more specific, use the Date button in the chat bar!
+                    示例见下方。需要指定更具体的日期或时间时，请使用聊天输入栏上的日期按钮。
                 </Paragraph>
                 <Paragraph>
-                    <Heading className={cl("desc-heading")}>Examples</Heading>
+                    <Heading className={cl("desc-heading")}>示例</Heading>
                     <ul>
                         {samples.map(s => (
                             <li key={s}>

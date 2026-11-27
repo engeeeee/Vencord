@@ -75,46 +75,49 @@ const messageFetchQueue = new Queue();
 
 const settings = definePluginSettings({
     messageBackgroundColor: {
-        description: "Background color for messages in rich embeds",
+        displayName: "消息背景颜色",
+        description: "富嵌入中消息的背景颜色",
         type: OptionType.BOOLEAN
     },
     automodEmbeds: {
-        description: "Use automod embeds instead of rich embeds (smaller but less info)",
+        displayName: "AutoMod 嵌入",
+        description: "使用 AutoMod 嵌入代替富嵌入。其占用空间更小，显示的信息也更少",
         type: OptionType.SELECT,
         options: [
             {
-                label: "Always use automod embeds",
+                label: "始终使用 AutoMod 嵌入",
                 value: "always"
             },
             {
-                label: "Prefer automod embeds, but use rich embeds if some content can't be shown",
+                label: "优先使用 AutoMod 嵌入。如有内容无法显示，则使用富嵌入",
                 value: "prefer"
             },
             {
-                label: "Never use automod embeds",
+                label: "从不使用 AutoMod 嵌入",
                 value: "never",
                 default: true
             }
         ]
     },
     listMode: {
-        description: "Whether to use ID list as blacklist or whitelist",
+        displayName: "列表模式",
+        description: "选择将 ID 列表用作屏蔽列表或允许列表",
         type: OptionType.SELECT,
         options: [
             {
-                label: "Blacklist",
+                label: "屏蔽列表",
                 value: "blacklist",
                 default: true
             },
             {
-                label: "Whitelist",
+                label: "允许列表",
                 value: "whitelist"
             }
         ]
     },
     idList: {
-        displayName: "ID List",
-        description: "Guild/channel/user IDs to blacklist or whitelist (separate with comma)",
+        displayName: "ID 列表",
+        description: "以逗号分隔要屏蔽或允许的服务器、频道和用户 ID",
         type: OptionType.STRING,
         default: "",
         multiline: true,
@@ -123,7 +126,7 @@ const settings = definePluginSettings({
         type: OptionType.COMPONENT,
         component: () => (
             <Button onClick={() => messageCache.clear()}>
-                Clear the linked message cache
+                清除链接消息缓存
             </Button>
         )
     }
@@ -193,9 +196,9 @@ function getImages(message: Message): Attachment[] {
 
 function noContent(attachments: number, embeds: number) {
     if (!attachments && !embeds) return "";
-    if (!attachments) return `[no content, ${embeds} embed${embeds !== 1 ? "s" : ""}]`;
-    if (!embeds) return `[no content, ${attachments} attachment${attachments !== 1 ? "s" : ""}]`;
-    return `[no content, ${attachments} attachment${attachments !== 1 ? "s" : ""} and ${embeds} embed${embeds !== 1 ? "s" : ""}]`;
+    if (!attachments) return `[无文本，${embeds} 个嵌入]`;
+    if (!embeds) return `[无文本，${attachments} 个附件]`;
+    return `[无文本，${attachments} 个附件、${embeds} 个嵌入]`;
 }
 
 function requiresRichEmbed(message: Message) {
@@ -290,8 +293,8 @@ function MessageEmbedAccessory({ message }: { message: Message; }) {
 }
 
 function getChannelLabelAndIconUrl(channel: Channel) {
-    if (channel.isDM()) return ["Direct Message", IconUtils.getUserAvatarURL(UserStore.getUser(channel.recipients[0]))];
-    if (channel.isGroupDM()) return ["Group DM", IconUtils.getChannelIconURL(channel)];
+    if (channel.isDM()) return ["私信", IconUtils.getUserAvatarURL(UserStore.getUser(channel.recipients[0]))];
+    if (channel.isGroupDM()) return ["群组私信", IconUtils.getChannelIconURL(channel)];
     return ["Server", IconUtils.getGuildIconURL(GuildStore.getGuild(channel.guild_id))];
 }
 
@@ -382,7 +385,7 @@ function AutomodEmbedAccessory(props: MessageEmbedProps): JSX.Element | null {
 
 export default definePlugin({
     name: "MessageLinkEmbeds",
-    description: "Adds a preview to messages that link another message",
+    description: "为包含其他消息链接的消息添加预览",
     tags: ["Chat", "Appearance"],
     authors: [Devs.TheSun, Devs.Ven, Devs.RyanCaoDev],
     dependencies: ["MessageAccessoriesAPI", "MessageUpdaterAPI", "UserSettingsAPI"],

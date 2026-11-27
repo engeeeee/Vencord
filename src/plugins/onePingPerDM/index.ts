@@ -14,28 +14,31 @@ import { ChannelStore, ReadStateStore, UserStore } from "@webpack/common";
 const settings = definePluginSettings({
     channelToAffect: {
         type: OptionType.SELECT,
-        description: "Select the type of DM for the plugin to affect",
+        displayName: "应用范围",
+        description: "选择此插件适用的私信类型",
         options: [
-            { label: "Both", value: "both_dms", default: true },
-            { label: "User DMs", value: "user_dm" },
-            { label: "Group DMs", value: "group_dm" },
+            { label: "个人和群组私信", value: "both_dms", default: true },
+            { label: "个人私信", value: "user_dm" },
+            { label: "群组私信", value: "group_dm" },
         ]
     },
     allowMentions: {
         type: OptionType.BOOLEAN,
-        description: "Receive audio pings for @mentions",
+        displayName: "允许提及提醒",
+        description: "收到 @提及时播放提示音",
         default: false,
     },
     allowEveryone: {
         type: OptionType.BOOLEAN,
-        description: "Receive audio pings for @everyone and @here in group DMs",
+        displayName: "允许全员提及提醒",
+        description: "在群组私信中收到 @everyone 或 @here 时播放提示音",
         default: false,
     },
 });
 
 export default definePlugin({
     name: "OnePingPerDM",
-    description: "If unread messages are sent by a user in DMs multiple times, you'll only receive one audio ping. Read the messages to reset the limit",
+    description: "同一用户在私信中连续发送多条未读消息时，只播放一次提示音。读完消息即可重置",
     tags: ["Notifications", "Customisation"],
     authors: [Devs.ProffDea],
     settings,

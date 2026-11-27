@@ -28,14 +28,16 @@ let style: HTMLStyleElement;
 const settings = definePluginSettings({
     blurAmount: {
         type: OptionType.NUMBER,
-        description: "Blur Amount (in pixels)",
+        displayName: "模糊程度",
+        description: "模糊半径，以像素为单位",
         default: 10,
         min: 0,
         onChange: setCss
     },
     ignoredChannels: {
         type: OptionType.STRING,
-        description: "List of channel IDs to not blur attachments in, separated by a space or comma",
+        displayName: "忽略的频道",
+        description: "这些频道的附件保持清晰。请用空格或逗号分隔频道 ID",
         default: "",
         multiline: true,
     }
@@ -57,7 +59,7 @@ function setCss() {
 
 export default definePlugin({
     name: "BlurNSFW",
-    description: "Blur attachments in NSFW channels until hovered",
+    description: "模糊年龄限制频道中的附件，悬停后显示",
     tags: ["Privacy", "Appearance"],
     authors: [Devs.Ven],
     settings,

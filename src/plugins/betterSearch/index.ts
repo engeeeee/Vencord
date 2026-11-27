@@ -136,7 +136,7 @@ const customAutocompleteEntries = customFilters.map(filter => ({
 export default definePlugin({
     name: "BetterSearch",
     authors: [Devs.theo],
-    description: "Allows you to use channel message search options that aren't normally available",
+    description: "解锁通常不可用的频道消息搜索选项",
 
     patches: [
         {

@@ -36,11 +36,11 @@ function validate(url: string, directives: string[]) {
 function getMessage(url: string, directives: string[], callerName: string) {
     const domain = new URL(url).host;
 
-    const message = `${callerName} wants to allow connections to ${domain}`;
+    const message = `${callerName}请求允许连接到 ${domain}`;
 
     let detail =
-        `Unless you recognise and fully trust ${domain}, you should cancel this request!\n\n` +
-        `You will have to fully close and restart ${IS_DISCORD_DESKTOP ? "Discord" : "Vesktop"} for the changes to take effect.`;
+        `如果你不认识或不完全信任 ${domain}，请取消此请求。\n\n` +
+        `需要完全退出并重启 ${IS_DISCORD_DESKTOP ? "Discord" : "Vesktop"}，更改才会生效。`;
 
     if (directives.length === 1 && directives[0] === "connect-src") {
         return { message, detail };
@@ -51,11 +51,11 @@ function getMessage(url: string, directives: string[], callerName: string) {
         .map(type => {
             switch (type) {
                 case "img-src":
-                    return "Images";
+                    return "图片";
                 case "style-src":
-                    return "CSS & Themes";
+                    return "CSS 和主题";
                 case "font-src":
-                    return "Fonts";
+                    return "字体";
                 default:
                     throw new Error(`Illegal CSP directive: ${type}`);
             }
@@ -63,7 +63,7 @@ function getMessage(url: string, directives: string[], callerName: string) {
         .sort()
         .join(", ");
 
-    detail = `The following types of content will be allowed to load from ${domain}:\n${contentTypes}\n\n${detail}`;
+    detail = `将允许从 ${domain} 加载下列内容：\n${contentTypes}\n\n${detail}`;
 
     return { message, detail };
 }
@@ -82,11 +82,11 @@ async function addCspRule(_: IpcMainInvokeEvent, url: string, directives: string
     const { checkboxChecked, response } = await dialog.showMessageBox({
         ...getMessage(url, directives, callerName),
         type: callerName ? "info" : "warning",
-        title: "Vencord Host Permissions",
-        buttons: ["Cancel", "Allow"],
+        title: "Vencord 域名权限",
+        buttons: ["取消", "允许"],
         defaultId: 0,
         cancelId: 0,
-        checkboxLabel: `I fully trust ${domain} and understand the risks of allowing connections to it.`,
+        checkboxLabel: `我完全信任 ${domain}，并了解允许连接到此域名的风险。`,
         checkboxChecked: false,
     });
 

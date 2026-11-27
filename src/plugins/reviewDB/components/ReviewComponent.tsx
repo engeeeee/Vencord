@@ -38,7 +38,7 @@ const BotTagClasses = findCssClassesLazy("botTagVerified", "botTagRegular", "bot
 
 const dateFormat = new Intl.DateTimeFormat();
 
-const ensureToken = async () => await getToken() || showToast({ text: "You must be logged in to perform this action!", variant: "critical" });
+const ensureToken = async () => await getToken() || showToast({ text: "请先登录，再执行此操作。", variant: "critical" });
 
 export default function ReviewComponent({ review, refetch, profileId }: { review: Review; refetch(): void; profileId: string; }) {
     const [showAll, setShowAll] = useState(false);
@@ -59,10 +59,10 @@ export default function ReviewComponent({ review, refetch, profileId }: { review
         if (!await ensureToken()) return;
 
         await confirmAction({
-            title: "Are you sure?",
-            subtitle: "Do you really want to delete this review?",
-            confirmText: "Delete",
-            cancelText: "Nevermind",
+            title: "确定吗？",
+            subtitle: "确定要删除这条评价吗？",
+            confirmText: "删除",
+            cancelText: "取消",
             async onConfirm() {
                 const res = await deleteReview(review.id);
                 if (res) refetch();
@@ -74,10 +74,10 @@ export default function ReviewComponent({ review, refetch, profileId }: { review
         if (!await ensureToken()) return;
 
         await confirmAction({
-            title: "Are you sure?",
-            subtitle: "Do you really want to report this review?",
-            confirmText: "Report",
-            cancelText: "Nevermind",
+            title: "确定吗？",
+            subtitle: "确定要举报这条评价吗？",
+            confirmText: "举报",
+            cancelText: "取消",
             async onConfirm() {
                 await reportReview(review.id);
             },
@@ -93,10 +93,10 @@ export default function ReviewComponent({ review, refetch, profileId }: { review
             return unblockUser(review.sender.discordID);
 
         await confirmAction({
-            title: "Are you sure?",
-            subtitle: "Do you really want to block this user? They will be unable to leave further reviews on your profile. You can unblock users in the plugin settings.",
-            confirmText: "Block",
-            cancelText: "Nevermind",
+            title: "确定吗？",
+            subtitle: "确定要屏蔽此用户吗？对方将无法继续在你的个人资料上留下评价。你可以在插件设置中解除屏蔽。",
+            confirmText: "屏蔽",
+            cancelText: "取消",
             async onConfirm() {
                 await blockUser(review.sender.discordID);
             },
@@ -107,7 +107,7 @@ export default function ReviewComponent({ review, refetch, profileId }: { review
         if (isVoting) return;
 
         if (review.sender.discordID === Auth.user?.discordID) {
-            return showToast({ text: "You cannot vote on your own review.", variant: "critical" });
+            return showToast({ text: "你无法给自己的评价投票。", variant: "critical" });
         }
 
         setIsVoting(true);
@@ -194,15 +194,15 @@ export default function ReviewComponent({ review, refetch, profileId }: { review
                         className={classes(BotTagClasses.botTagVerified, BotTagClasses.botTagRegular, BotTagClasses.px, BotTagClasses.rem)}
                         style={{ marginLeft: "4px" }}>
                         <span className={BotTagClasses.botText}>
-                            System
+                            系统
                         </span>
                     </span>
                 )}
             </div>
             {isAuthorBlocked && (
                 <ReviewBadge
-                    name="You have blocked this user"
-                    description="You have blocked this user"
+                    name="你已屏蔽此用户"
+                    description="你已屏蔽此用户"
                     icon="/assets/aaee57e0090991557b66.svg"
                     type={0}
                     onClick={() => openBlockModal()}
@@ -222,7 +222,7 @@ export default function ReviewComponent({ review, refetch, profileId }: { review
                         <>
                             {Parser.parseGuildEventDescription(review.comment.substring(0, 200))}...
                             <br />
-                            <a onClick={() => setShowAll(true)}>Read more</a>
+                            <a onClick={() => setShowAll(true)}>阅读更多</a>
                         </>
                     )
                     : Parser.parseGuildEventDescription(review.comment)}

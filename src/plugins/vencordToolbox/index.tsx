@@ -34,7 +34,8 @@ export const settings = definePluginSettings({
     showPluginMenu: {
         type: OptionType.BOOLEAN,
         default: true,
-        description: "Show the plugins menu in the toolbox",
+        displayName: "显示插件菜单",
+        description: "在工具箱中显示插件菜单",
     }
 });
 
@@ -68,7 +69,7 @@ function VencordPopoutButton() {
                     ref={buttonRef}
                     className="vc-toolbox-btn"
                     onClick={() => setShow(v => !v)}
-                    tooltip={isShown ? null : "Vencord Toolbox"}
+                    tooltip={isShown ? null : "Vencord 工具箱"}
                     icon={() => <Icon isShown={isShown} />}
                     selected={isShown}
                 />
@@ -79,7 +80,7 @@ function VencordPopoutButton() {
 
 export default definePlugin({
     name: "VencordToolbox",
-    description: "Adds a button to the titlebar that houses Vencord quick actions",
+    description: "在标题栏中添加一个按钮，用于访问 Vencord 快捷操作",
     tags: ["Utility", "Developers"],
     authors: [Devs.Ven, Devs.AutumnVN],
 

@@ -8,5 +8,5 @@ export const Example: React.FC<{
     shigged?: number,
 }> = ({ real, shigged }) => <>
     <p>{`Shigg${real ? `ies${shigged === 0x1B ? "t" : ""}` : "y"}`}</p>
-    <button onClick={handleClick}>Click Me</button>
+    <button onClick={handleClick}>点击这里</button>
 </>;

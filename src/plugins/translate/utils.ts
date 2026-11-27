@@ -87,7 +87,7 @@ export async function translate(kind: "received" | "sent", text: string): Promis
     } catch (e) {
         const userMessage = typeof e === "string"
             ? e
-            : "Something went wrong. If this issue persists, please check the console or ask for help in the support server.";
+            : "发生错误。如果问题持续出现，请查看控制台或前往支持服务器求助。";
 
         showToast({ text: userMessage, variant: "critical" });
 
@@ -131,12 +131,12 @@ function fallbackToGoogle(text: string, sourceLang: string, targetLang: string):
 }
 
 const showDeeplApiQuotaToast = onlyOnce(
-    () => showToast({ text: "Deepl API quota exceeded. Falling back to Google Translate", variant: "critical" })
+    () => showToast({ text: "DeepL API 配额已用尽，改用 Google 翻译", variant: "critical" })
 );
 
 async function deeplTranslate(text: string, sourceLang: string, targetLang: string): Promise<TranslationValue> {
     if (!settings.store.deeplApiKey) {
-        showToast({ text: "DeepL API key is not set. Resetting to Google", variant: "critical" });
+        showToast({ text: "尚未设置 DeepL API 密钥，已恢复使用 Google 翻译", variant: "critical" });
 
         settings.store.service = "google";
         resetLanguageDefaults();
@@ -159,9 +159,9 @@ async function deeplTranslate(text: string, sourceLang: string, targetLang: stri
         case 200:
             break;
         case -1:
-            throw "Failed to connect to DeepL API: " + data;
+            throw "无法连接 DeepL API：" + data;
         case 403:
-            throw "Invalid DeepL API key or version";
+            throw "DeepL API 密钥或版本无效";
         case 456:
             showDeeplApiQuotaToast();
             return fallbackToGoogle(text, sourceLang, targetLang);
@@ -187,7 +187,7 @@ async function kagiTranslate(text: string, sourceLang: string, targetLang: strin
         case 200:
             break;
         case 401:
-            throw "Invalid or expired Kagi session token";
+            throw "Kagi 会话令牌无效或已过期";
         default:
             throw new Error(`Failed to translate "${text}" (${sourceLang} -> ${targetLang})\n${status} ${data}`);
     }

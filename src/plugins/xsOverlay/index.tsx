@@ -94,7 +94,8 @@ const notificationsShouldNotify = findByCodeLazy(".SUPPRESS_NOTIFICATIONS))retur
 const settings = definePluginSettings({
     webSocketPort: {
         type: OptionType.NUMBER,
-        description: "Websocket port",
+        displayName: "WebSocket 端口",
+        description: "WebSocket 端口",
         default: 42070,
         min: 1,
         max: 65535,
@@ -104,73 +105,83 @@ const settings = definePluginSettings({
     },
     preferUDP: {
         type: OptionType.BOOLEAN,
-        displayName: "Prefer UDP",
-        description: "Enable if you use an older build of XSOverlay unable to connect through websockets. This setting is ignored on web.",
+        displayName: "优先使用 UDP",
+        description: "如果使用不支持 WebSocket 连接的旧版 XSOverlay，请启用此项。网页版会忽略此项。",
         default: false,
         disabled: () => IS_WEB
     },
     botNotifications: {
         type: OptionType.BOOLEAN,
-        description: "Allow bot notifications",
+        displayName: "机器人通知",
+        description: "允许显示机器人通知",
         default: false
     },
     serverNotifications: {
         type: OptionType.BOOLEAN,
-        description: "Allow server notifications",
+        displayName: "服务器通知",
+        description: "允许显示服务器通知",
         default: true
     },
     dmNotifications: {
         type: OptionType.BOOLEAN,
-        displayName: "DM Notifications",
-        description: "Allow Direct Message notifications",
+        displayName: "个人私信通知",
+        description: "允许显示个人私信通知",
         default: true
     },
     groupDmNotifications: {
         type: OptionType.BOOLEAN,
-        displayName: "Group DM Notifications",
-        description: "Allow Group DM notifications",
+        displayName: "群组私信通知",
+        description: "允许显示群组私信通知",
         default: true
     },
     callNotifications: {
         type: OptionType.BOOLEAN,
-        description: "Allow call notifications",
+        displayName: "通话通知",
+        description: "允许显示通话通知",
         default: true
     },
     pingColor: {
         type: OptionType.STRING,
-        description: "User mention color",
+        displayName: "用户提及颜色",
+        description: "用户提及颜色",
         default: "#7289da"
     },
     channelPingColor: {
         type: OptionType.STRING,
-        description: "Channel mention color",
+        displayName: "频道提及颜色",
+        description: "频道提及颜色",
         default: "#8a2be2"
     },
     soundPath: {
         type: OptionType.STRING,
-        description: "Notification sound (default/warning/error)",
+        displayName: "通知提示音",
+        description: "通知提示音（default、warning 或 error）",
         default: "default"
     },
     timeout: {
         type: OptionType.NUMBER,
-        description: "Notification duration (secs)",
+        displayName: "通知显示时长",
+        description: "通知显示时长（秒）",
         default: 3,
         min: 0
     },
     lengthBasedTimeout: {
         type: OptionType.BOOLEAN,
-        description: "Extend duration with message length",
+        displayName: "按消息长度延长显示时间",
+        description: "消息越长，通知显示时间越长",
         default: true
     },
     opacity: {
         type: OptionType.SLIDER,
-        description: "Notif opacity",
+        displayName: "不透明度",
+        description: "通知的不透明度",
         default: 1,
         markers: makeRange(0, 1, 0.1)
     },
     volume: {
         type: OptionType.SLIDER,
-        description: "Volume",
+        displayName: "音量",
+        description: "音量",
         default: 0.2,
         markers: makeRange(0, 1, 0.1)
     },
@@ -192,7 +203,7 @@ const Native = VencordNative.pluginHelpers.XSOverlay as PluginNative<typeof impo
 
 export default definePlugin({
     name: "XSOverlay",
-    description: "Forwards discord notifications to XSOverlay, for easy viewing in VR",
+    description: "将 Discord 通知转发至 XSOverlay，方便在 VR 中查看",
     tags: ["Notifications"],
     authors: [Devs.Nyako],
     searchTerms: ["vr", "notify"],
@@ -203,7 +214,7 @@ export default definePlugin({
         CALL_UPDATE({ call }: { call: Call; }) {
             if (call?.ringing?.includes(UserStore.getCurrentUser().id) && settings.store.callNotifications) {
                 const channel = ChannelStore.getChannel(call.channel_id);
-                sendOtherNotif("Incoming call", `${channel.name} is calling you...`);
+                sendOtherNotif("来电", `${channel.name} 正在呼叫你…`);
             }
         },
         MESSAGE_CREATE({ message, optimistic }: { message: Message; optimistic: boolean; }) {
@@ -312,8 +323,8 @@ export default definePlugin({
 
     settingsAboutComponent: () => (
         <>
-            <Button onClick={() => sendOtherNotif("This is a test notification! explode", "Hello from Vendor!")}>
-                Send test notification
+            <Button onClick={() => sendOtherNotif("这是一条测试通知！", "Vencord 向你问好！")}>
+                发送测试通知
             </Button>
         </>
     )

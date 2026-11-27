@@ -29,7 +29,7 @@ function isVesktopVersionAtLeast(version: string) {
 
 export default definePlugin({
     name: "VesktopPatches",
-    description: "Contains patches for Vesktop",
+    description: "包含 Vesktop 的补丁",
     required: true,
     authors: [Devs.Ven],
 

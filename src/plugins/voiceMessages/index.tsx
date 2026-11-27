@@ -68,7 +68,7 @@ const ctxMenuPatch: NavContextMenuPatchCallback = (children, props) => {
                 type: "icon",
                 icon: Microphone
             }}
-            label="Send Voice Message"
+            label="发送语音消息"
             action={() =>
                 openModal(modalProps => <VoiceMessageModal modalProps={modalProps} />, {
                     onCloseCallback: () => FluxDispatcher.dispatch({ type: "VENCORD_STOP_RECORDING" })
@@ -80,7 +80,7 @@ const ctxMenuPatch: NavContextMenuPatchCallback = (children, props) => {
 
 export default definePlugin({
     name: "VoiceMessages",
-    description: "Allows you to send voice messages like on mobile. To do so, right click the upload button and click Send Voice Message",
+    description: "可像在移动端一样发送语音消息。右键点击上传按钮，再选择「发送语音消息」",
     tags: ["Voice"],
     authors: [Devs.Ven, Devs.Vap, Devs.Nickyux],
     settings,
@@ -145,7 +145,7 @@ function sendAudio(blob: Blob, meta: AudioMetadata) {
             }
         });
     });
-    upload.on("error", () => showToast({ text: "Failed to upload voice message", variant: "critical" }));
+    upload.on("error", () => showToast({ text: "语音消息上传失败", variant: "critical" }));
 
     upload.upload();
 }
@@ -214,14 +214,14 @@ function VoiceMessageModal({ modalProps }: { modalProps: RenderModalProps; }) {
     return (
         <Modal
             {...modalProps}
-            title="Record Voice Message"
+            title="录制语音消息"
             actions={[{
-                text: "Send",
+                text: "发送",
                 variant: "primary",
                 onClick: () => {
                     sendAudio(blob!, meta ?? EMPTY_META);
                     modalProps.onClose();
-                    showToast({ text: "Now sending voice message... Please be patient", icon: ClockIcon, iconColor: "var(--text-default)" });
+                    showToast({ text: "正在发送语音消息，请稍候…", icon: ClockIcon, iconColor: "var(--text-default)" });
                 },
                 disabled: !blob
             }]}
@@ -244,13 +244,13 @@ function VoiceMessageModal({ modalProps }: { modalProps: RenderModalProps; }) {
                         }
                     }}
                 >
-                    Upload File
+                    上传文件
                 </Button>
             </div>
 
-            <Heading className={Margins.bottom8}>Preview</Heading>
+            <Heading className={Margins.bottom8}>预览</Heading>
             {metaError
-                ? <Paragraph className={cl("error")}>Failed to parse selected audio file: {metaError.message}</Paragraph>
+                ? <Paragraph className={cl("error")}>无法解析所选音频文件： {metaError.message}</Paragraph>
                 : (
                     <VoicePreview
                         src={blobUrl}
@@ -261,10 +261,10 @@ function VoiceMessageModal({ modalProps }: { modalProps: RenderModalProps; }) {
 
             {isUnsupportedFormat && (
                 <Card variant="warning" className={Margins.top16} defaultPadding>
-                    <Paragraph>Voice Messages have to be OggOpus to be playable on iOS. This file is <code>{blob.type}</code> so it will not be playable on iOS.</Paragraph>
+                    <Paragraph>iOS 仅能播放 Ogg Opus 格式的语音消息。此文件的格式为 <code>{blob.type}</code> ，因此无法在 iOS 上播放。</Paragraph>
 
                     <Paragraph className={Margins.top8}>
-                        To fix it, first convert it to OggOpus, for example using the <Link href="https://convertio.co/mp3-opus/">convertio web converter</Link>
+                        请先将文件转换为 Ogg Opus 格式，例如可使用 <Link href="https://convertio.co/mp3-opus/">Convertio 在线转换工具</Link>
                     </Paragraph>
                 </Card>
             )}

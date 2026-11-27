@@ -31,31 +31,29 @@ function BackupAndRestoreTab() {
         <SettingsTab>
             <Flex flexDirection="column" gap="0.5em">
                 <Card variant="warning">
-                    <Heading tag="h4">Warning</Heading>
-                    <Paragraph>Importing a settings file will overwrite your current settings.</Paragraph>
+                    <Heading tag="h4">警告</Heading>
+                    <Paragraph>导入设置文件会覆盖当前设置。</Paragraph>
                 </Card>
 
                 <Paragraph size="md" className={Margins.bottom8}>
-                    You can import and export your Vencord settings as a JSON file.
-                    This allows you to easily transfer your settings to another device,
-                    or recover your settings after reinstalling Vencord or Discord.
+                    你可以将 Vencord 设置导出为 JSON 文件，也可以从文件导入设置，方便在不同设备间迁移，或在重装 Vencord 或 Discord 后恢复设置。
                 </Paragraph>
 
-                <Heading tag="h4">Settings Export contains:</Heading>
+                <Heading tag="h4">导出的设置包括：</Heading>
                 <Text size="md" className={Margins.bottom8}>
                     <ul>
-                        <li>&mdash; Custom QuickCSS</li>
-                        <li>&mdash; Theme Links</li>
-                        <li>&mdash; Plugin Settings</li>
+                        <li>&mdash; 自定义 QuickCSS</li>
+                        <li>&mdash; 主题链接</li>
+                        <li>&mdash; 插件设置</li>
                     </ul>
                 </Text>
 
                 <Flex>
                     <Button onClick={() => uploadSettingsBackup()}>
-                        Import Settings
+                        导入设置
                     </Button>
                     <Button onClick={downloadSettingsBackup}>
-                        Export Settings
+                        导出设置
                     </Button>
                 </Flex>
             </Flex>
@@ -63,4 +61,4 @@ function BackupAndRestoreTab() {
     );
 }
 
-export default wrapTab(BackupAndRestoreTab, "Backup & Restore");
+export default wrapTab(BackupAndRestoreTab, "备份与恢复");

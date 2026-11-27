@@ -127,22 +127,22 @@ export function LocalThemesTab() {
     return (
         <Flex flexDirection="column" gap="1em">
             <Card>
-                <Heading className={Margins.bottom8}>Find Themes:</Heading>
+                <Heading className={Margins.bottom8}>查找主题：</Heading>
                 <Flex gap="0.4em" flexDirection="column" justifyContent="flex-start" className={Margins.bottom8}>
-                    <span>&ndash; <Link href="https://betterdiscord.app/themes">BetterDiscord theme list</Link></span>
+                    <span>&ndash; <Link href="https://betterdiscord.app/themes">BetterDiscord 主题列表</Link></span>
                     <span>&ndash; <Link href="https://github.com/search?q=discord+theme">GitHub</Link></span>
                 </Flex>
-                <Paragraph>If using the BD site, click on "Download" and place the downloaded .theme.css file into your themes folder.</Paragraph>
+                <Paragraph>如果使用 BetterDiscord 网站，请点击「Download」，然后将下载的 .theme.css 文件放入主题文件夹。</Paragraph>
             </Card>
 
             <Card>
-                <Heading className={Margins.bottom8}>External Resources</Heading>
-                <Paragraph>For security reasons, loading resources (styles, fonts, images, ...) from most sites is blocked.</Paragraph>
-                <Paragraph>Make sure all your assets are hosted on GitHub, GitLab, Codeberg, Imgur, Discord or Google Fonts.</Paragraph>
+                <Heading className={Margins.bottom8}>外部资源</Heading>
+                <Paragraph>出于安全考虑，大多数网站的资源（样式、字体、图片等）都无法加载。</Paragraph>
+                <Paragraph>请确保资源托管在 GitHub、GitLab、Codeberg、Imgur、Discord 或 Google Fonts 上。</Paragraph>
             </Card>
 
             <section>
-                <Heading className={Margins.bottom8}>Local Themes</Heading>
+                <Heading className={Margins.bottom8}>本地主题</Heading>
                 <QuickActionCard>
                     <>
                         {IS_WEB ?
@@ -150,7 +150,7 @@ export function LocalThemesTab() {
                                 <QuickAction
                                     text={
                                         <span>
-                                            Upload Theme
+                                            上传主题
                                             <FileInput
                                                 ref={fileInputRef}
                                                 onChange={async e => {
@@ -167,25 +167,25 @@ export function LocalThemesTab() {
                                 />
                             ) : (
                                 <QuickAction
-                                    text="Open Themes Folder"
+                                    text="打开主题文件夹"
                                     action={() => VencordNative.themes.openFolder()}
                                     Icon={FolderIcon}
                                 />
                             )}
                         <QuickAction
-                            text="Load missing Themes"
+                            text="加载缺失的主题"
                             action={refreshLocalThemes}
                             Icon={RestartIcon}
                         />
                         <QuickAction
-                            text="Edit QuickCSS"
+                            text="编辑 QuickCSS"
                             action={() => VencordNative.quickCss.openEditor()}
                             Icon={PaintbrushIcon}
                         />
 
                         {isPluginEnabled(ClientThemePlugin.name) && (
                             <QuickAction
-                                text="Edit ClientTheme"
+                                text="编辑客户端主题"
                                 action={() => openPluginModal(ClientThemePlugin)}
                                 Icon={PencilIcon}
                             />

@@ -22,7 +22,8 @@ import definePlugin, { makeRange, OptionType } from "@utils/types";
 
 const settings = definePluginSettings({
     multiplier: {
-        description: "Volume Multiplier",
+        displayName: "音量倍率",
+        description: "音量倍率",
         type: OptionType.SLIDER,
         markers: makeRange(1, 5, 0.5),
         default: 2,
@@ -50,7 +51,7 @@ interface StreamData {
 export default definePlugin({
     name: "VolumeBooster",
     authors: [Devs.Nuckyz, Devs.sadan],
-    description: "Allows you to set the user and stream volume above the default maximum",
+    description: "可将用户和直播音量调到默认上限以上",
     tags: ["Voice", "Utility"],
     settings,
 

@@ -29,7 +29,7 @@ export function CspErrorCard() {
     const allowUrl = async (url: string) => {
         const { origin: baseUrl, host } = new URL(url);
 
-        const result = await VencordNative.csp.requestAddOverride(baseUrl, ["connect-src", "img-src", "style-src", "font-src"], "Vencord Themes");
+        const result = await VencordNative.csp.requestAddOverride(baseUrl, ["connect-src", "img-src", "style-src", "font-src"], "Vencord 主题");
         if (result !== "ok") return;
 
         CspBlockedUrls.forEach(url => {
@@ -46,14 +46,14 @@ export function CspErrorCard() {
 
     return (
         <ErrorCard>
-            <Heading className={Margins.bottom8}>Blocked Resources</Heading>
-            <Paragraph>Some images, styles, or fonts were blocked because they come from disallowed domains.</Paragraph>
-            <Paragraph>It is highly recommended to move them to GitHub or Imgur. But you may also allow domains if you fully trust them.</Paragraph>
+            <Heading className={Margins.bottom8}>已拦截的资源</Heading>
+            <Paragraph>部分图片、样式或字体来自未获许可的域名，因此已被拦截。</Paragraph>
+            <Paragraph>建议将这些资源迁移到 GitHub 或 Imgur。你也可以允许自己完全信任的域名。</Paragraph>
             <Paragraph>
-                After allowing a domain, you have to fully close (from tray / task manager) and restart {IS_DISCORD_DESKTOP ? "Discord" : "Vesktop"} to apply the change.
+                允许域名后，需要从系统托盘或任务管理器彻底退出并重启 {IS_DISCORD_DESKTOP ? "Discord" : "Vesktop"}，更改才会生效。
             </Paragraph>
 
-            <Heading className={classes(Margins.top16, Margins.bottom8)}>Blocked URLs</Heading>
+            <Heading className={classes(Margins.top16, Margins.bottom8)}>已拦截的网址</Heading>
             <div className="vc-settings-csp-list">
                 {errors.map((url, i) => (
                     <div key={url}>
@@ -61,7 +61,7 @@ export function CspErrorCard() {
                         <div className="vc-settings-csp-row">
                             <Link href={url}>{url}</Link>
                             <Button variant="secondary" onClick={() => allowUrl(url)} disabled={isImgurHtmlDomain(url)}>
-                                Allow
+                                允许
                             </Button>
                         </div>
                     </div>
@@ -72,9 +72,9 @@ export function CspErrorCard() {
                 <>
                     <Divider className={classes(Margins.top8, Margins.bottom16)} />
                     <Paragraph>
-                        Imgur links should be direct links in the form of <code>https://i.imgur.com/...</code>
+                        请使用以下格式的 Imgur 直链： <code>https://i.imgur.com/...</code>
                     </Paragraph>
-                    <Paragraph>To obtain a direct link, right-click the image and select "Copy image address".</Paragraph>
+                    <Paragraph>右键点击图片，选择「复制图片地址」即可获取直链。</Paragraph>
                 </>
             )}
         </ErrorCard>

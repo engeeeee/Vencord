@@ -59,7 +59,7 @@
 }
 
 .vc-addon-author::before {
-    content: "by ";
+    content: attr(data-author-prefix);
 }
 
 .vc-addon-title-container {

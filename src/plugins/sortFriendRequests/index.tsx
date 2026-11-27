@@ -44,7 +44,8 @@ function getSince(user: User) {
 const settings = definePluginSettings({
     showDates: {
         type: OptionType.BOOLEAN,
-        description: "Show dates on friend requests",
+        displayName: "显示日期",
+        description: "在好友请求上显示日期",
         default: false,
         restartNeeded: true
     }
@@ -53,7 +54,7 @@ const settings = definePluginSettings({
 export default definePlugin({
     name: "SortFriendRequests",
     authors: [Devs.Megu],
-    description: "Sorts friend requests by date of receipt",
+    description: "按收到的日期排列好友请求",
     tags: ["Friends", "Organisation"],
     settings,
 

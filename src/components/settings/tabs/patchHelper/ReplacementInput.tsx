@@ -12,13 +12,13 @@ import { ReplaceFn } from "@utils/types";
 import { Parser, TextInput } from "@webpack/common";
 
 const RegexGuide = {
-    "\\i": "Special regex escape sequence that matches identifiers (varnames, classnames, etc.)",
-    "$$": "Insert a $",
-    "$&": "Insert the entire match",
-    "$`\u200b": "Insert the substring before the match",
-    "$'": "Insert the substring after the match",
-    "$n": "Insert the nth capturing group ($1, $2...)",
-    "$self": "Insert the plugin instance",
+    "\\i": "匹配标识符（变量名、类名等）的正则转义序列",
+    "$$": "插入字符 $",
+    "$&": "插入完整匹配结果",
+    "$`\u200b": "插入匹配结果之前的内容",
+    "$'": "插入匹配结果之后的内容",
+    "$n": "插入第 n 个捕获组（$1、$2 等）",
+    "$self": "插入插件实例",
 } as const;
 
 export const isReplacementMethod = (source: string) => /^replace\s*\(/.test(source);
@@ -47,7 +47,7 @@ export function ReplacementInput({ draft, onChange }: ReplacementInputProps) {
             const expression = isReplacementMethod(text.trimStart()) ? `({${text}}).replace` : `(${text})`;
             const replacement = (0, eval)(expression);
             if (typeof replacement !== "function") {
-                throw new Error("Replacement must be a function");
+                throw new Error("替换内容必须是函数");
             }
             onChange({ value: replacement, isFunction: true });
         } catch (error) {
@@ -61,9 +61,9 @@ export function ReplacementInput({ draft, onChange }: ReplacementInputProps) {
 
     return (
         <Flex flexDirection="column" gap={8}>
-            <Heading>Replacement</Heading>
+            <Heading>替换内容</Heading>
             <TextInput
-                aria-label="Replacement"
+                aria-label="替换内容"
                 value={value.toString()}
                 onChange={text => edit(text, isFunction)}
                 error={error}
@@ -71,13 +71,13 @@ export function ReplacementInput({ draft, onChange }: ReplacementInputProps) {
             <FormSwitch
                 value={isFunction}
                 onChange={enabled => edit(value.toString(), enabled)}
-                title={'Treat "Replacement" as a function'}
-                description='"Replacement" will be evaluated as a function if this is enabled'
+                title={"将「替换内容」作为函数处理"}
+                description="启用后，「替换内容」将作为函数执行"
                 hideBorder
             />
             {!isFunction && (
                 <details className="vc-patch-helper-disclosure">
-                    <summary>Replacement syntax</summary>
+                    <summary>替换语法</summary>
                     <Flex flexDirection="column" gap={4}>
                         {Object.entries(RegexGuide).map(([placeholder, desc]) => (
                             <Paragraph key={placeholder}>

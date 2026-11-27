@@ -55,42 +55,49 @@ const settings = definePluginSettings({
     chatMentions: {
         type: OptionType.BOOLEAN,
         default: true,
-        description: "Show role colors in chat mentions (including in the message box)",
+        displayName: "聊天提及",
+        description: "在聊天中的提及里显示身份组颜色，包括消息输入框",
         restartNeeded: true
     },
     memberList: {
         type: OptionType.BOOLEAN,
         default: true,
-        description: "Show role colors in member list role headers",
+        displayName: "成员列表",
+        description: "为成员列表的身份组标题显示身份组颜色",
         restartNeeded: true
     },
     voiceUsers: {
         type: OptionType.BOOLEAN,
         default: true,
-        description: "Show role colors in the voice chat user list",
+        displayName: "语音用户",
+        description: "在语音频道用户列表中显示身份组颜色",
         restartNeeded: true
     },
     reactorsList: {
         type: OptionType.BOOLEAN,
         default: true,
-        description: "Show role colors in the reactors list",
+        displayName: "回应者列表",
+        description: "在回应者列表中显示身份组颜色",
         restartNeeded: true
     },
     pollResults: {
         type: OptionType.BOOLEAN,
         default: true,
-        description: "Show role colors in the poll results",
+        displayName: "投票结果",
+        description: "在投票结果中显示身份组颜色",
         restartNeeded: true
     },
     colorChatMessages: {
         type: OptionType.BOOLEAN,
         default: false,
-        description: "Color chat messages based on the author's role color",
+        displayName: "为聊天消息着色",
+        description: "按发送者的身份组颜色为消息着色",
         restartNeeded: true,
     },
     messageSaturation: {
         type: OptionType.SLIDER,
-        description: "Intensity of message coloring.",
+        displayName: "消息颜色强度",
+        description: "消息着色的强度。",
         markers: makeRange(0, 100, 10),
         default: 30
     }
@@ -101,7 +108,7 @@ const logger = new Logger("RoleColorEverywhere");
 export default definePlugin({
     name: "RoleColorEverywhere",
     authors: [Devs.KingFish, Devs.lewisakura, Devs.AutumnVN, Devs.Kyuuhachi, Devs.jamesbt365],
-    description: "Adds the top role color anywhere possible",
+    description: "在尽可能多的位置显示用户最高身份组的颜色",
     tags: ["Roles", "Appearance"],
     settings,
 

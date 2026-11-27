@@ -43,12 +43,14 @@ const { ModalStack, DraftManager } = proxyLazyWebpack(() => {
 const settings = definePluginSettings({
     attemptToPreventCrashes: {
         type: OptionType.BOOLEAN,
-        description: "Whether to attempt to prevent Discord crashes.",
+        displayName: "尝试避免崩溃",
+        description: "是否尝试避免 Discord 崩溃。",
         default: true
     },
     attemptToNavigateToHome: {
         type: OptionType.BOOLEAN,
-        description: "Whether to attempt to navigate to the home when preventing Discord crashes.",
+        displayName: "尝试返回主页",
+        description: "尝试避免 Discord 崩溃时，是否一并跳转至主页。",
         default: false
     }
 });
@@ -59,7 +61,7 @@ let shouldAttemptRecover = true;
 
 export default definePlugin({
     name: "CrashHandler",
-    description: "Utility plugin for handling and possibly recovering from crashes without a restart",
+    description: "处理崩溃并尝试在无需重启的情况下恢复应用",
     authors: [Devs.Nuckyz],
     tags: ["Utility", "Developers"],
     enabledByDefault: true,
@@ -99,8 +101,8 @@ export default definePlugin({
                     try {
                         showNotification({
                             color: "#eed202",
-                            title: "Discord has crashed!",
-                            body: "Awn :( Discord has crashed two times rapidly, not attempting to recover.",
+                            title: "Discord 已崩溃",
+                            body: "Discord 短时间内连续崩溃两次，将停止自动恢复。",
                             noPersist: true
                         });
                     } catch { }
@@ -116,7 +118,7 @@ export default definePlugin({
             try {
                 if (!hasCrashedOnce) {
                     hasCrashedOnce = true;
-                    maybePromptToUpdate("Uh oh, Discord has just crashed... but good news, there is a Vencord update available that might fix this issue! Would you like to update now?", true);
+                    maybePromptToUpdate("Discord 刚刚崩溃。有一个 Vencord 更新可能修复此问题。要立即更新吗？", true);
                 }
             } catch { }
 
@@ -134,8 +136,8 @@ export default definePlugin({
         try {
             showNotification({
                 color: "#eed202",
-                title: "Discord has crashed!",
-                body: "Attempting to recover...",
+                title: "Discord 已崩溃",
+                body: "正在尝试恢复…",
                 noPersist: true
             });
         } catch { }

@@ -75,13 +75,13 @@ const settings = definePluginSettings({
                 <>
                     <TextReplaceTesting />
                     <TextReplace
-                        title="Simple Replacements"
-                        description="Simple find and replace rules. For example, find 'brb' and replace it with 'be right back'"
+                        title="普通替换"
+                        description="使用简单的查找替换规则，例如查找「brb」并替换为「be right back」"
                         rulesArray={stringRules}
                     />
                     <TextReplace
-                        title="Regex Replacements"
-                        description="More powerful replacements using Regular Expressions. This section is for advanced users. If you don't understand it, just ignore it"
+                        title="正则替换"
+                        description="使用更灵活的正则表达式替换。这一部分供高级用户使用，不熟悉正则表达式时可跳过"
                         rulesArray={regexRules}
                         isRegex
                     />
@@ -92,12 +92,12 @@ const settings = definePluginSettings({
     stringRules: {
         type: OptionType.CUSTOM,
         default: makeEmptyRuleArray(),
-        description: "Rules for replacing text using string matching."
+        description: "使用字符串匹配替换文字的规则。"
     },
     regexRules: {
         type: OptionType.CUSTOM,
         default: makeEmptyRuleArray(),
-        description: "Rules for replacing text using regular expressions."
+        description: "使用正则表达式匹配替换文字的规则。"
     }
 });
 
@@ -241,7 +241,7 @@ function TextReplace({ title, description, rulesArray, isRegex = false }: TextRe
                 <Paragraph>{description}</Paragraph>
                 <div className={cl("search-input")}>
                     <TextInput
-                        placeholder="Search for a rule..."
+                        placeholder="搜索规则…"
                         value={searchQuery}
                         onChange={setSearchQuery}
                     />
@@ -249,7 +249,7 @@ function TextReplace({ title, description, rulesArray, isRegex = false }: TextRe
             </div>
             <Flex flexDirection="column" style={{ gap: "0.5em", paddingBottom: "1.25em" }}>
                 {!filteredRules.length && searchQuery && (
-                    <Paragraph>No rules match your search criteria.</Paragraph>
+                    <Paragraph>没有符合搜索条件的规则。</Paragraph>
                 )}
                 {filteredRules.map(({ rule, index }) =>
                     <div
@@ -269,26 +269,26 @@ function TextReplace({ title, description, rulesArray, isRegex = false }: TextRe
                                 <>
                                     <div className={cl("input-grid")}>
                                         <TextRow
-                                            label="Name"
-                                            description="An optional name to help you identify this rule."
+                                            label="名称"
+                                            description="可选，用于识别此规则。"
                                             value={rule.name ?? ""}
                                             onChange={e => onChange(e, index, "name")}
                                         />
                                         <TextRow
-                                            label="Find"
-                                            description={isRegex ? "The regex pattern" : "The text to replace"}
+                                            label="查找"
+                                            description={isRegex ? "要匹配的正则表达式" : "要查找的文字"}
                                             value={rule.find}
                                             onChange={e => onChange(e, index, "find")}
                                         />
                                         <TextRow
-                                            label="Replace"
-                                            description="The text to replace the found text with"
+                                            label="替换为"
+                                            description="用来替换所找到内容的文字"
                                             value={rule.replace}
                                             onChange={e => onChange(e, index, "replace")}
                                         />
                                         <TextRow
-                                            label="Only if includes"
-                                            description="Optionally, only apply this rule if the message includes this text."
+                                            label="仅当包含"
+                                            description="可选。仅在消息含有这段文字时应用此规则。"
                                             value={rule.onlyIfIncludes}
                                             onChange={e => onChange(e, index, "onlyIfIncludes")}
                                         />
@@ -299,7 +299,7 @@ function TextReplace({ title, description, rulesArray, isRegex = false }: TextRe
                                         variant="dangerPrimary"
                                         onClick={() => onClickRemove(index)}
                                     >
-                                        Delete Rule
+                                        删除规则
                                     </Button>
                                 </>
                             )}
@@ -320,8 +320,8 @@ function TextReplace({ title, description, rulesArray, isRegex = false }: TextRe
                                     {rule.name
                                         ? rule.name
                                         : isEmptyRule(rule)
-                                            ? `Empty Rule ${index + 1}`
-                                            : `Rule ${index + 1} - ${rule.find}`
+                                            ? `空白规则 ${index + 1}`
+                                            : `规则 ${index + 1} - ${rule.find}`
                                     }
                                 </Paragraph>
                             </div>
@@ -335,7 +335,7 @@ function TextReplace({ title, description, rulesArray, isRegex = false }: TextRe
                     }}
                     disabled={rulesArray.length > 0 && isEmptyRule(rulesArray[rulesArray.length - 1])}
                 >
-                    Add Rule
+                    添加规则
                 </Button>
             </Flex>
         </>
@@ -347,10 +347,10 @@ function TextReplaceTesting() {
 
     return (
         <div>
-            <Heading className={Margins.bottom8}>Rule Tester</Heading>
+            <Heading className={Margins.bottom8}>规则测试</Heading>
             <Flex flexDirection="column" gap={6}>
-                <TextInput placeholder="Type a message to test rules on" onChange={setValue} />
-                <TextInput placeholder="Message with rules applied" editable={false} value={applyRules(value)} style={{ opacity: 0.7 }} />
+                <TextInput placeholder="输入要测试的消息" onChange={setValue} />
+                <TextInput placeholder="应用规则后的消息" editable={false} value={applyRules(value)} style={{ opacity: 0.7 }} />
             </Flex>
         </div>
     );
@@ -387,7 +387,7 @@ function applyRules(content: string): string {
 const TEXT_REPLACE_RULES_CHANNEL_ID = "1102784112584040479";
 export default definePlugin({
     name: "TextReplace",
-    description: "Replace text in your messages. You can find pre-made rules in the #textreplace-rules channel in Vencord's Server",
+    description: "替换消息中的文字。可在 Vencord 服务器的 #textreplace-rules 频道找到现成的规则",
     tags: ["Chat", "Customisation", "Utility"],
     authors: [Devs.AutumnVN, Devs.TheKodeToad],
 

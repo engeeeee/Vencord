@@ -11,13 +11,14 @@ import type { Channel, Emoji } from "@vencord/discord-types";
 
 const settings = definePluginSettings({
     shownEmojis: {
-        description: "The types of emojis to show in the autocomplete menu.",
+        displayName: "显示的表情",
+        description: "选择自动补全菜单中显示的表情类型。",
         type: OptionType.SELECT,
         default: "onlyUnicode",
         options: [
-            { label: "Only unicode emojis", value: "onlyUnicode" },
-            { label: "Unicode emojis and server emojis from current server", value: "currentServer" },
-            { label: "Unicode emojis and all server emojis (Discord default)", value: "all" }
+            { label: "仅 Unicode 表情", value: "onlyUnicode" },
+            { label: "Unicode 表情和当前服务器的表情", value: "currentServer" },
+            { label: "Unicode 表情和所有服务器的表情（Discord 默认）", value: "all" }
         ]
     }
 });
@@ -25,7 +26,7 @@ const settings = definePluginSettings({
 export default definePlugin({
     name: "NoServerEmojis",
     authors: [Devs.UlyssesZhan],
-    description: "Do not show server emojis in the autocomplete menu.",
+    description: "从自动补全菜单中隐藏服务器表情。",
     tags: ["Emotes", "Servers"],
     settings,
 

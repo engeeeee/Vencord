@@ -29,15 +29,16 @@ import alignedChatInputFix from "./alignedChatInputFix.css?managed";
 const settings = definePluginSettings({
     format: {
         type: OptionType.SELECT,
-        description: "The timer format. This can be any valid moment.js format",
+        displayName: "计时器格式",
+        description: "可使用任意有效的 moment.js 格式",
         options: [
             {
-                label: "30d 23:00:42",
+                label: "30 天 23:00:42",
                 value: "stopwatch",
                 default: true
             },
             {
-                label: "30d 23h 00m 42s",
+                label: "30 天 23 小时 00 分 42 秒",
                 value: "human"
             }
         ] as const
@@ -48,7 +49,7 @@ const settings = definePluginSettings({
 
 export default definePlugin({
     name: "CallTimer",
-    description: "Adds a timer to vcs",
+    description: "为语音频道添加计时器",
     tags: ["Voice", "Utility"],
     authors: [Devs.Ven],
     managedStyle: alignedChatInputFix,

@@ -34,12 +34,13 @@ const UserGuildJoinRequestStore = findStoreLazy("UserGuildJoinRequestStore");
 
 const settings = definePluginSettings({
     mode: {
-        description: "Mode",
+        displayName: "显示模式",
+        description: "选择要显示的计数",
         type: OptionType.SELECT,
         options: [
-            { label: "Only online friend count", value: IndicatorType.FRIEND, default: true },
-            { label: "Only server count", value: IndicatorType.SERVER },
-            { label: "Both server and online friend counts", value: IndicatorType.BOTH },
+            { label: "仅显示在线好友数", value: IndicatorType.FRIEND, default: true },
+            { label: "仅显示服务器数", value: IndicatorType.SERVER },
+            { label: "显示服务器数和在线好友数", value: IndicatorType.BOTH },
         ]
     }
 });
@@ -71,7 +72,7 @@ function FriendsIndicator() {
             textTransform: "uppercase",
             textAlign: "center",
         }}>
-            {onlineFriendsCount} online
+            {onlineFriendsCount} 位在线
         </span>
     );
 }
@@ -95,14 +96,14 @@ function ServersIndicator() {
             textTransform: "uppercase",
             textAlign: "center",
         }}>
-            {guildCount} servers
+            {guildCount} 个服务器
         </span>
     );
 }
 
 export default definePlugin({
     name: "ServerListIndicators",
-    description: "Add online friend count or server count in the server list",
+    description: "在服务器列表上显示在线好友数或服务器数",
     tags: ["Servers", "Appearance"],
     authors: [Devs.Rini],
     dependencies: ["ServerListAPI"],

@@ -46,7 +46,7 @@ function loadImage(source: File | string) {
                 URL.revokeObjectURL(url);
             resolve(img);
         };
-        img.onerror = _event => reject(Error(`An error occurred while loading ${url}. Check the console for more info.`));
+        img.onerror = _event => reject(Error(`加载 ${url} 时发生错误。请检查控制台。`));
         img.crossOrigin = "Anonymous";
         img.src = url;
     });
@@ -60,7 +60,7 @@ async function resolveImage(options: CommandArgument[], ctx: CommandContext, noS
                 if (upload) {
                     if (!upload.isImage) {
                         UploadManager.clearAll(ctx.channel.id, DraftType.SlashCommand);
-                        throw "Upload is not an image";
+                        throw "上传的文件不是图片";
                     }
                     return upload.item.file;
                 }
@@ -74,7 +74,7 @@ async function resolveImage(options: CommandArgument[], ctx: CommandContext, noS
                 } catch (err) {
                     console.error("[petpet] Failed to fetch user\n", err);
                     UploadManager.clearAll(ctx.channel.id, DraftType.SlashCommand);
-                    throw "Failed to fetch user. Check the console for more info.";
+                    throw "无法获取该用户。请查看控制台了解详情。";
                 }
         }
     }
@@ -107,43 +107,43 @@ function applyPaletteTransparent(data: Uint8Array | Uint8ClampedArray, palette: 
 
 export default definePlugin({
     name: "petpet",
-    description: "Adds a /petpet slash command to create headpet gifs from any image",
+    description: "添加 /petpet 斜杠命令，用任意图片制作摸头动图",
     tags: ["Fun", "Commands"],
     authors: [Devs.Ven, Devs.u32],
     commands: [
         {
             inputType: ApplicationCommandInputType.BUILT_IN,
             name: "petpet",
-            description: "Create a petpet gif. You can only specify one of the image options",
+            description: "制作摸头动图。只能指定一种图片来源",
             options: [
                 {
                     name: "delay",
-                    description: "The delay between each frame in ms. Rounded to nearest 10ms. Defaults to the minimum value of 20.",
+                    description: "每帧间隔（毫秒）。四舍五入到最接近的 10 毫秒，默认为最小值 20。",
                     type: ApplicationCommandOptionType.INTEGER
                 },
                 {
                     name: "resolution",
-                    description: "Resolution for the gif. Defaults to 120. If you enter an insane number and it freezes Discord that's your fault.",
+                    description: "GIF 分辨率，默认为 120。数值过大可能导致 Discord 卡死。",
                     type: ApplicationCommandOptionType.INTEGER
                 },
                 {
                     name: "image",
-                    description: "Image attachment to use",
+                    description: "用作素材的图片附件",
                     type: ApplicationCommandOptionType.ATTACHMENT
                 },
                 {
                     name: "url",
-                    description: "URL to fetch image from",
+                    description: "用于获取图片的链接",
                     type: ApplicationCommandOptionType.STRING
                 },
                 {
                     name: "user",
-                    description: "User whose avatar to use as image",
+                    description: "头像将被用作图片的用户",
                     type: ApplicationCommandOptionType.USER
                 },
                 {
                     name: "no-server-pfp",
-                    description: "Use the normal avatar instead of the server specific one when using the 'user' option",
+                    description: "使用「user」选项时，使用用户的全局头像",
                     type: ApplicationCommandOptionType.BOOLEAN
                 }
             ],
@@ -153,7 +153,7 @@ export default definePlugin({
                 const noServerPfp = findOption(opts, "no-server-pfp", false);
                 try {
                     var url = await resolveImage(opts, cmdCtx, noServerPfp);
-                    if (!url) throw "No Image specified!";
+                    if (!url) throw "尚未指定图片";
                 } catch (err) {
                     UploadManager.clearAll(cmdCtx.channel.id, DraftType.SlashCommand);
                     sendBotMessage(cmdCtx.channel.id, {
@@ -166,7 +166,7 @@ export default definePlugin({
 
                 const delay = findOption(opts, "delay", DEFAULT_DELAY);
                 // Frame delays < 20ms don't function correctly on chromium and firefox
-                if (delay < 20) return sendBotMessage(cmdCtx.channel.id, { content: "Delay must be at least 20." });
+                if (delay < 20) return sendBotMessage(cmdCtx.channel.id, { content: "延迟至少为 20 毫秒。" });
 
                 const resolution = findOption(opts, "resolution", DEFAULT_RESOLUTION);
 

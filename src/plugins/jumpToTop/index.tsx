@@ -26,7 +26,7 @@ function jumpToTop(channelId: string) {
 
 export default definePlugin({
     name: "JumpToTop",
-    description: "Adds a button to jump to the first message in a channel",
+    description: "添加跳转到频道第一条消息的按钮",
     authors: [Devs.Kaerion],
     tags: ["Chat", "Utility"],
 

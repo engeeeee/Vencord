@@ -32,22 +32,24 @@ const enum ReplacementEngineValue {
 
 const settings = definePluginSettings({
     customEngineName: {
-        description: "Name of the custom search engine",
+        displayName: "自定义搜索引擎名称",
+        description: "自定义搜索引擎的名称",
         type: OptionType.STRING,
         placeholder: "Google"
     },
     customEngineURL: {
-        displayName: "Custom Engine URL",
-        description: "The URL of your Engine",
+        displayName: "自定义搜索引擎地址",
+        description: "该搜索引擎的 URL",
         type: OptionType.STRING,
         placeholder: "https://google.com/search?q="
     },
     replacementEngine: {
-        description: "Replace with a specific search engine instead of adding a menu",
+        displayName: "替换为单个搜索引擎",
+        description: "用指定的搜索引擎直接替换默认引擎，无需添加菜单",
         type: OptionType.SELECT,
         options: [
-            { label: "Off", value: ReplacementEngineValue.OFF, default: true },
-            { label: "Custom Engine", value: ReplacementEngineValue.CUSTOM },
+            { label: "关闭", value: ReplacementEngineValue.OFF, default: true },
+            { label: "自定义搜索引擎", value: ReplacementEngineValue.CUSTOM },
             ...Object.keys(DefaultEngines).map(engine => ({ label: engine, value: engine }))
         ]
     }
@@ -76,7 +78,7 @@ function makeSearchItem(src: string) {
 
         return (
             <Menu.MenuItem
-                label={`Search with ${name}`}
+                label={`用 ${name} 搜索`}
                 key="search-custom-engine"
                 id="vc-search-custom-engine"
                 action={() => search(src, Engines[name!])}
@@ -86,7 +88,7 @@ function makeSearchItem(src: string) {
 
     return (
         <Menu.MenuItem
-            label="Search Text"
+            label="搜索文本"
             key="search-text"
             id="vc-search-text"
             leadingAccessory={{ type: "icon", icon: SearchIcon }}
@@ -120,7 +122,7 @@ const messageContextMenuPatch: NavContextMenuPatchCallback = (children, _props) 
 
 export default definePlugin({
     name: "ReplaceGoogleSearch",
-    description: "Replaces the Google search with different Engine(s)",
+    description: "用其他搜索引擎取代 Google 搜索",
     tags: ["Utility", "Customisation"],
     authors: [Devs.Moxxie, Devs.Ethan],
 

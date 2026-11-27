@@ -64,11 +64,11 @@ function createVencordMenuItems(): MenuItemConstructorOptions[] {
             label: "Vencord",
             submenu: [
                 {
-                    label: "About Vencord",
+                    label: "关于 Vencord",
                     click: () => openAboutWindow()
                 },
                 {
-                    label: "Update Vencord",
+                    label: "更新 Vencord",
                     visible: !IS_UPDATER_DISABLED,
                     async click(_item, window) {
                         if (isUpdating) return;
@@ -77,19 +77,19 @@ function createVencordMenuItems(): MenuItemConstructorOptions[] {
                         try {
                             const updateAvailable = await updater.fetchUpdate();
                             if (!updateAvailable) {
-                                return notify(window, "No Update Available", "You are already using the latest version of Vencord.");
+                                return notify(window, "暂无更新", "你使用的已是最新版本的 Vencord。");
                             }
 
                             const result = await updater.applyUpdate();
                             if (!result) {
-                                return notify(window, "Update Failed", "Failed to apply the update for Vencord.");
+                                return notify(window, "更新失败", "无法应用 Vencord 更新。");
                             }
 
-                            await notify(window, "Update Successful", "Now relaunching Vencord to apply the update.");
+                            await notify(window, "更新成功", "即将重启 Vencord 以应用更新。");
                             app.relaunch();
                             app.exit();
                         } catch (e) {
-                            notify(window, "Update Error", `An error occurred while updating Vencord.\n\n${String(e)}`);
+                            notify(window, "更新出错", `更新 Vencord 时发生错误。\n\n${String(e)}`);
                         } finally {
                             isUpdating = false;
                         }
@@ -97,11 +97,11 @@ function createVencordMenuItems(): MenuItemConstructorOptions[] {
                 },
                 { type: "separator" },
                 {
-                    label: "Open Settings Folder",
+                    label: "打开设置文件夹",
                     click: () => shell.openPath(SETTINGS_DIR)
                 },
                 {
-                    label: "Open Themes Folder",
+                    label: "打开主题文件夹",
                     click: () => shell.openPath(THEMES_DIR)
                 }
             ]

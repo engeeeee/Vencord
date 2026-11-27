@@ -17,8 +17,8 @@ import { GuildRoleStore, SelectedGuildStore, UserStore, useState } from "@webpac
 const settings = definePluginSettings({
     showAtSymbol: {
         type: OptionType.BOOLEAN,
-        displayName: "Show @ Symbol",
-        description: "Whether the the @ symbol should be displayed on user mentions",
+        displayName: "显示 @ 符号",
+        description: "提及用户时是否显示 @ 符号",
         default: true
     }
 });
@@ -46,7 +46,7 @@ function DefaultRoleIcon() {
 
 export default definePlugin({
     name: "MentionAvatars",
-    description: "Shows user avatars and role icons inside mentions",
+    description: "在提及中显示用户头像和身份组图标",
     tags: ["Appearance", "Customisation"],
     authors: [Devs.Ven, Devs.SerStars],
 

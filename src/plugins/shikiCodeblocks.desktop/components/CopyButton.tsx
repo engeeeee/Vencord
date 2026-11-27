@@ -34,7 +34,7 @@ export function CopyButton({ content, ...props }: CopyButtonProps) {
             }}
             onClick={() => copy(content)}
         >
-            {copyCooldown ? "Copied!" : "Copy"}
+            {copyCooldown ? "已复制" : "复制"}
         </button>
 
     );

@@ -37,7 +37,7 @@ import { ContextMenuApi, Menu, Modal, openModal, showToast, UserStore } from "@w
 
 const ContributorBadge: ProfileBadge = {
     id: "vencord_contributor_badge",
-    description: "Vencord Contributor",
+    description: "Vencord 贡献者",
     infoLabel: "Vencord",
     rarity: BadgeRarity.MYTHIC,
     iconSrc: "https://cdn.discordapp.com/emojis/1562267648857997356.webp?size=128",
@@ -93,12 +93,12 @@ function BadgeContextMenu({ badge }: { badge: Omit<ProfileBadge, "id"> & BadgeUs
         <Menu.Menu
             navId="vc-badge-context"
             onClose={ContextMenuApi.closeContextMenu}
-            aria-label="Badge Options"
+            aria-label="徽章选项"
         >
             {badge.description && (
                 <Menu.MenuItem
                     id="vc-badge-copy-name"
-                    label="Copy Badge Name"
+                    label="复制徽章名称"
                     action={() => copyWithToast(badge.description!)}
                     leadingAccessory={{ type: "icon", icon: CopyIcon }}
                 />
@@ -106,7 +106,7 @@ function BadgeContextMenu({ badge }: { badge: Omit<ProfileBadge, "id"> & BadgeUs
             {badge.iconSrc && (
                 <Menu.MenuItem
                     id="vc-badge-copy-link"
-                    label="Copy Badge Image Link"
+                    label="复制徽章图片链接"
                     action={() => copyWithToast(badge.iconSrc!)}
                     leadingAccessory={{ type: "icon", icon: LinkIcon }}
                 />
@@ -117,7 +117,7 @@ function BadgeContextMenu({ badge }: { badge: Omit<ProfileBadge, "id"> & BadgeUs
 
 export default definePlugin({
     name: "BadgeAPI",
-    description: "API to add badges to users",
+    description: "为用户添加徽章的 API",
     authors: [Devs.Megu, Devs.Ven, Devs.TheSun, Devs.kaxtusik],
     required: true,
     patches: [
@@ -178,9 +178,9 @@ export default definePlugin({
     },
 
     toolboxActions: {
-        async "Refetch Badges"() {
+        async "重新获取徽章"() {
             await loadBadges(true);
-            showToast({ text: "Successfully refetched badges!", variant: "success" });
+            showToast({ text: "已重新获取徽章", variant: "success" });
         }
     },
 
@@ -262,7 +262,7 @@ export default definePlugin({
                 largeIconSrc,
                 description: badge.tooltip,
                 name: badge.tooltip,
-                infoLabel: "Vencord Donor",
+                infoLabel: "Vencord 捐赠者",
                 rarity: BadgeRarity.MYTHIC,
                 position: BadgePosition.START,
                 props: {
@@ -293,7 +293,7 @@ export default definePlugin({
                                     >
                                         <Flex justifyContent="center" alignItems="center" gap="0.5em">
                                             <Heart />
-                                            Vencord Donor
+                                            Vencord 捐赠者
                                         </Flex>
                                     </Text>
                                 }
@@ -315,10 +315,10 @@ export default definePlugin({
                                     </Flex>
                                     <div style={{ padding: "1em" }}>
                                         <Paragraph>
-                                            This badge is a special perk for Vencord Donors
+                                            此徽章是 Vencord 捐赠者的专属权益
                                         </Paragraph>
                                         <Paragraph className={Margins.top16}>
-                                            Please consider supporting the development of Vencord by becoming a donor. It would mean a lot!!
+                                            欢迎成为捐赠者，支持 Vencord 的开发。你的支持对我们很重要！
                                         </Paragraph>
                                     </div>
                                 </div>

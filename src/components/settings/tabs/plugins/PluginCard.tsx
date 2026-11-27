@@ -37,7 +37,7 @@ export function PluginCard({ plugin, disabled, onRestartNeeded, onMouseEnter, on
             if (failures.length) {
                 logger.error(`Failed to start dependencies for ${plugin.name}: ${failures.join(", ")}`);
                 showNotice({
-                    message: "Failed to start dependencies: " + failures.join(", "),
+                    message: "无法启动以下依赖项：" + failures.join("、"),
                     color: NoticeColors.DANGER
                 });
 
@@ -70,7 +70,7 @@ export function PluginCard({ plugin, disabled, onRestartNeeded, onMouseEnter, on
         if (!result) {
             settings.enabled = false;
 
-            const msg = `Error while ${wasEnabled ? "stopping" : "starting"} plugin ${plugin.name}`;
+            const msg = `${wasEnabled ? "停止" : "启动"}插件 ${plugin.name} 时发生错误`;
             showToast({ text: msg, variant: "critical", position: "bottom" });
 
             return;

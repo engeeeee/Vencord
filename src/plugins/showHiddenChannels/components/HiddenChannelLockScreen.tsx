@@ -59,14 +59,14 @@ const ChannelTypesToChannelNames = {
 };
 
 const SortOrderTypesToNames = {
-    [SortOrderTypes.LATEST_ACTIVITY]: "Latest activity",
-    [SortOrderTypes.CREATION_DATE]: "Creation date"
+    [SortOrderTypes.LATEST_ACTIVITY]: "最近活跃",
+    [SortOrderTypes.CREATION_DATE]: "创建时间"
 };
 
 const ForumLayoutTypesToNames = {
-    [ForumLayoutTypes.DEFAULT]: "Not set",
-    [ForumLayoutTypes.LIST]: "List view",
-    [ForumLayoutTypes.GRID]: "Gallery view"
+    [ForumLayoutTypes.DEFAULT]: "未设置",
+    [ForumLayoutTypes.LIST]: "列表视图",
+    [ForumLayoutTypes.GRID]: "图库视图"
 };
 
 const VideoQualityModesToNames = {
@@ -96,46 +96,46 @@ function HiddenChannelLockScreen({ channel }: { channel: Channel; }) {
                 <img className={cl("logo")} src={HiddenChannelLogo} />
 
                 <div className={cl("heading-container")}>
-                    <Heading tag="h1" size="xxl">This is a {!PermissionStore.can(PermissionsBits.VIEW_CHANNEL, channel) ? "hidden" : "locked"} {ChannelTypesToChannelNames[type]} channel</Heading>
+                    <Heading tag="h1" size="xxl">这是一个 {!PermissionStore.can(PermissionsBits.VIEW_CHANNEL, channel) ? "隐藏的" : "已锁定的"} {ChannelTypesToChannelNames[type]} 频道</Heading>
                 </div>
 
                 {(!channel.isGuildVoice() && !channel.isGuildStageVoice()) && (
                     <Paragraph size="lg">
-                        You can not see the name or {channel.isForumChannel() ? "posts" : "messages"} of this channel.
+                        你无法查看此频道的名称或 {channel.isForumChannel() ? "帖子" : "消息"} 。
                     </Paragraph>
                 )}
 
                 {(rateLimitPerUser ?? 0) > 0 &&
-                    <Paragraph size="md">Slowmode: {formatDurationVerbose(rateLimitPerUser!, "seconds")}</Paragraph>
+                    <Paragraph size="md">慢速模式： {formatDurationVerbose(rateLimitPerUser!, "seconds")}</Paragraph>
                 }
                 {(defaultThreadRateLimitPerUser ?? 0) > 0 &&
                     <Paragraph size="md">
-                        Default thread slowmode: {formatDurationVerbose(defaultThreadRateLimitPerUser!, "seconds")}
+                        子区默认慢速模式： {formatDurationVerbose(defaultThreadRateLimitPerUser!, "seconds")}
                     </Paragraph>
                 }
                 {((channel.isGuildVoice() || channel.isGuildStageVoice()) && bitrate != null) &&
-                    <Paragraph size="md">Bitrate: {bitrate} bits</Paragraph>
+                    <Paragraph size="md">比特率： {bitrate} 比特</Paragraph>
                 }
                 {rtcRegion !== undefined &&
-                    <Paragraph size="md">Region: {rtcRegion ?? "Automatic"}</Paragraph>
+                    <Paragraph size="md">区域： {rtcRegion ?? "自动"}</Paragraph>
                 }
                 {(channel.isGuildVoice() || channel.isGuildStageVoice()) &&
-                    <Paragraph size="md">Video quality mode: {VideoQualityModesToNames[videoQualityMode ?? VideoQualityModes.AUTO]}</Paragraph>
+                    <Paragraph size="md">视频画质模式： {VideoQualityModesToNames[videoQualityMode ?? VideoQualityModes.AUTO]}</Paragraph>
                 }
                 {(defaultAutoArchiveDuration ?? 0) > 0 &&
                     <Paragraph size="md">
-                        Default inactivity duration before archiving {channel.isForumChannel() ? "posts" : "threads"}:
+                        默认归档时间，适用于不活跃的 {channel.isForumChannel() ? "帖子" : "子区"}:
                         {" " + formatDurationVerbose(defaultAutoArchiveDuration!, "minutes")}
                     </Paragraph>
                 }
                 {defaultForumLayout != null &&
-                    <Paragraph size="md">Default layout: {ForumLayoutTypesToNames[defaultForumLayout]}</Paragraph>
+                    <Paragraph size="md">默认布局： {ForumLayoutTypesToNames[defaultForumLayout]}</Paragraph>
                 }
                 {defaultSortOrder != null &&
-                    <Paragraph size="md">Default sort order: {SortOrderTypesToNames[defaultSortOrder]}</Paragraph>
+                    <Paragraph size="md">默认排序： {SortOrderTypesToNames[defaultSortOrder]}</Paragraph>
                 }
                 {channel.hasFlag(ChannelFlags.REQUIRE_TAG) &&
-                    <Paragraph size="md">Posts on this forum require a tag to be set.</Paragraph>
+                    <Paragraph size="md">在此论坛发帖须设置标签。</Paragraph>
                 }
             </div>
         </div>

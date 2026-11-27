@@ -10,7 +10,8 @@ import definePlugin, { OptionType } from "@utils/types";
 
 const settings = definePluginSettings({
     reactionCount: {
-        description: "Number of reactions (0-42)",
+        displayName: "回应数量",
+        description: "可显示的回应数量（0–42）",
         type: OptionType.NUMBER,
         default: 5,
         min: 0,
@@ -20,7 +21,7 @@ const settings = definePluginSettings({
 
 export default definePlugin({
     name: "MoreQuickReactions",
-    description: "Increases the number of reactions available in the Quick React hover menu",
+    description: "在悬浮的快速回应菜单中显示更多表情",
     authors: [Devs.iamme],
     tags: ["Emotes", "Reactions", "Customisation", "Shortcuts"],
     settings,

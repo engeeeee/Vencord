@@ -29,11 +29,12 @@ const enum DisplayStyle {
 
 const settings = definePluginSettings({
     displayStyle: {
-        description: "How to display the timeout duration",
+        displayName: "显示样式",
+        description: "选择禁言时长的显示位置",
         type: OptionType.SELECT,
         options: [
-            { label: "In the Tooltip", value: DisplayStyle.Tooltip },
-            { label: "Next to the timeout icon", value: DisplayStyle.Inline, default: true },
+            { label: "在工具提示中", value: DisplayStyle.Tooltip },
+            { label: "在禁言图标旁", value: DisplayStyle.Inline, default: true },
         ],
     }
 });
@@ -68,7 +69,7 @@ function renderTimeout(message: Message, inline: boolean) {
 
 export default definePlugin({
     name: "ShowTimeoutDuration",
-    description: "Shows how much longer a user's timeout will last, either in the timeout icon tooltip or next to it",
+    description: "在禁言图标的工具提示中或其旁边显示用户剩余的禁言时间",
     tags: ["Servers", "Utility"],
     authors: [Devs.Ven, Devs.Sqaaakoi],
 
@@ -94,7 +95,7 @@ export default definePlugin({
             <div className="vc-std-wrapper">
                 <TooltipContainer text={text}>{children}</TooltipContainer>
                 <Paragraph size="md" style={{ color: "var(--status-danger, var(--text-default))" }}>
-                    {renderTimeout(message, true)} timeout remaining
+                    {renderTimeout(message, true)} 后解除禁言
                 </Paragraph>
             </div>
         );

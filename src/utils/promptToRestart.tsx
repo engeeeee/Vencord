@@ -16,10 +16,10 @@ import { relaunch } from "./native";
 export function promptToRestart(
     type: "relaunch" | "reload",
     {
-        title = "Restart Required",
-        subtitle = "A restart is required to apply this change",
-        confirmText = "Restart now",
-        cancelText = "Later!",
+        title = "需要重启",
+        subtitle = "需要重启以应用此更改",
+        confirmText = "立即重启",
+        cancelText = "稍后",
         ...props
     }: Partial<ConfirmModalProps> = {}
 ) {

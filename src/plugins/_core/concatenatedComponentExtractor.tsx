@@ -10,7 +10,7 @@ import { setColorPicker, setCreateScroller, setRoleMemberPopout } from "@webpack
 
 export default definePlugin({
     name: "ConcatenatedComponentExtractor",
-    description: "Extract components that have been concatenated by the bundler",
+    description: "提取被打包工具合并的组件",
     authors: [Devs.sadan],
 
     required: true,

@@ -22,32 +22,38 @@ import { OptionType } from "@utils/types";
 export default definePluginSettings({
     notices: {
         type: OptionType.BOOLEAN,
-        description: "Also show a notice at the top of your screen when removed (use this if you don't want to miss any notifications).",
+        displayName: "顶部横幅",
+        description: "被移除时，也在屏幕顶部显示通知横幅，以免错过通知。",
         default: false
     },
     offlineRemovals: {
         type: OptionType.BOOLEAN,
-        description: "Notify you when starting discord if you were removed while offline.",
+        displayName: "离线期间的移除",
+        description: "如果你在离线期间被移除，则在 Discord 启动时通知你。",
         default: true
     },
     friends: {
         type: OptionType.BOOLEAN,
-        description: "Notify when a friend removes you",
+        displayName: "好友",
+        description: "被好友移除时通知",
         default: true
     },
     friendRequestCancels: {
         type: OptionType.BOOLEAN,
-        description: "Notify when a friend request is cancelled",
+        displayName: "撤回的好友请求",
+        description: "好友请求被撤回时通知",
         default: true
     },
     servers: {
         type: OptionType.BOOLEAN,
-        description: "Notify when removed from a server",
+        displayName: "服务器",
+        description: "被移出服务器时通知",
         default: true
     },
     groups: {
         type: OptionType.BOOLEAN,
-        description: "Notify when removed from a group chat",
+        displayName: "群聊",
+        description: "被移出群聊时通知",
         default: true
     }
 });

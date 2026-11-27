@@ -19,61 +19,61 @@ export function MacOSVibrancySettings() {
 
     return (
         <ErrorBoundary noop>
-            <Heading className={Margins.bottom8}>MacOS Window vibrancy style (requires restart)</Heading>
+            <Heading className={Margins.bottom8}>macOS 窗口材质（需要重启）</Heading>
             <Select
                 className={Margins.bottom20}
-                placeholder="Window vibrancy style"
+                placeholder="窗口材质"
                 options={[
                     // Sorted from most opaque to most transparent
                     {
-                        label: "No vibrancy", value: undefined
+                        label: "无材质效果", value: undefined
                     },
                     {
-                        label: "Under Page (window tinting)",
+                        label: "页面下方（窗口着色）",
                         value: "under-page"
                     },
                     {
-                        label: "Content",
+                        label: "内容",
                         value: "content"
                     },
                     {
-                        label: "Window",
+                        label: "窗口",
                         value: "window"
                     },
                     {
-                        label: "Selection",
+                        label: "选中区域",
                         value: "selection"
                     },
                     {
-                        label: "Titlebar",
+                        label: "标题栏",
                         value: "titlebar"
                     },
                     {
-                        label: "Header",
+                        label: "页眉",
                         value: "header"
                     },
                     {
-                        label: "Sidebar",
+                        label: "侧边栏",
                         value: "sidebar"
                     },
                     {
-                        label: "Tooltip",
+                        label: "工具提示",
                         value: "tooltip"
                     },
                     {
-                        label: "Menu",
+                        label: "菜单",
                         value: "menu"
                     },
                     {
-                        label: "Popover",
+                        label: "浮动面板",
                         value: "popover"
                     },
                     {
-                        label: "Fullscreen UI (transparent but slightly muted)",
+                        label: "全屏界面（透明且略微暗化）",
                         value: "fullscreen-ui"
                     },
                     {
-                        label: "HUD (Most transparent)",
+                        label: "HUD（透明度最高）",
                         value: "hud"
                     },
                 ]}

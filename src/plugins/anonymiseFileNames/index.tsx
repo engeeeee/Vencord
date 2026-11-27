@@ -37,27 +37,31 @@ const tarExtMatcher = /\.tar\.\w+$/;
 
 const settings = definePluginSettings({
     anonymiseByDefault: {
-        description: "Whether to anonymise file names by default",
+        displayName: "默认匿名化",
+        description: "是否默认对文件名进行匿名化",
         type: OptionType.BOOLEAN,
         default: true,
     },
     method: {
-        description: "Anonymising method",
+        displayName: "匿名化方式",
+        description: "选择文件名的匿名化方式",
         type: OptionType.SELECT,
         options: [
-            { label: "Random Characters", value: Methods.Random, default: true },
-            { label: "Consistent", value: Methods.Consistent },
-            { label: "Timestamp", value: Methods.Timestamp },
+            { label: "随机字符", value: Methods.Random, default: true },
+            { label: "固定名称", value: Methods.Consistent },
+            { label: "时间戳", value: Methods.Timestamp },
         ],
     },
     randomisedLength: {
-        description: "Random characters length",
+        displayName: "随机字符数",
+        description: "随机生成的文件名长度",
         type: OptionType.NUMBER,
         default: 7,
         min: 1
     },
     consistent: {
-        description: "Consistent filename",
+        displayName: "固定文件名",
+        description: "匿名化时始终使用此文件名",
         type: OptionType.STRING,
         default: "image"
     },
@@ -73,7 +77,7 @@ const settings = definePluginSettings({
 export default definePlugin({
     name: "AnonymiseFileNames",
     authors: [Devs.fawn],
-    description: "Anonymise uploaded file names",
+    description: "对上传的文件名进行匿名化",
     tags: ["Privacy", "Utility"],
     settings,
 
@@ -106,7 +110,7 @@ export default definePlugin({
 
         return (
             <ActionBarIcon
-                tooltip={anonymise ? "Using anonymous file name" : "Using normal file name"}
+                tooltip={anonymise ? "正在使用匿名文件名" : "正在使用原始文件名"}
                 onClick={onToggleAnonymise}
             >
                 {anonymise

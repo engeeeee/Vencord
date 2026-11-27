@@ -41,7 +41,7 @@ function validateUrl(url: string) {
         new URL(url);
         return true;
     } catch {
-        return "Invalid URL";
+        return "链接无效";
     }
 }
 
@@ -65,18 +65,15 @@ function CloudSetupSection() {
 
     return (
         <section>
-            <SectionHeading text="Cloud Integrations" />
+            <SectionHeading text="云端集成" />
 
             <Paragraph size="md" className={Margins.bottom20}>
-                Vencord comes with a cloud integration that adds goodies like settings sync across devices.
-                It <Link href="https://vencord.dev/cloud/privacy">respects your privacy</Link>, and
-                the <Link href="https://github.com/Vencord/Backend">source code</Link> is AGPL 3.0 licensed so you
-                can host it yourself.
+                Vencord 的云端集成支持跨设备同步设置等功能。它 <Link href="https://vencord.dev/cloud/privacy">尊重你的隐私</Link>， <Link href="https://github.com/Vencord/Backend">源代码</Link> 采用 AGPL 3.0 许可，你也可以自行部署。
             </Paragraph>
             <FormSwitch
                 key="backend"
-                title="Enable Cloud Integrations"
-                description="This will request authorization if you have not yet set up cloud integrations."
+                title="启用云端集成"
+                description="如果你尚未配置云端集成，系统会请求授权。"
                 value={cloud.authenticated}
                 onChange={v => {
                     if (v)
@@ -85,9 +82,9 @@ function CloudSetupSection() {
                         cloud.authenticated = v;
                 }}
             />
-            <Heading className={classes(Margins.top16, Margins.bottom8)}>Backend URL</Heading>
+            <Heading className={classes(Margins.top16, Margins.bottom8)}>后端地址</Heading>
             <Paragraph className={Margins.bottom8}>
-                Which backend to use when using cloud integrations.
+                云端集成使用的后端地址。
             </Paragraph>
             <CheckedTextInput
                 key="backendUrl"
@@ -111,7 +108,7 @@ function CloudSetupSection() {
                     }}
                     Icon={RestartIcon}
                 >
-                    Reauthorise
+                    重新授权
                 </ButtonWithIcon>
             </Grid>
         </section>
@@ -125,12 +122,12 @@ function SettingsSyncSection() {
 
     return (
         <section>
-            <SectionHeading text="Settings Sync" />
+            <SectionHeading text="设置同步" />
             <Flex flexDirection="column" gap="1em">
                 <FormSwitch
                     key="cloud-sync"
-                    title="Enable Settings Sync"
-                    description="Save your Vencord settings to the cloud so you can easily keep them the same on all your devices"
+                    title="启用设置同步"
+                    description="将 Vencord 设置保存到云端，以便在所有设备上保持一致"
                     value={cloud.settingsSync}
                     onChange={v => { cloud.settingsSync = v; }}
                     disabled={!cloud.authenticated}
@@ -139,29 +136,28 @@ function SettingsSyncSection() {
 
                 <div>
                     <Heading className={Margins.bottom8}>
-                        Sync Rules for This Device
+                        此设备的同步规则
                     </Heading>
                     <Paragraph className={Margins.bottom8}>
-                        This setting controls how settings move between <strong>this device</strong> and the cloud.
-                        You can let changes flow both ways, or choose one place to be the main source of truth.
+                        选择 <strong>此设备</strong> 与云端的同步方向。你可以双向同步，也可以指定一端为准。
                     </Paragraph>
                     <Select
                         options={[
                             {
-                                label: "Two-way sync (changes go both directions)",
+                                label: "双向同步（双方的更改都会同步）",
                                 value: "both",
                                 default: true,
                             },
                             {
-                                label: "This device is the source (upload only)",
+                                label: "以此设备为准（仅上传）",
                                 value: "push",
                             },
                             {
-                                label: "The cloud is the source (download only)",
+                                label: "以云端为准（仅下载）",
                                 value: "pull",
                             },
                             {
-                                label: "Do not sync automatically (manual sync via buttons below only)",
+                                label: "关闭自动同步（仅通过下方按钮手动同步）",
                                 value: "manual",
                             }
                         ]}
@@ -182,9 +178,9 @@ function SettingsSyncSection() {
                         onClick={() => putCloudSettings(true)}
                         Icon={CloudUploadIcon}
                     >
-                        Upload Settings
+                        上传设置
                     </ButtonWithIcon>
-                    <Tooltip text="This will replace your current settings with the ones saved in the cloud. Be careful!">
+                    <Tooltip text="这会用云端保存的设置覆盖当前设置，请谨慎操作。">
                         {({ onMouseLeave, onMouseEnter }) => (
                             <ButtonWithIcon
                                 variant="dangerPrimary"
@@ -194,7 +190,7 @@ function SettingsSyncSection() {
                                 onClick={() => getCloudSettings(true, true)}
                                 Icon={CloudDownloadIcon}
                             >
-                                Download Settings
+                                下载设置
                             </ButtonWithIcon>
                         )}
                     </Tooltip>
@@ -209,7 +205,7 @@ function ResetSection() {
 
     return (
         <section>
-            <SectionHeading text="Reset Cloud Data" />
+            <SectionHeading text="重置云端数据" />
 
             <Grid columns={2} gap="1em">
                 <ButtonWithIcon
@@ -218,23 +214,23 @@ function ResetSection() {
                     onClick={() => deleteCloudSettings()}
                     Icon={DeleteIcon}
                 >
-                    Delete Settings from Cloud
+                    删除云端设置
                 </ButtonWithIcon>
                 <ButtonWithIcon
                     variant="dangerPrimary"
                     disabled={!authenticated}
                     onClick={() =>
                         confirmAction({
-                            title: "Are you sure?",
-                            subtitle: "Once your data is erased, we cannot recover it. There's no going back!",
-                            confirmText: "Erase it!",
-                            cancelText: "Nevermind",
+                            title: "确定吗？",
+                            subtitle: "数据删除后将无法恢复，且此操作无法撤销。",
+                            confirmText: "确认删除",
+                            cancelText: "取消",
                             onConfirm: eraseAllCloudData,
                         })
                     }
                     Icon={DeleteIcon}
                 >
-                    Delete your Cloud Account
+                    删除云端账号
                 </ButtonWithIcon>
             </Grid>
         </section>
@@ -255,4 +251,4 @@ function CloudTab() {
     );
 }
 
-export default wrapTab(CloudTab, "Cloud");
+export default wrapTab(CloudTab, "云端");

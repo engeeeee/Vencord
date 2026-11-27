@@ -21,7 +21,7 @@ import definePlugin from "@utils/types";
 
 export default definePlugin({
     name: "MessageEventsAPI",
-    description: "Api required by anything using message events.",
+    description: "使用消息事件所需的 API。",
     authors: [Devs.Arjix, Devs.hunt, Devs.Ven],
     patches: [
         {

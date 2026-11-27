@@ -17,8 +17,8 @@ function GuidelinesModal(props: RenderModalProps) {
     return (
         <ConfirmModal
             {...props}
-            title="Hold on"
-            confirmText="Continue"
+            title="请稍等"
+            confirmText="继续"
             variant="primary"
             onConfirm={() => {
                 settings.store.agreedToGuidelines = true;
@@ -28,11 +28,11 @@ function GuidelinesModal(props: RenderModalProps) {
         >
             <div className={DecorationModalClasses.modal}>
                 <Paragraph>
-                    By submitting a decoration, you agree to <Link
+                    提交装饰即表示你同意 <Link
                         href="https://github.com/decor-discord/.github/blob/main/GUIDELINES.md"
                     >
-                        the guidelines
-                    </Link>. Not reading these guidelines may get your account suspended from creating more decorations in the future.
+                        准则
+                    </Link>。请仔细阅读准则，以免你的账号被暂停创建新装饰的权限。
                 </Paragraph>
             </div>
         </ConfirmModal>

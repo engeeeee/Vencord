@@ -78,11 +78,11 @@ function RolesAndUsersPermissionsComponent({ permissions, guild, modalProps, hea
         <Modal
             {...modalProps}
             size="xl"
-            title={`${header} Permissions`}
+            title={`${header}的权限`}
         >
             {!selectedItem && (
                 <div className={cl("modal-no-perms")}>
-                    <Paragraph size="lg">No permissions to display!</Paragraph>
+                    <Paragraph size="lg">没有可显示的权限</Paragraph>
                 </div>
             )}
 
@@ -143,12 +143,12 @@ function RolesAndUsersPermissionsComponent({ permissions, guild, modalProps, hea
                                         <Paragraph size="md" className={cl("modal-list-item-text")}>
                                             {
                                                 permission.type === PermissionOverwriteType.ROLE
-                                                    ? role?.name ?? "Unknown Role"
+                                                    ? role?.name ?? "未知身份组"
                                                     : permission.type === PermissionOverwriteType.MEMBER
-                                                        ? (user != null && getUniqueUsername(user)) ?? "Unknown User"
+                                                        ? (user != null && getUniqueUsername(user)) ?? "未知用户"
                                                         : (
                                                             <Flex gap="0.2em">
-                                                                @owner
+                                                                @所有者
                                                                 <OwnerCrownIcon height={18} width={18} aria-hidden="true" />
                                                             </Flex>
                                                         )
@@ -223,7 +223,7 @@ function RoleContextMenu({ guild, roleId, onClose }: { guild: Guild; roleId: str
         <Menu.Menu
             navId={cl("role-context-menu")}
             onClose={ContextMenuApi.closeContextMenu}
-            aria-label="Role Options"
+            aria-label="身份组选项"
         >
             {before}
 
@@ -267,7 +267,7 @@ function UserContextMenu({ userId }: { userId: string; }) {
         <Menu.Menu
             navId={cl("user-context-menu")}
             onClose={ContextMenuApi.closeContextMenu}
-            aria-label="User Options"
+            aria-label="用户选项"
         >
             <Menu.MenuItem
                 id={cl("copy-user-id")}

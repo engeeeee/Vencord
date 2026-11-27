@@ -83,13 +83,15 @@ const DEFAULT_STICKER_SIZE = 160;
 
 const settings = definePluginSettings({
     enableEmojiBypass: {
-        description: "Allows sending fake emojis (also bypasses missing permission to use custom emojis)",
+        displayName: "启用模拟表情",
+        description: "允许发送模拟表情，即使你没有使用自定义表情的权限",
         type: OptionType.BOOLEAN,
         default: true,
         restartNeeded: true
     },
     emojiSize: {
-        description: "Size of the emojis when sending",
+        displayName: "表情大小",
+        description: "发送时的表情大小",
         type: OptionType.SELECT,
         default: DEFAULT_EMOJI_SIZE,
         options: mediaSizes.map(size => ({
@@ -98,19 +100,22 @@ const settings = definePluginSettings({
         }))
     },
     transformEmojis: {
-        description: "Whether to transform fake emojis into real ones",
+        displayName: "转换模拟表情",
+        description: "将模拟表情渲染为普通表情的样式",
         type: OptionType.BOOLEAN,
         default: true,
         restartNeeded: true
     },
     enableStickerBypass: {
-        description: "Allows sending fake stickers (also bypasses missing permission to use stickers)",
+        displayName: "启用模拟贴纸",
+        description: "允许发送模拟贴纸，即使你没有使用贴纸的权限",
         type: OptionType.BOOLEAN,
         default: true,
         restartNeeded: true
     },
     stickerSize: {
-        description: "Size of the stickers when sending",
+        displayName: "贴纸大小",
+        description: "发送时的贴纸大小",
         type: OptionType.SELECT,
         default: DEFAULT_STICKER_SIZE,
         options: mediaSizes.map(size => ({
@@ -119,34 +124,40 @@ const settings = definePluginSettings({
         }))
     },
     transformStickers: {
-        description: "Whether to transform fake stickers into real ones",
+        displayName: "转换模拟贴纸",
+        description: "将模拟贴纸渲染为普通贴纸的样式",
         type: OptionType.BOOLEAN,
         default: true,
         restartNeeded: true
     },
     transformCompoundSentence: {
-        description: "Whether to transform fake stickers and emojis in compound sentences (sentences with more content than just the fake emoji or sticker link)",
+        displayName: "转换混合消息中的表情和贴纸",
+        description: "是否在还包含其他内容的消息中转换模拟贴纸和表情",
         type: OptionType.BOOLEAN,
         default: false
     },
     enableStreamQualityBypass: {
-        description: "Allow streaming in nitro quality",
+        displayName: "启用 Nitro 级直播画质",
+        description: "允许以 Nitro 级画质直播",
         type: OptionType.BOOLEAN,
         default: true,
         restartNeeded: true
     },
     useHyperLinks: {
-        description: "Whether to use hyperlinks when sending fake emojis and stickers",
+        displayName: "使用超链接",
+        description: "发送模拟表情和贴纸时是否使用超链接",
         type: OptionType.BOOLEAN,
         default: true
     },
     hyperLinkText: {
-        description: "What text the hyperlink should use. {{NAME}} will be replaced with the emoji/sticker name.",
+        displayName: "超链接文字",
+        description: "设置超链接文字。{{NAME}} 将替换为表情或贴纸的名称。",
         type: OptionType.STRING,
         default: "{{NAME}}"
     },
     disableEmbedPermissionCheck: {
-        description: "Whether to disable the embed permission check when sending fake emojis and stickers",
+        displayName: "禁用嵌入权限检查",
+        description: "发送模拟表情和贴纸时是否跳过嵌入权限检查",
         type: OptionType.BOOLEAN,
         default: false
     }
@@ -174,10 +185,10 @@ function CannotEmbedNoticeModal({ modalProps, resolve }: { modalProps: RenderMod
     return (
         <ConfirmModal
             {...modalProps}
-            title="Hold on!"
-            subtitle="You are trying to send/edit a message that contains a FakeNitro emoji or sticker, however you do not have permissions to embed links in the current channel. Are you sure you want to send this message? Your FakeNitro items will appear as a link only."
-            confirmText="Send Anyway"
-            cancelText="Cancel"
+            title="请稍等"
+            subtitle="你正在发送或编辑包含 FakeNitro 表情或贴纸的消息，但你没有在当前频道嵌入链接的权限。确定要发送吗？其中的 FakeNitro 内容只会以链接显示。"
+            confirmText="仍然发送"
+            cancelText="取消"
             onConfirm={() => resolve(true)}
             onCloseCallback={() => setImmediate(() => resolve(false))}
             checkboxProps={{
@@ -197,7 +208,7 @@ function showCannotEmbedNotice() {
 export default definePlugin({
     name: "FakeNitro",
     authors: [Devs.Arjix, Devs.D3SOX, Devs.Ven, Devs.fawn, Devs.captain, Devs.Nuckyz, Devs.AutumnVN, Devs.sadan],
-    description: "Allows you to send fake emojis/stickers, use nitro themes, and stream in nitro quality",
+    description: "允许发送模拟表情和贴纸、使用 Nitro 主题，并以 Nitro 级画质直播",
     tags: ["Emotes", "Appearance", "Customisation", "Chat"],
     dependencies: ["MessageEventsAPI"],
 
@@ -680,12 +691,12 @@ export default definePlugin({
 
         switch (type) {
             case FakeNoticeType.Sticker: {
-                node.push(" This is a FakeNitro sticker and renders like a real sticker only for you. Appears as a link to non-plugin users.");
+                node.push("这是 FakeNitro 贴纸，仅在你这里显示为贴纸。未使用此插件的人会看到链接。");
 
                 return node;
             }
             case FakeNoticeType.Emoji: {
-                node.push(" This is a FakeNitro emoji and renders like a real emoji only for you. Appears as a link to non-plugin users.");
+                node.push("这是 FakeNitro 表情，仅在你这里显示为表情。未使用此插件的人会看到链接。");
 
                 return node;
             }
@@ -807,14 +818,13 @@ export default definePlugin({
                         openModal(props => (
                             <ConfirmModal
                                 {...props}
-                                title="Hold on!"
-                                confirmText="OK"
+                                title="请稍等"
+                                confirmText="确定"
                                 variant="primary"
                             >
                                 <div>
                                     <Paragraph>
-                                        You cannot send this message because it contains an animated FakeNitro sticker,
-                                        and you do not have permissions to attach files in the current channel. Please remove the sticker to proceed.
+                                        此消息包含动态 FakeNitro 贴纸，但你没有在当前频道上传附件的权限。请先移除贴纸，再发送消息。
                                     </Paragraph>
                                 </div>
                             </ConfirmModal>

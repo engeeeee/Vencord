@@ -33,39 +33,44 @@ function calculateNameColorForUser(id?: string) {
 
 const settings = definePluginSettings({
     lightness: {
-        description: "Lightness, in %. Change if the colors are too light or too dark",
+        displayName: "亮度",
+        description: "亮度百分比。颜色太亮或太暗时可调整",
         type: OptionType.NUMBER,
         default: 70,
         min: 0,
         max: 100
     },
     saturation: {
-        description: "Saturation, in %. Change if the colors are too vibrant or dull",
+        displayName: "饱和度",
+        description: "饱和度百分比。颜色太鲜艳或暗淡时可调整",
         type: OptionType.NUMBER,
         default: 100,
         min: 0,
         max: 100
     },
     seed: {
-        description: "Changing this will shuffle everyone's username color to a new color",
+        displayName: "随机种子",
+        description: "更改此值会为所有用户名重新分配颜色",
         type: OptionType.STRING,
         default: "",
     },
     memberListColors: {
-        description: "Replace role colors in the member list",
+        displayName: "成员列表配色",
+        description: "替换成员列表中的身份组颜色",
         restartNeeded: true,
         type: OptionType.BOOLEAN,
         default: true
     },
     applyColorOnlyToUsersWithoutColor: {
-        description: "Apply colors only to users who don't have a predefined color",
+        displayName: "仅为未着色的用户名配色",
+        description: "仅为未预设颜色的用户应用颜色",
         restartNeeded: false,
         type: OptionType.BOOLEAN,
         default: false
     },
     applyColorOnlyInDms: {
-        displayName: "Apply Color Only In DMs",
-        description: "Apply colors only in direct messages; do not apply colors in servers.",
+        displayName: "仅在私信中着色",
+        description: "仅在私信中应用颜色，服务器中保持原样。",
         restartNeeded: false,
         type: OptionType.BOOLEAN,
         default: false
@@ -74,7 +79,7 @@ const settings = definePluginSettings({
 
 export default definePlugin({
     name: "IrcColors",
-    description: "Makes username colors in chat unique, like in IRC clients",
+    description: "为聊天中的用户名分配各自的颜色，类似 IRC 客户端",
     tags: ["Appearance", "Customisation"],
     authors: [Devs.Grzesiek11, Devs.jamesbt365],
     settings,

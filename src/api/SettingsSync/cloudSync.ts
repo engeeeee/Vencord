@@ -48,8 +48,8 @@ export async function putCloudSettings(manual?: boolean) {
         if (!res.ok) {
             logger.error(`Failed to sync up, API returned ${res.status}`);
             showNotification({
-                title: "Cloud Settings",
-                body: `Could not synchronize settings to cloud (API returned ${res.status}).`,
+                title: "云端设置",
+                body: `无法将设置同步至云端（API 返回 ${res.status}）。`,
                 color: "var(--red-360)"
             });
             return;
@@ -63,8 +63,8 @@ export async function putCloudSettings(manual?: boolean) {
 
         if (manual) {
             showNotification({
-                title: "Cloud Settings",
-                body: "Synchronized settings to the cloud!",
+                title: "云端设置",
+                body: "设置已同步至云端。",
                 noPersist: true,
             });
         }
@@ -73,8 +73,8 @@ export async function putCloudSettings(manual?: boolean) {
     } catch (e: any) {
         logger.error("Failed to sync up", e);
         showNotification({
-            title: "Cloud Settings",
-            body: `Could not synchronize settings to the cloud (${e.toString()}).`,
+            title: "云端设置",
+            body: `无法将设置同步至云端（${e.toString()}）。`,
             color: "var(--red-360)"
         });
     }
@@ -97,8 +97,8 @@ export async function getCloudSettings(shouldNotify = true, force = false) {
             logger.info("No settings on the cloud");
             if (shouldNotify)
                 showNotification({
-                    title: "Cloud Settings",
-                    body: "There are no settings in the cloud.",
+                    title: "云端设置",
+                    body: "云端没有已保存的设置。",
                     noPersist: true
                 });
             return false;
@@ -108,8 +108,8 @@ export async function getCloudSettings(shouldNotify = true, force = false) {
             logger.info("Settings up to date");
             if (shouldNotify)
                 showNotification({
-                    title: "Cloud Settings",
-                    body: "Your settings are up to date.",
+                    title: "云端设置",
+                    body: "设置已是最新版本。",
                     noPersist: true
                 });
             return false;
@@ -118,8 +118,8 @@ export async function getCloudSettings(shouldNotify = true, force = false) {
         if (!res.ok) {
             logger.error(`Failed to sync down, API returned ${res.status}`);
             showNotification({
-                title: "Cloud Settings",
-                body: `Could not synchronize settings from the cloud (API returned ${res.status}).`,
+                title: "云端设置",
+                body: `无法从云端同步设置（API 返回 ${res.status}）。`,
                 color: "var(--red-360)"
             });
             return false;
@@ -132,8 +132,8 @@ export async function getCloudSettings(shouldNotify = true, force = false) {
         if (!force && written < localWritten) {
             if (shouldNotify)
                 showNotification({
-                    title: "Cloud Settings",
-                    body: "Your local settings are newer than the cloud ones.",
+                    title: "云端设置",
+                    body: "本地设置比云端设置更新。",
                     noPersist: true,
                 });
             return;
@@ -151,8 +151,8 @@ export async function getCloudSettings(shouldNotify = true, force = false) {
         logger.info("Settings loaded from cloud successfully");
         if (shouldNotify)
             showNotification({
-                title: "Cloud Settings",
-                body: "Your settings have been updated! Click here to restart to fully apply changes!",
+                title: "云端设置",
+                body: "设置已更新。点击此处重启以应用全部更改。",
                 color: "var(--green-360)",
                 onClick: IS_WEB ? () => location.reload() : relaunch,
                 noPersist: true
@@ -164,8 +164,8 @@ export async function getCloudSettings(shouldNotify = true, force = false) {
     } catch (e: any) {
         logger.error("Failed to sync down", e);
         showNotification({
-            title: "Cloud Settings",
-            body: `Could not synchronize settings from the cloud (${e.toString()}).`,
+            title: "云端设置",
+            body: `无法从云端同步设置（${e.toString()}）。`,
             color: "var(--red-360)"
         });
 
@@ -185,8 +185,8 @@ export async function deleteCloudSettings() {
         if (!res.ok) {
             logger.error(`Failed to delete, API returned ${res.status}`);
             showNotification({
-                title: "Cloud Settings",
-                body: `Could not delete settings (API returned ${res.status}).`,
+                title: "云端设置",
+                body: `无法删除设置（API 返回 ${res.status}）。`,
                 color: "var(--red-360)"
             });
             return;
@@ -194,15 +194,15 @@ export async function deleteCloudSettings() {
 
         logger.info("Settings deleted from cloud successfully");
         showNotification({
-            title: "Cloud Settings",
-            body: "Settings deleted from cloud!",
+            title: "云端设置",
+            body: "已删除云端设置。",
             color: "var(--green-360)"
         });
     } catch (e: any) {
         logger.error("Failed to delete", e);
         showNotification({
-            title: "Cloud Settings",
-            body: `Could not delete settings (${e.toString()}).`,
+            title: "云端设置",
+            body: `无法删除设置（${e.toString()}）。`,
             color: "var(--red-360)"
         });
     }
@@ -219,8 +219,8 @@ export async function eraseAllCloudData() {
     if (!res.ok) {
         logger.error(`Failed to erase data, API returned ${res.status}`);
         showNotification({
-            title: "Cloud Integrations",
-            body: `Could not erase all data (API returned ${res.status}), please contact support.`,
+            title: "云端集成",
+            body: `无法清除所有数据（API 返回 ${res.status}）。请联系支持团队。`,
             color: "var(--red-360)"
         });
         return;
@@ -230,8 +230,8 @@ export async function eraseAllCloudData() {
     await deauthorizeCloud();
 
     showNotification({
-        title: "Cloud Integrations",
-        body: "Successfully erased all data.",
+        title: "云端集成",
+        body: "已清除所有数据。",
         color: "var(--green-360)"
     });
 }

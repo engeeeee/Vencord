@@ -23,7 +23,7 @@ export function openCreateTagModal(initialValue: Tag = { name: "", message: "" }
     ));
 }
 
-const EXAMPLE_RESPONSE = "Hello {{user}}! I am feeling {{mood = great}}.";
+const EXAMPLE_RESPONSE = "你好，{{user}}！我今天心情{{mood = 很好}}。";
 
 function CreateTagDialog({ initialValue, modalProps }: { initialValue: Tag; modalProps: RenderModalProps; }) {
     const [name, setName] = useState(initialValue.name);
@@ -36,24 +36,24 @@ function CreateTagDialog({ initialValue, modalProps }: { initialValue: Tag; moda
     const nameAlreadyExists = name !== initialValue.name && getTag(name);
 
     const notice = hasReservedEphemeral
-        ? 'The argument name "ephemeral" is reserved and cannot be used.'
+        ? "参数名「ephemeral」为保留名称，无法使用。"
         : nameAlreadyExists
-            ? `A tag with the name "${name}" already exists and will be overwritten.`
+            ? `已存在同名标签「${name}」，保存后将覆盖。`
             : undefined;
 
     return (
         <Modal
             {...modalProps}
-            title={isEdit ? "Edit Tag" : "Create New Tag"}
-            subtitle={isEdit ? "Edit your custom command." : "Create a new tag which will be registered as a slash command."}
+            title={isEdit ? "编辑标签" : "新建标签"}
+            subtitle={isEdit ? "编辑自定义命令。" : "新建标签并将其注册为斜杠命令。"}
             actions={[
                 {
-                    text: "Cancel",
+                    text: "取消",
                     variant: "secondary",
                     onClick: modalProps.onClose
                 },
                 {
-                    text: isEdit ? "Save" : "Create",
+                    text: isEdit ? "保存" : "创建",
                     variant: "primary",
                     onClick: () => {
                         if (isEdit && initialValue.name !== name) {
@@ -71,23 +71,23 @@ function CreateTagDialog({ initialValue, modalProps }: { initialValue: Tag; moda
         >
             <Flex flexDirection="column" gap={12}>
                 <section>
-                    <Heading className={Margins.bottom8}>Name</Heading>
+                    <Heading className={Margins.bottom8}>名称</Heading>
                     <TextInput value={name} onChange={setName} placeholder="greet" />
                 </section>
 
                 <section>
-                    <Heading className={Margins.bottom8}>Response</Heading>
+                    <Heading className={Margins.bottom8}>回复内容</Heading>
                     <TextArea value={message} onChange={setMessage} placeholder={EXAMPLE_RESPONSE} autosize />
                 </section>
 
                 {detectedArguments.length > 0 && (
                     <section>
-                        <Heading className={Margins.bottom8}>Detected Arguments</Heading>
+                        <Heading className={Margins.bottom8}>检测到的参数</Heading>
                         <Paragraph>
                             <ul>
                                 {detectedArguments.map(arg => (
                                     <li key={arg.name}>
-                                        &mdash; <b>{arg.name}</b>{arg.defaultValue ? ` (default: ${arg.defaultValue})` : ""}
+                                        &mdash; <b>{arg.name}</b>{arg.defaultValue ? `（默认：${arg.defaultValue}）` : ""}
                                     </li>
                                 ))}
                             </ul>
@@ -99,23 +99,23 @@ function CreateTagDialog({ initialValue, modalProps }: { initialValue: Tag; moda
                     renderContent={() => (
                         <Flex flexDirection="column" gap={12}>
                             <Paragraph>
-                                Your response can include variables wrapped in double curly braces which will become command arguments, for example <InlineCode>{"Hello {{user}}"}</InlineCode>.
+                                可在回复中使用双花括号包裹变量，将其用作命令参数。例如 <InlineCode>{"你好，{{user}}"}</InlineCode>.
                             </Paragraph>
                             <Paragraph>
-                                You can specify arguments with default values by using an equals sign, for example <InlineCode>{"Hello {{user = pal}}"}</InlineCode>.
+                                使用等号来指定参数的默认值。例如 <InlineCode>{"你好，{{user = 朋友}}"}</InlineCode>.
                             </Paragraph>
 
                             <section>
-                                <Paragraph><b>Example Command response:</b> <InlineCode>{EXAMPLE_RESPONSE}</InlineCode></Paragraph>
-                                <Paragraph><b>Example usage:</b> <InlineCode>{"/greet user:@Clyde"}</InlineCode></Paragraph>
-                                <Paragraph><b>Example output:</b> <InlineCode>{"Hello @Clyde! I am feeling great."}</InlineCode></Paragraph>
+                                <Paragraph><b>回复内容示例：</b> <InlineCode>{EXAMPLE_RESPONSE}</InlineCode></Paragraph>
+                                <Paragraph><b>用法示例：</b> <InlineCode>{"/greet user:@Clyde"}</InlineCode></Paragraph>
+                                <Paragraph><b>输出示例：</b> <InlineCode>{"你好，@Clyde！我今天心情很好。"}</InlineCode></Paragraph>
                             </section>
                         </Flex>
                     )}
                 >
                     <Flex alignItems="center" gap={8}>
                         <InfoIcon color="var(--text-muted)" height={16} width={16} />
-                        View Arguments guide
+                        查看参数指南
                     </Flex>
                 </ExpandableSection>
             </Flex>

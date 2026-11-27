@@ -33,7 +33,7 @@ export const handleSettingsTabError = onlyOnce(handleComponentFailed);
 export function wrapTab(component: ComponentType<any>, tab: string) {
     const wrapped = ErrorBoundary.wrap(component, {
         displayName: `${tab}SettingsTab`,
-        message: `Failed to render the ${tab} tab. If this issue persists, try using the installer to reinstall!`,
+        message: `无法加载「${tab}」页面。如果问题持续出现，请尝试用安装器重新安装。`,
         onError: handleSettingsTabError,
     });
 
@@ -48,7 +48,7 @@ export function openSettingsTabModal(Tab: ComponentType<any>) {
             <Modal
                 {...props}
                 size="lg"
-                title={Tab.displayName?.replace("SettingsTab", "") || "Settings"}
+                title={Tab.displayName?.replace("SettingsTab", "") || "设置"}
             >
                 <Tab />
             </Modal>

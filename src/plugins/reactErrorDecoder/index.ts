@@ -24,7 +24,7 @@ let ERROR_CODES: Record<string, string> | undefined;
 
 export default definePlugin({
     name: "ReactErrorDecoder",
-    description: 'Replaces "Minified React Error" with the actual error.',
+    description: "将「Minified React Error」替换为实际错误。",
     tags: ["Developers"],
     authors: [Devs.Cyn, Devs.maisymoe],
     patches: [

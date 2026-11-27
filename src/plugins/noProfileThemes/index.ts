@@ -22,7 +22,7 @@ import { UserStore } from "@webpack/common";
 
 export default definePlugin({
     name: "NoProfileThemes",
-    description: "Completely removes Nitro profile themes from everyone but yourself",
+    description: "移除除你自身之外所有用户的 Nitro 资料主题",
     tags: ["Appearance"],
     authors: [Devs.TheKodeToad],
     patches: [

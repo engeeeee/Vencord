@@ -120,7 +120,8 @@ function ReactionUsers({ message, users }: { message: Message, users: User[]; })
 
 const settings = definePluginSettings({
     clickableAvatars: {
-        description: "While this is enabled, clicking a reacting user's avatar will open their profile instead of adding the reaction",
+        displayName: "点击头像查看资料",
+        description: "启用时，点击回应者的头像会打开其个人资料",
         type: OptionType.BOOLEAN,
         default: true,
         restartNeeded: true
@@ -129,7 +130,7 @@ const settings = definePluginSettings({
 
 export default definePlugin({
     name: "WhoReacted",
-    description: "Renders the avatars of users who reacted to a message",
+    description: "显示对消息作出回应的用户头像",
     tags: ["Reactions", "Chat", "Appearance"],
     authors: [Devs.Ven, Devs.KannaDev, Devs.newwares, Devs.paige],
     settings,

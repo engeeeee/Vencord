@@ -33,13 +33,15 @@ interface MessageDeleteProps {
 migratePluginSetting("NoBlockedMessages", "ignoreBlockedMessages", "ignoreMessages");
 const settings = definePluginSettings({
     ignoreMessages: {
-        description: "Completely ignores incoming messages from blocked and ignored (if enabled) users",
+        displayName: "忽略消息",
+        description: "彻底忽略被屏蔽用户发来的消息，也可应用于被忽略的用户",
         type: OptionType.BOOLEAN,
         default: false,
         restartNeeded: true
     },
     applyToIgnoredUsers: {
-        description: "Additionally apply to 'ignored' users",
+        displayName: "也应用于被忽略的用户",
+        description: "是否同时应用于「已忽略」的用户",
         type: OptionType.BOOLEAN,
         default: true,
         restartNeeded: false
@@ -48,7 +50,7 @@ const settings = definePluginSettings({
 
 export default definePlugin({
     name: "NoBlockedMessages",
-    description: "Hides all blocked/ignored messages from chat completely",
+    description: "在聊天中彻底隐藏已屏蔽或已忽略用户的消息",
     authors: [Devs.rushii, Devs.Samu, Devs.jamesbt365],
     tags: ["Accessibility", "Chat"],
     settings,

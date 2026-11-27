@@ -1,6 +1,6 @@
 # AccountPanelServerProfile
 
-Right click your account panel in the bottom left to view your profile in the current server
+右键点击左下角的账号面板，查看你在当前服务器中的资料。
 
 ![](https://github.com/user-attachments/assets/3228497d-488f-479c-93d2-a32ccdb08f0f)
 

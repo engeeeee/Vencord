@@ -11,7 +11,8 @@ import definePlugin, { makeRange, OptionType } from "@utils/types";
 const settings = definePluginSettings({
     zoomMultiplier: {
         type: OptionType.SLIDER,
-        description: "Zoom multiplier",
+        displayName: "放大倍率",
+        description: "图片裁剪工具的放大倍率",
         markers: makeRange(2, 16),
         default: 4,
     },
@@ -19,7 +20,7 @@ const settings = definePluginSettings({
 
 export default definePlugin({
     name: "UnlockedAvatarZoom",
-    description: "Allows you to zoom in further in the image crop tool when changing your avatar",
+    description: "更换头像时，允许在图片裁剪工具中进一步放大",
     tags: ["Media", "Utility"],
     authors: [Devs.nakoyasha],
     settings,

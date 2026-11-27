@@ -12,20 +12,22 @@ const settings = definePluginSettings({
     lockout: {
         type: OptionType.BOOLEAN,
         default: true,
-        description: 'Bypass the permission lockout prevention ("Pretty sure you don\'t want to do this")',
+        displayName: "跳过权限锁定防护",
+        description: "跳过系统防止你失去访问权限的提示（“Pretty sure you don't want to do this”）",
         restartNeeded: true
     },
     onboarding: {
         type: OptionType.BOOLEAN,
         default: true,
-        description: 'Bypass the onboarding requirements ("Making this change will make your server incompatible [...]")',
+        displayName: "跳过新成员引导要求",
+        description: "跳过新成员引导要求（“Making this change will make your server incompatible […]”）",
         restartNeeded: true
     }
 });
 
 export default definePlugin({
     name: "PermissionFreeWill",
-    description: "Disables the client-side restrictions for channel permission management.",
+    description: "关闭频道权限管理的客户端限制。",
     tags: ["Servers", "Roles"],
     authors: [Devs.lewisakura],
 

@@ -49,7 +49,7 @@ interface RuleSet {
 
 export default definePlugin({
     name: "ClearURLs",
-    description: "Automatically removes tracking elements from URLs you send",
+    description: "自动移除发出链接中的跟踪参数",
     tags: ["Privacy", "Utility"],
     authors: [Devs.adryd, Devs.thororen],
 

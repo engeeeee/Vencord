@@ -21,7 +21,7 @@ import definePlugin from "@utils/types";
 
 export default definePlugin({
     name: "UserSettingsAPI",
-    description: "Patches Discord's UserSettings to expose their group and name.",
+    description: "为 Discord 的 UserSettings 应用补丁，公开设置项的分组和名称。",
     authors: [Devs.Nuckyz],
 
     patches: [

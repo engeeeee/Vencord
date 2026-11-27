@@ -80,7 +80,7 @@ const contextMenuPatch: NavContextMenuPatchCallback = (children, props: MessageA
 migratePluginSettings("FullSearchContext", "SearchReply");
 export default definePlugin({
     name: "FullSearchContext",
-    description: "Makes the message context menu in message search results have all options you'd expect",
+    description: "在消息搜索结果的右键菜单中显示完整选项",
     tags: ["Utility"],
     authors: [Devs.Ven, Devs.Aria],
 

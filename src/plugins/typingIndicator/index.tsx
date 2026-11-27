@@ -135,38 +135,43 @@ function TypingIndicator({ channelId, guildId }: { channelId: string; guildId: s
 const settings = definePluginSettings({
     includeCurrentChannel: {
         type: OptionType.BOOLEAN,
-        description: "Whether to show the typing indicator for the currently selected channel",
+        displayName: "包括当前频道",
+        description: "是否显示当前所选频道的输入状态",
         default: true
     },
     includeMutedChannels: {
         type: OptionType.BOOLEAN,
-        description: "Whether to show the typing indicator for muted channels.",
+        displayName: "包括已静音的频道",
+        description: "是否在已静音的频道显示输入状态。",
         default: false
     },
     includeIgnoredUsers: {
         type: OptionType.BOOLEAN,
-        description: "Whether to show the typing indicator for ignored users.",
+        displayName: "包括已忽略的用户",
+        description: "是否显示已忽略用户的输入状态。",
         default: false
     },
     includeBlockedUsers: {
         type: OptionType.BOOLEAN,
-        description: "Whether to show the typing indicator for blocked users.",
+        displayName: "包括已屏蔽的用户",
+        description: "是否显示已屏蔽用户的输入状态。",
         default: false
     },
     indicatorMode: {
         type: OptionType.SELECT,
-        description: "How should the indicator be displayed?",
+        displayName: "状态显示方式",
+        description: "输入状态应如何显示？",
         options: [
-            { label: "Avatars and animated dots", value: IndicatorMode.Dots | IndicatorMode.Avatars, default: true },
-            { label: "Animated dots", value: IndicatorMode.Dots },
-            { label: "Avatars", value: IndicatorMode.Avatars },
+            { label: "头像和动画圆点", value: IndicatorMode.Dots | IndicatorMode.Avatars, default: true },
+            { label: "动画圆点", value: IndicatorMode.Dots },
+            { label: "头像", value: IndicatorMode.Avatars },
         ],
     }
 });
 
 export default definePlugin({
     name: "TypingIndicator",
-    description: "Adds an indicator if someone is typing on a channel.",
+    description: "频道中有人正在输入时显示提示。",
     tags: ["Notifications", "Appearance", "Servers"],
     authors: [Devs.Nuckyz, Devs.fawn, Devs.Sqaaakoi],
     settings,

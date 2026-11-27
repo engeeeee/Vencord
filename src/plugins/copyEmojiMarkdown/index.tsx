@@ -44,14 +44,15 @@ function getEmojiMarkdown(target: Target, copyUnicode: boolean): string {
 const settings = definePluginSettings({
     copyUnicode: {
         type: OptionType.BOOLEAN,
-        description: "Copy the raw unicode character instead of :name: for default emojis (👽)",
+        displayName: "复制 Unicode 表情",
+        description: "对于默认表情，复制 Unicode 字符（👽），而非 :name: 格式",
         default: true,
     },
 });
 
 export default definePlugin({
     name: "CopyEmojiMarkdown",
-    description: "Allows you to copy emojis as formatted string (<:blobcatcozy:1026533070955872337>)",
+    description: "允许以格式化字符串（如 <:blobcatcozy:1026533070955872337>）复制表情",
     tags: ["Emotes", "Utility"],
     authors: [Devs.HappyEnderman, Devs.Vishnya],
     settings,
@@ -63,11 +64,11 @@ export default definePlugin({
             children.push(
                 <Menu.MenuItem
                     id="vc-copy-emoji-markdown"
-                    label="Copy Emoji Markdown"
+                    label="复制表情 Markdown"
                     action={() => {
                         copyWithToast(
                             getEmojiMarkdown(target, settings.store.copyUnicode),
-                            "Success! Copied emoji markdown."
+                            "已复制表情 Markdown。"
                         );
                     }}
                     leadingAccessory={{ type: "icon", icon: CopyIcon }}

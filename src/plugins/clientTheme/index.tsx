@@ -28,7 +28,7 @@ export const settings = definePluginSettings({
 export default definePlugin({
     name: "ClientTheme",
     authors: [Devs.Nuckyz],
-    description: "Recreation of the old client theme experiment. Add a color to your Discord client theme",
+    description: "复现旧版客户端主题实验，为你的 Discord 客户端主题添加颜色",
     tags: ["Appearance", "Customisation"],
     settings,
 

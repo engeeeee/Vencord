@@ -47,7 +47,7 @@ const { useStatusFillColor } = mapMangledModuleLazy([".5625*", "translate"], {
 });
 
 const platformMap = {
-    embedded: "Embedded (Console or Game)",
+    embedded: "嵌入端（主机或游戏）",
     vr: "VR"
 };
 
@@ -59,17 +59,17 @@ const badge: ProfileBadge = {
 
 const indicatorLocations = {
     list: {
-        description: "In the member list",
+        description: "在成员列表中",
         onEnable: () => addMemberListDecorator("platform-indicator", ({ user }) => renderPlatformIndicators(user, true)),
         onDisable: () => removeMemberListDecorator("platform-indicator")
     },
     badges: {
-        description: "In user profiles, as badges",
+        description: "在个人资料中以徽章显示",
         onEnable: () => addProfileBadge(badge),
         onDisable: () => removeProfileBadge(badge)
     },
     messages: {
-        description: "Inside messages",
+        description: "在消息中",
         onEnable: () => addMessageDecoration("platform-indicator", props => renderPlatformIndicators(props.message?.author, false)),
         onDisable: () => removeMessageDecoration("platform-indicator")
     }
@@ -88,7 +88,8 @@ const settings = definePluginSettings({
         Object.entries(indicatorLocations).map(([key, value]) => {
             return [key, {
                 type: OptionType.BOOLEAN,
-                description: `Show indicators ${value.description.toLowerCase()}`,
+                displayName: value.description,
+                description: `${value.description}显示平台标记`,
                 // onChange doesn't give any way to know which setting was changed, so restart required
                 restartNeeded: true,
                 default: true
@@ -97,7 +98,8 @@ const settings = definePluginSettings({
     ),
     colorMobileIndicator: {
         type: OptionType.BOOLEAN,
-        description: "Whether to make the mobile indicator match the color of the user status.",
+        displayName: "移动端标记跟随状态颜色",
+        description: "让移动端标记的颜色与用户状态颜色一致。",
         default: true,
         restartNeeded: true
     }
@@ -219,7 +221,7 @@ function OtherUserPlatformIndicators({ user, small = false }: { user: User; smal
 
 export default definePlugin({
     name: "PlatformIndicators",
-    description: "Adds platform indicators (Desktop, Mobile, Web...) to users",
+    description: "显示用户所用的平台（桌面端、移动端、网页端等）",
     tags: ["Appearance"],
     authors: [Devs.kemo, Devs.TheSun, Devs.Nuckyz, Devs.Ven],
     dependencies: ["MessageDecorationsAPI", "MemberListDecoratorsAPI"],

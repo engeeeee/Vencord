@@ -33,37 +33,43 @@ import managedStyle from "./styles.css?managed";
 export const settings = definePluginSettings({
     saveZoomValues: {
         type: OptionType.BOOLEAN,
-        description: "Whether to save zoom and lens size values",
+        displayName: "记住缩放参数",
+        description: "是否保存缩放倍率和放大镜尺寸",
         default: true,
     },
 
     invertScroll: {
         type: OptionType.BOOLEAN,
-        description: "Invert scroll",
+        displayName: "反转滚轮方向",
+        description: "反转滚轮方向",
         default: true,
     },
 
     nearestNeighbour: {
         type: OptionType.BOOLEAN,
-        description: "Use Nearest Neighbour Interpolation when scaling images",
+        displayName: "最近邻插值",
+        description: "缩放图片时使用最近邻插值",
         default: false,
     },
 
     square: {
         type: OptionType.BOOLEAN,
-        description: "Make the lens square",
+        displayName: "方形放大镜",
+        description: "使用方形放大镜",
         default: false,
     },
 
     zoom: {
-        description: "Zoom of the lens",
+        displayName: "缩放倍率",
+        description: "放大镜的缩放倍率",
         type: OptionType.SLIDER,
         markers: [1, 5, 10, 20, 30, 40, 50],
         default: 2,
         stickToMarkers: false,
     },
     size: {
-        description: "Radius / Size of the lens",
+        displayName: "放大镜尺寸",
+        description: "放大镜的半径或尺寸",
         type: OptionType.SLIDER,
         markers: [50, 100, 250, 500, 750, 1000],
         default: 100,
@@ -71,7 +77,8 @@ export const settings = definePluginSettings({
     },
 
     zoomSpeed: {
-        description: "How fast the zoom / lens size changes",
+        displayName: "缩放速度",
+        description: "调整缩放倍率或放大镜尺寸的速度",
         type: OptionType.SLIDER,
         markers: [0.1, 0.5, 1, 2, 3, 4, 5],
         default: 0.5,
@@ -92,7 +99,7 @@ const imageContextMenuPatch: NavContextMenuPatchCallback = (children, props) => 
         <Menu.MenuGroup id="image-zoom">
             <Menu.MenuCheckboxItem
                 id="vc-square"
-                label="Square Lens"
+                label="方形放大镜"
                 checked={square}
                 action={() => {
                     settings.store.square = !square;
@@ -100,7 +107,7 @@ const imageContextMenuPatch: NavContextMenuPatchCallback = (children, props) => 
             />
             <Menu.MenuCheckboxItem
                 id="vc-nearest-neighbour"
-                label="Nearest Neighbour"
+                label="最近邻插值"
                 checked={nearestNeighbour}
                 action={() => {
                     settings.store.nearestNeighbour = !nearestNeighbour;
@@ -108,7 +115,7 @@ const imageContextMenuPatch: NavContextMenuPatchCallback = (children, props) => 
             />
             <Menu.MenuControlItem
                 id="vc-zoom"
-                label="Zoom"
+                label="缩放倍率"
                 control={(props, ref) => (
                     <Menu.MenuSliderControl
                         ref={ref}
@@ -123,7 +130,7 @@ const imageContextMenuPatch: NavContextMenuPatchCallback = (children, props) => 
             />
             <Menu.MenuControlItem
                 id="vc-size"
-                label="Lens Size"
+                label="放大镜尺寸"
                 control={(props, ref) => (
                     <Menu.MenuSliderControl
                         ref={ref}
@@ -137,7 +144,7 @@ const imageContextMenuPatch: NavContextMenuPatchCallback = (children, props) => 
             />
             <Menu.MenuControlItem
                 id="vc-zoom-speed"
-                label="Zoom Speed"
+                label="缩放速度"
                 control={(props, ref) => (
                     <Menu.MenuSliderControl
                         ref={ref}
@@ -156,7 +163,7 @@ const imageContextMenuPatch: NavContextMenuPatchCallback = (children, props) => 
 
 export default definePlugin({
     name: "ImageZoom",
-    description: "Lets you zoom in to images and gifs. Use scroll wheel to zoom in and shift + scroll wheel to increase lens radius / size",
+    description: "可放大图片和 GIF。滚动滑轮可缩放，按住 Shift 并滚动可调整放大镜半径或尺寸",
     tags: ["Media", "Utility"],
     authors: [Devs.Aria],
     searchTerms: ["ImageUtilities"],

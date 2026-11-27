@@ -92,7 +92,7 @@ function DearrowButton({ component }: { component: Component<Props>; }) {
     if (!embed?.dearrow) return null;
 
     return (
-        <Tooltip text={embed.dearrow.enabled ? "This embed has been dearrowed, click to restore" : "Click to dearrow"}>
+        <Tooltip text={embed.dearrow.enabled ? "此嵌入已应用 DeArrow，点击恢复原样" : "点击应用 DeArrow"}>
             {({ onMouseEnter, onMouseLeave }) => (
                 <button
                     onMouseEnter={onMouseEnter}
@@ -119,7 +119,7 @@ function DearrowButton({ component }: { component: Component<Props>; }) {
                         width="24px"
                         height="24px"
                         viewBox="0 0 36 36"
-                        aria-label="Toggle Dearrow"
+                        aria-label="切换 DeArrow"
                         className="vc-dearrow-icon"
                     >
                         <path
@@ -144,23 +144,26 @@ function DearrowButton({ component }: { component: Component<Props>; }) {
 
 const settings = definePluginSettings({
     hideButton: {
-        description: "Hides the Dearrow button from YouTube embeds",
+        displayName: "隐藏按钮",
+        description: "隐藏 YouTube 嵌入播放器上的 DeArrow 按钮",
         type: OptionType.BOOLEAN,
         default: false,
         restartNeeded: true
     },
     replaceElements: {
-        description: "Choose which elements of the embed will be replaced",
+        displayName: "替换内容",
+        description: "选择要替换的嵌入内容",
         type: OptionType.SELECT,
         restartNeeded: true,
         options: [
-            { label: "Everything (Titles & Thumbnails)", value: ReplaceElements.ReplaceAllElements, default: true },
-            { label: "Titles", value: ReplaceElements.ReplaceTitlesOnly },
-            { label: "Thumbnails", value: ReplaceElements.ReplaceThumbnailsOnly },
+            { label: "全部（标题和缩略图）", value: ReplaceElements.ReplaceAllElements, default: true },
+            { label: "标题", value: ReplaceElements.ReplaceTitlesOnly },
+            { label: "缩略图", value: ReplaceElements.ReplaceThumbnailsOnly },
         ],
     },
     dearrowByDefault: {
-        description: "Dearrow videos automatically",
+        displayName: "默认应用 DeArrow",
+        description: "自动为视频应用 DeArrow",
         type: OptionType.BOOLEAN,
         default: true,
         restartNeeded: false
@@ -169,7 +172,7 @@ const settings = definePluginSettings({
 
 export default definePlugin({
     name: "Dearrow",
-    description: "Makes YouTube embed titles and thumbnails less sensationalist, powered by Dearrow",
+    description: "由 DeArrow 提供支持，减少 YouTube 嵌入中的夸张标题和缩略图",
     tags: ["Media", "Utility"],
     authors: [Devs.Ven],
     settings,

@@ -40,22 +40,23 @@ export const enum PinOrder {
 export const settings = definePluginSettings({
     pinOrder: {
         type: OptionType.SELECT,
-        description: "Which order should pinned DMs be displayed in?",
+        displayName: "置顶排序",
+        description: "如何排列置顶的私信？",
         options: [
-            { label: "Most recent message", value: PinOrder.LastMessage, default: true },
-            { label: "Custom (right click channels to reorder)", value: PinOrder.Custom }
+            { label: "按最新消息时间", value: PinOrder.LastMessage, default: true },
+            { label: "自定义（右键点击频道可调整顺序）", value: PinOrder.Custom }
         ]
     },
     canCollapseDmSection: {
         type: OptionType.BOOLEAN,
-        displayName: "Can Collapse DM Section",
-        description: "Allow uncategorised DMs section to be collapsable",
+        displayName: "允许折叠私信区域",
+        description: "允许折叠未分类的私信区域",
         default: false
     },
     dmSectionCollapsed: {
         type: OptionType.BOOLEAN,
-        displayName: "DM Section Collapsed",
-        description: "Collapse DM section",
+        displayName: "折叠私信区域",
+        description: "将私信区域折叠",
         default: false,
         hidden: true
     },
@@ -67,7 +68,7 @@ export const settings = definePluginSettings({
 
 export default definePlugin({
     name: "PinDMs",
-    description: "Allows you to pin private channels to the top of your DM list. To pin/unpin or re-order pins, right click DMs",
+    description: "将私密频道置于私信列表顶部。右键点击私信即可置顶、取消置顶或调整顺序",
     tags: ["Friends", "Organisation"],
     authors: [Devs.Ven, Devs.Aria],
     settings,
@@ -270,11 +271,11 @@ export default definePlugin({
                             navId="vc-pindms-header-menu"
                             onClose={() => FluxDispatcher.dispatch({ type: "CONTEXT_MENU_CLOSE" })}
                             color="danger"
-                            aria-label="Pin DMs Category Menu"
+                            aria-label="置顶私信的分类菜单"
                         >
                             <Menu.MenuItem
                                 id="vc-pindms-edit-category"
-                                label="Edit Category"
+                                label="编辑分类"
                                 action={() => openCategoryModal(category.id, null)}
                             />
 
@@ -284,14 +285,14 @@ export default definePlugin({
                                         {
                                             canMoveCategoryInDirection(category.id, -1) && <Menu.MenuItem
                                                 id="vc-pindms-move-category-up"
-                                                label="Move Up"
+                                                label="上移"
                                                 action={() => moveCategory(category.id, -1)}
                                             />
                                         }
                                         {
                                             canMoveCategoryInDirection(category.id, 1) && <Menu.MenuItem
                                                 id="vc-pindms-move-category-down"
-                                                label="Move Down"
+                                                label="下移"
                                                 action={() => moveCategory(category.id, 1)}
                                             />
                                         }
@@ -304,7 +305,7 @@ export default definePlugin({
                             <Menu.MenuItem
                                 id="vc-pindms-delete-category"
                                 color="danger"
-                                label="Delete Category"
+                                label="删除分类"
                                 action={() => removeCategory(category.id)}
                             />
 
@@ -318,7 +319,7 @@ export default definePlugin({
                     style={{ color: `#${category.color.toString(16).padStart(6, "0")}` }}
                 >
                     <span className={headerClasses.headerText}>
-                        {category?.name ?? "uh oh"}
+                        {category?.name ?? "出错了"}
                     </span>
                     <svg className="vc-pindms-collapse-icon" aria-hidden="true" role="img" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
                         <path fill="currentColor" d="M9.3 5.3a1 1 0 0 0 0 1.4l5.29 5.3-5.3 5.3a1 1 0 1 0 1.42 1.4l6-6a1 1 0 0 0 0-1.4l-6-6a1 1 0 0 0-1.42 0Z"></path>

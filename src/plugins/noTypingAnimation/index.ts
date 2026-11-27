@@ -10,7 +10,7 @@ import definePlugin from "@utils/types";
 export default definePlugin({
     name: "NoTypingAnimation",
     authors: [Devs.AutumnVN],
-    description: "Disables the CPU-intensive typing dots animation",
+    description: "禁用消耗 CPU 资源的输入状态点状动画",
     tags: ["Appearance"],
     patches: [
         {

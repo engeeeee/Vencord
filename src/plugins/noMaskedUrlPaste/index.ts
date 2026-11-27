@@ -10,7 +10,7 @@ import definePlugin from "@utils/types";
 export default definePlugin({
     name: "NoMaskedUrlPaste",
     authors: [Devs.CatNoir],
-    description: "Pasting a link while having text selected will not paste as masked URL",
+    description: "选中文字时粘贴链接，不再自动将链接附在所选文字上",
     tags: ["Chat", "Utility"],
     patches: [
         {

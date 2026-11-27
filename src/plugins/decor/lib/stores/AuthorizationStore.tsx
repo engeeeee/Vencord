@@ -69,12 +69,12 @@ export const useAuthorizationStore = proxyLazy(() => zustandCreate(
                                     const token = await req.text();
                                     get().setToken(token);
                                 } else {
-                                    throw new Error("Request not OK");
+                                    throw new Error("请求未成功");
                                 }
                                 resolve(void 0);
                             } catch (e) {
                                 if (e instanceof Error) {
-                                    showToast({ text: `Failed to authorize: ${e.message}`, variant: "critical" });
+                                    showToast({ text: `授权失败：${e.message}`, variant: "critical" });
                                     new Logger("Decor").error("Failed to authorize", e);
                                     reject(e);
                                 }
@@ -82,7 +82,7 @@ export const useAuthorizationStore = proxyLazy(() => zustandCreate(
                         }}
                     />, {
                     onCloseCallback() {
-                        reject(new Error("Authorization cancelled"));
+                        reject(new Error("授权已取消"));
                     },
                 }
                 ));

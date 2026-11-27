@@ -43,8 +43,8 @@ interface SelectOption<T> {
 }
 
 const makeValidator = (maxLength: number, isRequired = false) => (value: string) => {
-    if (isRequired && !value) return "This field is required.";
-    if (value.length > maxLength) return `Must be not longer than ${maxLength} characters.`;
+    if (isRequired && !value) return "此项为必填项。";
+    if (value.length > maxLength) return `最多允许 ${maxLength} 个字符。`;
     return true;
 };
 
@@ -52,7 +52,7 @@ const maxLength128 = makeValidator(128);
 
 function isAppIdValid(value: string) {
     if (value && !/^\d{16,21}$/.test(value)) {
-        return "Must be a valid Discord ID.";
+        return "请输入有效的 Discord ID。";
     }
     return true;
 }
@@ -72,8 +72,8 @@ function editProfile(changes: Partial<RpcProfile>) {
 }
 
 function isStreamLinkValid(value: string) {
-    if (!/https?:\/\/(www\.)?(twitch\.tv|youtube\.com)\/\w+/.test(value)) return "Streaming link must be a valid URL.";
-    if (value && value.length > 512) return "Streaming link must be not longer than 512 characters.";
+    if (!/https?:\/\/(www\.)?(twitch\.tv|youtube\.com)\/\w+/.test(value)) return "请输入有效的直播链接。";
+    if (value && value.length > 512) return "直播链接不能超过 512 个字符。";
     return true;
 }
 
@@ -82,20 +82,20 @@ function parseNumber(value: string) {
 }
 
 function isNumberValid(value: number) {
-    if (isNaN(value)) return "Must be a number.";
-    if (value < 0) return "Must be a positive number.";
+    if (isNaN(value)) return "请输入数字。";
+    if (value < 0) return "请输入正数。";
     return true;
 }
 
 function isUrlValid(value: string) {
-    if (value && !/^https?:\/\/.+/.test(value)) return "Must be a valid URL.";
+    if (value && !/^https?:\/\/.+/.test(value)) return "请输入有效的链接。";
     return true;
 }
 
 function isImageKeyValid(value: string) {
-    if (/https?:\/\/(cdn|media)\.discordapp\.(com|net)\//.test(value)) return "Don't use a Discord link. Use an Imgur image link instead.";
-    if (/https?:\/\/(?!i\.)?imgur\.com\//.test(value)) return "Imgur link must be a direct link to the image (e.g. https://i.imgur.com/...). Right click the image and click 'Copy image address'";
-    if (/https?:\/\/(?!media\.)?tenor\.com\//.test(value)) return "Tenor link must be a direct link to the image (e.g. https://media.tenor.com/...). Right click the GIF and click 'Copy image address'";
+    if (/https?:\/\/(cdn|media)\.discordapp\.(com|net)\//.test(value)) return "请改用 Imgur 图片链接。";
+    if (/https?:\/\/(?!i\.)?imgur\.com\//.test(value)) return "Imgur 链接必须是图片直链（如 https://i.imgur.com/…）。请右键点击图片并选择「复制图片地址」。";
+    if (/https?:\/\/(?!media\.)?tenor\.com\//.test(value)) return "Tenor 链接必须是图片直链（如 https://media.tenor.com/…）。请右键点击动图并选择「复制图片地址」。";
     return true;
 }
 
@@ -132,7 +132,7 @@ function SingleSetting<T>({ settingsKey, label, disabled, isValid, transform }: 
             <Heading>{label}</Heading>
             <TextInput
                 type="text"
-                placeholder={"Enter a value"}
+                placeholder={"请输入值"}
                 value={state}
                 onChange={handleChange}
                 disabled={disabled}
@@ -147,7 +147,7 @@ function SelectSetting<T>({ settingsKey, label, options, disabled }: SelectOptio
         <div className={cl("single", { disabled })}>
             <Heading>{label}</Heading>
             <Select
-                placeholder={"Select an option"}
+                placeholder={"请选择一项"}
                 options={options}
                 maxVisibleItems={5}
                 closeOnSelect={true}
@@ -168,16 +168,16 @@ export function RPCSettings() {
 
     function addProfile() {
         const id = crypto.randomUUID();
-        const newProfile = { id, label: "New profile" };
+        const newProfile = { id, label: "新建配置" };
         settings.store.profiles = [...(settings.plain.profiles ?? []), newProfile];
         selectProfile(id);
     }
 
     function deleteProfile(target: RpcProfile) {
         confirmAction({
-            title: "Delete profile",
-            subtitle: `Delete "${target.label}"?`,
-            confirmText: "Delete",
+            title: "删除配置",
+            subtitle: `要删除「${target.label}」吗？`,
+            confirmText: "删除",
             onConfirm() {
                 settings.store.profiles = settings.plain.profiles!.filter(p => p.id !== target.id);
                 selectProfile(selectedProfile()?.id);
@@ -187,12 +187,12 @@ export function RPCSettings() {
 
     return (
         <div className={cl("root")}>
-            <Heading>Profile</Heading>
+            <Heading>配置</Heading>
             <Select
-                placeholder="Select a profile"
+                placeholder="请选择配置"
                 options={[
-                    ...profiles.map(p => ({ label: p.label || "Unnamed profile", value: p.id })),
-                    { label: "Add profile", value: "add" }
+                    ...profiles.map(p => ({ label: p.label || "未命名配置", value: p.id })),
+                    { label: "添加配置", value: "add" }
                 ]}
                 renderOptionLabel={({ label, value }) => value === "add"
                     ? <Flex alignItems="center" gap=".5em"><PlusIcon width={16} height={16} />{label}</Flex>
@@ -211,14 +211,14 @@ export function RPCSettings() {
             />
             {profile && (
                 <Card key={profile.id} className={cl("root")} defaultPadding>
-                    <Heading>Profile name</Heading>
+                    <Heading>配置名称</Heading>
                     <TextInput value={profile.label} onChange={label => editProfile({ label })} />
 
                     <ActivityPreview profile={profile} />
                     <ActivityEditor profile={profile} />
 
                     <Button variant="dangerSecondary" onClick={() => deleteProfile(profile)}>
-                        Delete profile
+                        删除配置
                     </Button>
                 </Card>
             )}
@@ -231,50 +231,50 @@ function ActivityEditor({ profile: s }: { profile: RpcProfile; }) {
         <div className={cl("root")}>
             <SelectSetting
                 settingsKey="type"
-                label="Activity Type"
+                label="活动类型"
                 options={[
                     {
-                        label: "Playing",
+                        label: "正在玩",
                         value: ActivityType.PLAYING,
                         default: true
                     },
                     {
-                        label: "Streaming",
+                        label: "正在直播",
                         value: ActivityType.STREAMING
                     },
                     {
-                        label: "Listening",
+                        label: "正在听",
                         value: ActivityType.LISTENING
                     },
                     {
-                        label: "Watching",
+                        label: "正在观看",
                         value: ActivityType.WATCHING
                     },
                     {
-                        label: "Competing",
+                        label: "正在竞赛",
                         value: ActivityType.COMPETING
                     }
                 ]}
             />
 
             <PairSetting data={[
-                { settingsKey: "appID", label: "Application ID (optional)", isValid: isAppIdValid },
-                { settingsKey: "appName", label: "Application Name", isValid: makeValidator(128, true) },
+                { settingsKey: "appID", label: "应用 ID（可选）", isValid: isAppIdValid },
+                { settingsKey: "appName", label: "应用名称", isValid: makeValidator(128, true) },
             ]} />
 
             <PairSetting data={[
-                { settingsKey: "details", label: "Detail (line 1)", isValid: maxLength128 },
-                { settingsKey: "detailsURL", label: "Detail URL", isValid: isUrlValid },
+                { settingsKey: "details", label: "详情（第一行）", isValid: maxLength128 },
+                { settingsKey: "detailsURL", label: "详情链接", isValid: isUrlValid },
             ]} />
 
             <PairSetting data={[
-                { settingsKey: "state", label: "State (line 2)", isValid: maxLength128 },
-                { settingsKey: "stateURL", label: "State URL", isValid: isUrlValid },
+                { settingsKey: "state", label: "状态（第二行）", isValid: maxLength128 },
+                { settingsKey: "stateURL", label: "状态链接", isValid: isUrlValid },
             ]} />
 
             <SingleSetting
                 settingsKey="streamLink"
-                label="Stream Link (Twitch or YouTube, only if activity type is Streaming)"
+                label="直播链接（Twitch 或 YouTube，仅用于直播活动）"
                 disabled={s.type !== ActivityType.STREAMING}
                 isValid={isStreamLinkValid}
             />
@@ -282,14 +282,14 @@ function ActivityEditor({ profile: s }: { profile: RpcProfile; }) {
             <PairSetting data={[
                 {
                     settingsKey: "partySize",
-                    label: "Party Size",
+                    label: "队伍人数",
                     transform: parseNumber,
                     isValid: isNumberValid,
                     disabled: s.type !== ActivityType.PLAYING,
                 },
                 {
                     settingsKey: "partyMaxSize",
-                    label: "Maximum Party Size",
+                    label: "队伍人数上限",
                     transform: parseNumber,
                     isValid: isNumberValid,
                     disabled: s.type !== ActivityType.PLAYING,
@@ -299,49 +299,49 @@ function ActivityEditor({ profile: s }: { profile: RpcProfile; }) {
             <Divider />
 
             <PairSetting data={[
-                { settingsKey: "imageBig", label: "Large Image URL/Key", isValid: isImageKeyValid },
-                { settingsKey: "imageBigTooltip", label: "Large Image Text", isValid: maxLength128 },
+                { settingsKey: "imageBig", label: "大图链接或资源键", isValid: isImageKeyValid },
+                { settingsKey: "imageBigTooltip", label: "大图提示文字", isValid: maxLength128 },
             ]} />
-            <SingleSetting settingsKey="imageBigURL" label="Large Image clickable URL" isValid={isUrlValid} />
+            <SingleSetting settingsKey="imageBigURL" label="大图点击跳转链接" isValid={isUrlValid} />
 
             <PairSetting data={[
-                { settingsKey: "imageSmall", label: "Small Image URL/Key", isValid: isImageKeyValid },
-                { settingsKey: "imageSmallTooltip", label: "Small Image Text", isValid: maxLength128 },
+                { settingsKey: "imageSmall", label: "小图链接或资源键", isValid: isImageKeyValid },
+                { settingsKey: "imageSmallTooltip", label: "小图提示文字", isValid: maxLength128 },
             ]} />
-            <SingleSetting settingsKey="imageSmallURL" label="Small Image clickable URL" isValid={isUrlValid} />
+            <SingleSetting settingsKey="imageSmallURL" label="小图点击跳转链接" isValid={isUrlValid} />
 
             <Divider />
 
             <PairSetting data={[
-                { settingsKey: "buttonOneText", label: "Button1 Text", isValid: makeValidator(31) },
-                { settingsKey: "buttonOneURL", label: "Button1 URL", isValid: isUrlValid },
+                { settingsKey: "buttonOneText", label: "按钮 1 文字", isValid: makeValidator(31) },
+                { settingsKey: "buttonOneURL", label: "按钮 1 链接", isValid: isUrlValid },
             ]} />
             <PairSetting data={[
-                { settingsKey: "buttonTwoText", label: "Button2 Text", isValid: makeValidator(31) },
-                { settingsKey: "buttonTwoURL", label: "Button2 URL", isValid: isUrlValid },
+                { settingsKey: "buttonTwoText", label: "按钮 2 文字", isValid: makeValidator(31) },
+                { settingsKey: "buttonTwoURL", label: "按钮 2 链接", isValid: isUrlValid },
             ]} />
 
             <Divider />
 
             <SelectSetting
                 settingsKey="timestampMode"
-                label="Timestamp Mode"
+                label="时间戳模式"
                 options={[
                     {
-                        label: "None",
+                        label: "无",
                         value: TimestampMode.NONE,
                         default: true
                     },
                     {
-                        label: "Since discord open",
+                        label: "从 Discord 启动时起",
                         value: TimestampMode.NOW
                     },
                     {
-                        label: "Same as your current time (not reset after 24h)",
+                        label: "使用当前时间（24 小时后不重置）",
                         value: TimestampMode.TIME
                     },
                     {
-                        label: "Custom",
+                        label: "自定义",
                         value: TimestampMode.CUSTOM
                     }
                 ]}
@@ -350,14 +350,14 @@ function ActivityEditor({ profile: s }: { profile: RpcProfile; }) {
             <PairSetting data={[
                 {
                     settingsKey: "startTime",
-                    label: "Start Timestamp (in milliseconds)",
+                    label: "开始时间戳（毫秒）",
                     transform: parseNumber,
                     isValid: isNumberValid,
                     disabled: s.timestampMode !== TimestampMode.CUSTOM,
                 },
                 {
                     settingsKey: "endTime",
-                    label: "End Timestamp (in milliseconds)",
+                    label: "结束时间戳（毫秒）",
                     transform: parseNumber,
                     isValid: isNumberValid,
                     disabled: s.timestampMode !== TimestampMode.CUSTOM,

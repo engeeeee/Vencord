@@ -32,24 +32,23 @@ export function OnlineThemesTab() {
         <Flex flexDirection="column" gap="1em">
             <Card variant="warning" defaultPadding>
                 <Paragraph>
-                    This section is for advanced users. If you are having difficulties using it, use the
-                    Local Themes tab instead.
+                    此页面面向高级用户。如果使用遇到困难，可以改用「本地主题」页面。
                 </Paragraph>
             </Card>
             <Card>
-                <Heading className={Margins.bottom8}>Paste links to css files here</Heading>
-                <Paragraph>One link per line</Paragraph>
-                <Paragraph>You can prefix lines with @light or @dark to toggle them based on your Discord theme</Paragraph>
-                <Paragraph>Make sure to use direct links to files (raw or github.io)!</Paragraph>
+                <Heading className={Margins.bottom8}>在此粘贴 CSS 文件链接</Heading>
+                <Paragraph>每行一个链接</Paragraph>
+                <Paragraph>可以在行首添加 @light 或 @dark，以便根据 Discord 的主题模式加载对应的样式</Paragraph>
+                <Paragraph>请务必使用文件直链（raw 或 github.io）。</Paragraph>
             </Card>
 
             <section>
-                <Heading className={Margins.bottom8}>Online Themes</Heading>
+                <Heading className={Margins.bottom8}>在线主题</Heading>
                 <TextArea
                     value={themeText}
                     onChange={setThemeText}
                     className={"vc-settings-theme-links"}
-                    placeholder="Enter Theme Links..."
+                    placeholder="输入主题链接…"
                     spellCheck={false}
                     onBlur={onBlur}
                     rows={10}

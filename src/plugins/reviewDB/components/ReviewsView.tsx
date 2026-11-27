@@ -117,7 +117,7 @@ function ReviewList({ refetch, reviews, hideOwnReview, profileId, type }: { refe
 
             {reviews?.length === 0 && (
                 <Paragraph className={cl("placeholder")}>
-                    Looks like nobody reviewed this {type === ReviewType.User ? "user" : "server"} yet. You could be the first!
+                    还没有人评价这个 {type === ReviewType.User ? "用户" : "服务器"} 。你可以成为第一个！
                 </Paragraph>
             )}
         </div>
@@ -139,7 +139,7 @@ export function ReviewsInputComponent(
         <>
             <div onClick={() => {
                 if (!token) {
-                    showToast({ text: "Opening authorization window..." });
+                    showToast({ text: "正在打开授权窗口…" });
                     authorize();
                 }
             }}>
@@ -148,10 +148,10 @@ export function ReviewsInputComponent(
                     channel={channel}
                     placeholder={
                         !token
-                            ? "You need to authorize to review users!"
+                            ? "授权后才能评价用户"
                             : isAuthor
-                                ? `Update review for @${name}`
-                                : `Review @${name}`
+                                ? `更新对 @${name} 的评价`
+                                : `评价 @${name}`
                     }
                     type={inputType}
                     disableThemedBackground={true}

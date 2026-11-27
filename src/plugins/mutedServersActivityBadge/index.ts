@@ -9,7 +9,7 @@ import definePlugin from "@utils/types";
 
 export default definePlugin({
     name: "MutedServersActivityBadge",
-    description: "Keeps the servers activity badge visible even when server is muted.",
+    description: "即使服务器已静音，仍显示服务器活动徽标。",
     authors: [Devs.NiNoX],
     tags: ["Servers", "Appearance", "Activity", "Voice"],
 

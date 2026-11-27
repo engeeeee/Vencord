@@ -71,11 +71,11 @@ export function AddonCard({ disabled, isNew, name, infoButton, footer, author, e
                                 {name}
                             </div>
                         </div>
-                        {isNew && <AddonBadge text="NEW" color="#ED4245" />}
+                        {isNew && <AddonBadge text="新增" color="#ED4245" />}
                     </Text>
 
                     {!!author && (
-                        <Paragraph size="md" className={cl("author")}>
+                        <Paragraph size="md" className={cl("author")} data-author-prefix="作者：">
                             {author}
                         </Paragraph>
                     )}

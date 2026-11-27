@@ -40,7 +40,7 @@ export function useSettingState<T>(value: T) {
 export function resolveError(isValidResult: boolean | string) {
     if (typeof isValidResult === "string") return isValidResult;
 
-    return isValidResult ? null : "Invalid input provided";
+    return isValidResult ? null : "输入无效";
 }
 
 interface SettingsSectionProps extends PropsWithChildren {

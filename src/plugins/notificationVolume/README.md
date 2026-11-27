@@ -1,3 +1,3 @@
 # NotificationVolume
 
-Set a separate volume for notifications and in-app sounds (e.g. messages, call sound, mute/unmute) helping your ears stay healthy for many years to come.
+为通知和应用内提示音单独设置音量，例如消息、来电和切换静音的声音。

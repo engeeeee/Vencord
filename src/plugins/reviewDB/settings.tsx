@@ -30,35 +30,39 @@ export const settings = definePluginSettings({
         type: OptionType.COMPONENT,
         component: () => (
             <Button onClick={() => authorize()}>
-                Authorize with ReviewDB
+                授权 ReviewDB
             </Button>
         )
     },
     notifyReviews: {
         type: OptionType.BOOLEAN,
-        description: "Notify about new reviews on startup",
+        displayName: "新评价通知",
+        description: "启动时通知你收到的新评价",
         default: true,
     },
     showWarning: {
         type: OptionType.BOOLEAN,
-        description: "Display warning to be respectful at the top of the reviews list",
+        displayName: "显示提示",
+        description: "在评价列表顶部显示尊重他人的提示",
         default: true,
     },
     hideTimestamps: {
         type: OptionType.BOOLEAN,
-        description: "Hide timestamps on reviews",
+        displayName: "隐藏时间戳",
+        description: "隐藏评价的时间戳",
         default: false,
     },
     hideBlockedUsers: {
         type: OptionType.BOOLEAN,
-        description: "Hide reviews from blocked users",
+        displayName: "隐藏已屏蔽用户的评价",
+        description: "隐藏来自已屏蔽用户的评价",
         default: true,
     },
     buttons: {
         type: OptionType.COMPONENT,
         component: () => (
             <div className={cl("button-grid")} >
-                <Button onClick={openBlockModal}>Manage Blocked Users</Button>
+                <Button onClick={openBlockModal}>管理已屏蔽的用户</Button>
 
                 <Button
                     variant="positive"
@@ -66,7 +70,7 @@ export const settings = definePluginSettings({
                         VencordNative.native.openExternal("https://github.com/sponsors/mantikafasi");
                     }}
                 >
-                    Support ReviewDB development
+                    支持 ReviewDB 的开发
                 </Button>
 
                 <Button variant="link" onClick={async () => {
@@ -77,12 +81,12 @@ export const settings = definePluginSettings({
 
                     VencordNative.native.openExternal(url);
                 }}>
-                    ReviewDB website
+                    ReviewDB 网站
                 </Button>
 
 
                 <Button variant="link" onClick={() => openInviteModal("eWPBSbvznt")}>
-                    ReviewDB Support Server
+                    ReviewDB 支持服务器
                 </Button>
             </div >
         )

@@ -1,7 +1,7 @@
 # OnePingPerDM
-If unread messages are sent by a user in DMs multiple times, you'll only receive one audio ping. Read the messages to reset the limit
+同一用户在私信中连续发送多条未读消息时，只播放一次提示音。读完消息即可重置。
 
-## Purpose
-- Prevents ping audio spam in DMs
-- Be able to distinguish more than one ping as multiple users
-- Be less annoyed while gaming
+## 用途
+- 减少私信中重复播放的提示音
+- 可通过不同的提示音次数辨别是否有多个用户发来消息
+- 减少玩游戏时受到的干扰

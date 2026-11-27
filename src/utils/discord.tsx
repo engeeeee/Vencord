@@ -114,7 +114,7 @@ export function insertTextIntoChatInputBox(text: string) {
     });
 }
 
-export async function copyWithToast(text: string, toastMessage = "Copied to clipboard!") {
+export async function copyWithToast(text: string, toastMessage = "已复制到剪贴板") {
     await copyToClipboard(text);
     showToast({ text: toastMessage, variant: "success" });
 }

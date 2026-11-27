@@ -57,9 +57,9 @@ const findCandidates = debounce(function ({ find, setTarget, setError }) {
     if (result.ok) {
         setTarget(result.target);
     } else if (result.matchCount === 0) {
-        setError("No match. Perhaps that module is lazy loaded?");
+        setError("未找到匹配项。该模块可能是延迟加载的。");
     } else {
-        setError("Multiple matches. Please refine your filter");
+        setError("有多个匹配项。请缩小筛选范围。");
     }
 });
 
@@ -150,15 +150,15 @@ function PatchHelper() {
         <SettingsTab>
             <Flex flexDirection="column" gap={24}>
                 <Flex flexDirection="column" gap={8}>
-                    <Heading tag="h4">Full patch</Heading>
+                    <Heading tag="h4">完整补丁</Heading>
                     <FullPatchInput onPatch={onFullPatch} />
                 </Flex>
 
                 <Flex flexDirection="column" gap={8}>
-                    <Heading>Find</Heading>
+                    <Heading>查找</Heading>
                     <TextInput
                         type="text"
-                        aria-label="Find"
+                        aria-label="查找"
                         value={find}
                         onChange={v => onFindChange(v)}
                         error={findError}
@@ -168,10 +168,10 @@ function PatchHelper() {
                 {!replacementArray && (
                     <>
                         <Flex flexDirection="column" gap={8}>
-                            <Heading>Match</Heading>
+                            <Heading>匹配</Heading>
                             <TextInput
                                 type="text"
-                                aria-label="Match"
+                                aria-label="匹配"
                                 value={match}
                                 onChange={v => onMatchChange(v)}
                                 error={matchError}
@@ -187,14 +187,14 @@ function PatchHelper() {
 
                 {code && (
                     <Flex flexDirection="column" gap={12}>
-                        <Heading tag="h4">Code</Heading>
+                        <Heading tag="h4">代码</Heading>
                         <CodeBlock lang="js" content={code} />
                         <Flex flexWrap="wrap" gap={8}>
                             <Button onClick={() => copyWithToast(code)}>
-                                Copy to Clipboard
+                                复制到剪贴板
                             </Button>
                             <Button onClick={() => copyWithToast("```ts\n" + code + "\n```")}>
-                                Copy as Codeblock
+                                复制为代码块
                             </Button>
                         </Flex>
                     </Flex>
@@ -204,4 +204,4 @@ function PatchHelper() {
     );
 }
 
-export default !IS_STANDALONE ? wrapTab(PatchHelper, "PatchHelper") : null;
+export default !IS_STANDALONE ? wrapTab(PatchHelper, "补丁助手") : null;

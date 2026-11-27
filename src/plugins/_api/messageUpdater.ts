@@ -21,7 +21,7 @@ import definePlugin from "@utils/types";
 
 export default definePlugin({
     name: "MessageUpdaterAPI",
-    description: "API for updating and re-rendering messages.",
+    description: "更新并重新渲染消息的 API。",
     authors: [Devs.Nuckyz],
 
     patches: [

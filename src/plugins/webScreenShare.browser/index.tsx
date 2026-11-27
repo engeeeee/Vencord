@@ -157,22 +157,22 @@ function ModalComponent({ modalProps, submit, close, options }: {
                 size="lg"
                 actionBarInput={
                     <div className={cl("summary")}>
-                        <Paragraph size="md" weight="semibold" style={{ color: "var(--text-strong, var(--text-default))" }} className={cl("source-or-preset-name")}>{liveSettings.contentHint === "motion" ? "Gaming" : liveSettings.contentHint === "detail" ? "Screenshare" : "Custom"}</Paragraph>
+                        <Paragraph size="md" weight="semibold" style={{ color: "var(--text-strong, var(--text-default))" }} className={cl("source-or-preset-name")}>{liveSettings.contentHint === "motion" ? "游戏" : liveSettings.contentHint === "detail" ? "屏幕共享" : "自定义"}</Paragraph>
                         <Paragraph size="xs" weight="medium" style={{ color: "var(--text-muted, var(--text-default))" }} className={cl("summary-detail")}>
-                            <span>{liveSettings.contentHint === "motion" ? "Smoother video" : liveSettings.contentHint === "detail" ? "Cleaner text" : "User preset"}</span>
+                            <span>{liveSettings.contentHint === "motion" ? "画面更流畅" : liveSettings.contentHint === "detail" ? "文字更清晰" : "用户预设"}</span>
                             <span className={cl("ellipsis")}>•</span>
-                            <span>{quality.resolution === 0 ? "Source" : `${quality.resolution}p`}</span>
+                            <span>{quality.resolution === 0 ? "原始画质" : `${quality.resolution}p`}</span>
                             <span className={cl("ellipsis")}>•</span>
                             <span>{quality.frameRate}fps</span>
                             {!quality.soundshareEnabled ? <span className={cl("ellipsis")}>•</span> : ""}
-                            {!quality.soundshareEnabled ? <span>Stream Muted</span> : ""}
+                            {!quality.soundshareEnabled ? <span>直播已静音</span> : ""}
                         </Paragraph>
                     </div>
                 }
                 actions={[
                     {
                         variant: "primary",
-                        text: "Stream",
+                        text: "直播",
                         onClick: stream
                     }
                 ]}
@@ -181,7 +181,7 @@ function ModalComponent({ modalProps, submit, close, options }: {
                 <div>
                     <div className={cl("flex", "padding")}>
                         <section className={cl("quality-section")}>
-                            <Heading tag="h4">Resolution</Heading>
+                            <Heading tag="h4">分辨率</Heading>
                             <OptionRadio
                                 options={StreamResolution}
                                 labels={StreamResolutionLabels}
@@ -192,7 +192,7 @@ function ModalComponent({ modalProps, submit, close, options }: {
                         </section>
 
                         <section className={cl("quality-section")}>
-                            <Heading tag="h4">Frame Rate</Heading>
+                            <Heading tag="h4">帧率</Heading>
                             <OptionRadio
                                 options={StreamFps}
                                 settings={quality}
@@ -202,11 +202,11 @@ function ModalComponent({ modalProps, submit, close, options }: {
                         </section>
                     </div>
                     <div>
-                        <Heading tag="h4">Stream Mode</Heading>
+                        <Heading tag="h4">直播模式</Heading>
                         <div>
                             <OptionRadio
                                 options={StreamContentHint}
-                                labels={["Smoother video", "Cleaner text", "Custom"]}
+                                labels={["画面更流畅", "文字更清晰", "自定义"]}
                                 settings={liveSettings}
                                 settingsKey="contentHint"
                                 onChange={option => (liveSettings.contentHint = option)}
@@ -221,8 +221,8 @@ function ModalComponent({ modalProps, submit, close, options }: {
                             shape="box"
                             reverse={true}>
                             <div className={cl("control-content")}>
-                                <Heading tag="h4">Mute Stream Audio</Heading>
-                                <Paragraph style={{ color: "var(--text-subtle, var(--text-default))" }}>Prevents system audio from being included in your stream.</Paragraph>
+                                <Heading tag="h4">关闭直播音频</Heading>
+                                <Paragraph style={{ color: "var(--text-subtle, var(--text-default))" }}>直播中将不包含系统声音。</Paragraph>
                             </div>
                         </Checkbox>
                     </div>
@@ -233,8 +233,8 @@ function ModalComponent({ modalProps, submit, close, options }: {
                             shape="box"
                             reverse={true}>
                             <div className={cl("control-content")}>
-                                <Heading tag="h4">Show Stream Previews</Heading>
-                                <Paragraph style={{ color: "var(--text-subtle, var(--text-default))" }}>Allows others to see a preview of your stream before they join.</Paragraph>
+                                <Heading tag="h4">显示直播预览</Heading>
+                                <Paragraph style={{ color: "var(--text-subtle, var(--text-default))" }}>允许其他人在加入前预览直播。</Paragraph>
                             </div>
                         </Checkbox>
                     </div>
@@ -290,7 +290,8 @@ function applyStreamQuality(conn: WebRTCConnection, track: MediaStreamTrack, { r
 const settings = definePluginSettings({
     contentHint: {
         type: OptionType.SELECT,
-        description: "Content Hint",
+        displayName: "内容提示",
+        description: "编码内容提示",
         hidden: true,
         options: StreamContentHint.map(hint => ({ label: hint, value: hint, default: hint === "motion" }))
     }
@@ -301,7 +302,7 @@ const disableStreamPreviews = getUserSettingLazy<boolean>("voiceAndVideo", "disa
 export default definePlugin({
     name: "WebScreenShare",
     authors: [Devs.ThaUnknown],
-    description: "Adds a screenshare options menu. Allows for changing resolution, framerate, encoding hints, and system audio settings.",
+    description: "添加屏幕共享设置菜单，可调整分辨率、帧率、编码提示和系统音频设置。",
     tags: ["Voice", "Utility"],
     enabledByDefault: true,
     settings,

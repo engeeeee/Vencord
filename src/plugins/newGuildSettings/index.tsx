@@ -39,42 +39,49 @@ const isOptInEnabledForGuild = findByCodeLazy(".COMMUNITY)||", ".isOptInEnabled(
 
 const settings = definePluginSettings({
     guild: {
-        description: "Mute Guild automatically",
+        displayName: "静音服务器",
+        description: "自动将服务器设为静音",
         type: OptionType.BOOLEAN,
         default: true
     },
     messages: {
-        description: "Server Notification Settings",
+        displayName: "通知设置",
+        description: "服务器通知设置",
         type: OptionType.SELECT,
         options: [
-            { label: "All messages", value: 0 },
-            { label: "Only @mentions", value: 1 },
-            { label: "Nothing", value: 2 },
-            { label: "Server default", value: 3, default: true }
+            { label: "所有消息", value: 0 },
+            { label: "仅 @提及", value: 1 },
+            { label: "无", value: 2 },
+            { label: "服务器默认", value: 3, default: true }
         ],
     },
     everyone: {
-        description: "Suppress @everyone and @here",
+        displayName: "屏蔽全员提及",
+        description: "屏蔽 @everyone 和 @here",
         type: OptionType.BOOLEAN,
         default: true
     },
     role: {
-        description: "Suppress All Role @mentions",
+        displayName: "屏蔽身份组提及",
+        description: "屏蔽所有身份组的 @提及",
         type: OptionType.BOOLEAN,
         default: true
     },
     highlights: {
-        description: "Suppress Highlights automatically",
+        displayName: "屏蔽精选内容",
+        description: "自动屏蔽精选内容",
         type: OptionType.BOOLEAN,
         default: true
     },
     events: {
-        description: "Mute New Events automatically",
+        displayName: "静音新活动",
+        description: "自动将新活动设为静音",
         type: OptionType.BOOLEAN,
         default: true
     },
     showAllChannels: {
-        description: "Show all channels automatically",
+        displayName: "显示全部频道",
+        description: "自动显示所有频道",
         type: OptionType.BOOLEAN,
         default: true
     }
@@ -86,7 +93,7 @@ const makeContextMenuPatch: (shouldAddIcon: boolean) => NavContextMenuPatchCallb
     const group = findGroupChildrenByChildId("privacy", children);
     group?.push(
         <Menu.MenuItem
-            label="Apply NewGuildSettings"
+            label="应用 NewGuildSettings"
             id="vc-newguildsettings-apply"
             icon={shouldAddIcon ? CogWheel : void 0}
             leadingAccessory={shouldAddIcon ? { type: "icon", icon: CogWheel } : void 0}
@@ -118,7 +125,7 @@ function applyDefaultSettings(guildId: string | null) {
 
 export default definePlugin({
     name: "NewGuildSettings",
-    description: "Automatically mute new servers and change various other settings upon joining",
+    description: "加入新服务器时将其自动静音，并应用其他预设",
     tags: ["Servers", "Customisation"],
     searchTerms: ["MuteNewGuild", "mute", "server"],
     authors: [Devs.Glitch, Devs.Nuckyz, Devs.carince, Devs.Mopi, Devs.GabiRP],

@@ -63,7 +63,7 @@ export async function openEmojiUploadModal(url: string, filename?: string) {
         });
     } catch (e) {
         logger.error("Failed to open Emoji Modal", e);
-        showToast({ text: `Failed to open Emoji Modal: ${e}`, variant: "critical" });
+        showToast({ text: `无法打开表情弹窗：${e}`, variant: "critical" });
     }
 }
 

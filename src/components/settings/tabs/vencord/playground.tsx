@@ -15,7 +15,7 @@ import { Modal, openModal, Select, useState } from "@webpack/common";
 
 export function openPlayground() {
     openModal(props => (
-        <Modal {...props} title="Component Playground">
+        <Modal {...props} title="组件演练场">
             <Playground />
         </Modal>
     ));
@@ -41,9 +41,9 @@ function Playground() {
 
     return (
         <Flex flexDirection="column">
-            <Section title="Buttons">
+            <Section title="按钮">
                 <Select
-                    placeholder="Button Size"
+                    placeholder="按钮大小"
                     options={ButtonSizes.map(size => ({ label: size, value: size }))}
                     isSelected={s => s === buttonSize}
                     select={s => setButtonSize(s)}
@@ -62,10 +62,10 @@ function Playground() {
                 </Flex>
             </Section>
 
-            <Section title="Cards">
+            <Section title="卡片">
                 {CardVariants.map(variant => (
                     <Card key={variant} variant={variant}>
-                        {variant} card
+                        {variant} 卡片
                     </Card>
                 ))}
             </Section>

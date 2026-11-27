@@ -140,8 +140,8 @@ function DevBuildConfirmModal(props: RenderModalProps) {
     return (
         <ConfirmModal
             {...props}
-            title="Hold on!"
-            confirmText="Understood"
+            title="请稍等"
+            confirmText="我知道了"
             variant="primary"
             checkboxProps={{
                 checked: s.dismissedDevBuildWarning === true,
@@ -149,14 +149,13 @@ function DevBuildConfirmModal(props: RenderModalProps) {
             }}
         >
             <div>
-                <Paragraph>You are using a custom build of Vencord, which we do not provide support for!</Paragraph>
+                <Paragraph>你正在使用自定义构建的 Vencord。我们无法为此版本提供支持。</Paragraph>
 
                 <Paragraph className={Margins.top8}>
-                    We only provide support for <Link href="https://vencord.dev/download">official builds</Link>.
-                    Either <Link href="https://vencord.dev/download">switch to an official build</Link> or figure your issue out yourself.
+                    我们仅为 <Link href="https://vencord.dev/download">官方版本</Link>提供支持。请 <Link href="https://vencord.dev/download">切换到官方版本</Link> ，或自行解决遇到的问题。
                 </Paragraph>
 
-                <Paragraph size="md" weight="bold" className={Margins.top8}>You will be banned from receiving support if you ignore this rule.</Paragraph>
+                <Paragraph size="md" weight="bold" className={Margins.top8}>如果无视此规则，你将无法继续获得支持。</Paragraph>
             </div>
         </ConfirmModal>
     );
@@ -165,7 +164,7 @@ function DevBuildConfirmModal(props: RenderModalProps) {
 export default definePlugin({
     name: "SupportHelper",
     required: true,
-    description: "Helps us provide support to you",
+    description: "帮助我们为你提供支持",
     authors: [Devs.Ven],
     dependencies: ["UserSettingsAPI"],
 
@@ -182,13 +181,13 @@ export default definePlugin({
     commands: [
         {
             name: "vencord-debug",
-            description: "Send Vencord debug info",
+            description: "发送 Vencord 调试信息",
             predicate: ctx => isPluginDev(UserStore.getCurrentUser()?.id) || isSupportAllowedChannel(ctx.channel),
             execute: async () => ({ content: await generateDebugInfoMessage() })
         },
         {
             name: "vencord-plugins",
-            description: "Send Vencord plugin list",
+            description: "发送 Vencord 插件列表",
             predicate: ctx => isPluginDev(UserStore.getCurrentUser()?.id) || isSupportAllowedChannel(ctx.channel),
             execute: () => ({ content: generatePluginList() })
         }
@@ -210,19 +209,19 @@ export default definePlugin({
                         <ConfirmModal
                             {...props}
                             variant="primary"
-                            title="Hold on!"
-                            confirmText="Update & Restart Now"
-                            cancelText="View Updates"
+                            title="请稍等"
+                            confirmText="立即更新并重启"
+                            cancelText="查看更新"
                             onConfirm={forceUpdate}
                             onCancel={() => openSettingsTabModal(UpdaterTab!)}
                         >
                             <div>
-                                <Paragraph>You are using an outdated version of Vencord! Chances are, your issue is already fixed.</Paragraph>
+                                <Paragraph>你正在使用旧版 Vencord。你遇到的问题可能已经修复。</Paragraph>
                                 <Paragraph className={Margins.top8}>
-                                    Please first update before asking for support!
+                                    请先更新，再请求支持。
                                 </Paragraph>
                                 <Paragraph className={Margins.top8}>
-                                    If you know what you're doing or cannot update, you can dismiss this prompt.
+                                    如果你清楚当前操作，或者暂时无法更新，可以关闭此提示。
                                 </Paragraph>
                             </div>
                         </ConfirmModal>
@@ -238,15 +237,14 @@ export default definePlugin({
                 openModal(props => (
                     <ConfirmModal
                         {...props}
-                        title="Hold on!"
-                        confirmText="OK"
+                        title="请稍等"
+                        confirmText="确定"
                         variant="primary"
                     >
                         <div>
-                            <Paragraph>You are using an externally updated Vencord version, which we do not provide support for!</Paragraph>
+                            <Paragraph>你正在使用由第三方更新的 Vencord。我们无法为此版本提供支持。</Paragraph>
                             <Paragraph className={Margins.top8}>
-                                Please either switch to an <Link href="https://vencord.dev/download">officially supported version of Vencord</Link>, or
-                                contact your package maintainer for support instead.
+                                请切换到 <Link href="https://vencord.dev/download">官方支持的 Vencord 版本</Link>，或联系软件包维护者寻求帮助。
                             </Paragraph>
                         </div>
                     </ConfirmModal>
@@ -282,16 +280,16 @@ export default definePlugin({
                     onClick={async () => {
                         try {
                             if (await forceUpdate())
-                                showToast({ text: "Success! Restarting...", variant: "success" });
+                                showToast({ text: "更新成功，正在重启…", variant: "success" });
                             else
-                                showToast({ text: "Already up to date!" });
+                                showToast({ text: "已是最新版本" });
                         } catch (e) {
                             new Logger(this.name).error("Error while updating:", e);
-                            showToast({ text: "Failed to update :(", variant: "critical" });
+                            showToast({ text: "更新失败", variant: "critical" });
                         }
                     }}
                 >
-                    Update Now
+                    立即更新
                 </Button>
             );
         }
@@ -304,14 +302,14 @@ export default definePlugin({
                         variant="secondary"
                         onClick={async () => sendMessage(props.channel.id, { content: await generateDebugInfoMessage() })}
                     >
-                        Run /vencord-debug
+                        运行 /vencord-debug
                     </Button>,
                     <Button
                         key="vc-plg-list"
                         variant="secondary"
                         onClick={async () => sendMessage(props.channel.id, { content: generatePluginList() })}
                     >
-                        Run /vencord-plugins
+                        运行 /vencord-plugins
                     </Button>
                 );
             }
@@ -329,10 +327,10 @@ export default definePlugin({
 
         return (
             <Card variant="warning" className={Margins.top8} defaultPadding>
-                Please do not private message Vencord plugin developers for support!
+                请不要私信 Vencord 插件开发者寻求支持。
                 <br />
-                Instead, use the Vencord support channel: {Parser.parse("https://discord.com/channels/1015060230222131221/1026515880080842772")}
-                {!ChannelStore.getChannel(SUPPORT_CHANNEL_ID) && " (Click the link to join)"}
+                请前往 Vencord 支持频道： {Parser.parse("https://discord.com/channels/1015060230222131221/1026515880080842772")}
+                {!ChannelStore.getChannel(SUPPORT_CHANNEL_ID) && "（点击链接加入）"}
             </Card>
         );
     }, { noop: true }),

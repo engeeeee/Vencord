@@ -22,7 +22,7 @@ import definePlugin from "@utils/types";
 
 export default definePlugin({
     name: "Unindent",
-    description: "Trims leading indentation from codeblocks",
+    description: "移除代码块开头多余的缩进",
     tags: ["Chat", "Utility"],
     authors: [Devs.Ven],
 

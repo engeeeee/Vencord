@@ -43,7 +43,7 @@ function Dismiss({ onDismiss }: { onDismiss: () => void; }) {
             onClick={onDismiss}
             className={cl("dismiss")}
         >
-            Dismiss
+            关闭
         </button>
     );
 }
@@ -71,7 +71,7 @@ export function TranslationAccessory({ message }: { message: Message; }) {
             <TranslateIcon width={16} height={16} className={cl("accessory-icon")} />
             {Parser.parse(translation.text)}
             <br />
-            (translated from {translation.sourceLanguage} - <Dismiss onDismiss={() => setTranslation(undefined)} />)
+            （原文语言：{translation.sourceLanguage} · <Dismiss onDismiss={() => setTranslation(undefined)} />）
         </span>
     );
 }

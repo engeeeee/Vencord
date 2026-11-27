@@ -30,15 +30,15 @@ const opt = (description: string) => ({
 } satisfies PluginSettingDef);
 
 const settings = definePluginSettings({
-    showTimeouts: opt("Show member timeout icons in chat."),
-    showInvitesPaused: opt("Show the invites paused tooltip in the server list."),
-    showModView: opt("Show the member mod view context menu item in all servers.")
+    showTimeouts: opt("在聊天中显示成员禁言图标。"),
+    showInvitesPaused: opt("在服务器列表中提示邀请已暂停。"),
+    showModView: opt("在所有服务器中显示成员管理视图的右键菜单项。")
 });
 
 export default definePlugin({
     name: "ShowHiddenThings",
     searchTerms: ["ShowTimeouts", "ShowInvitesPaused", "ShowModView", "DisableDiscoveryFilters"],
-    description: "Displays various hidden & moderator-only things regardless of permissions.",
+    description: "显示多种隐藏内容和仅管理员可见的内容，无需相应权限。",
     tags: ["Servers", "Utility"],
     authors: [Devs.Dolfies],
     settings,

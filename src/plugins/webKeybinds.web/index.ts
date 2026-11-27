@@ -25,13 +25,15 @@ import { SettingsRouter } from "@webpack/common";
 const settings = definePluginSettings({
     showNavigationButtons: {
         type: OptionType.BOOLEAN,
-        description: "Show the back/forward navigation buttons in the title bar.",
+        displayName: "显示导航按钮",
+        description: "在标题栏显示后退和前进按钮。",
         default: true,
         restartNeeded: true
     },
     overrideCommonKeybinds: {
         type: OptionType.BOOLEAN,
-        description: "Allows discord to override the most common tab navigation keybinds (ctrl+t, ctrl+shift+t, ctrl+tab, ctrl+shift+tab, ctrl+n). Only works in a few select browsers that allow website keybinds to take priority over native ones.",
+        displayName: "覆盖常用快捷键",
+        description: "允许 Discord 覆盖常用的标签页导航快捷键（Ctrl+T、Ctrl+Shift+T、Ctrl+Tab、Ctrl+Shift+Tab、Ctrl+N）。仅部分允许网站快捷键优先的浏览器支持此设置。",
         default: IS_VESKTOP,
         restartNeeded: true,
     }
@@ -39,7 +41,7 @@ const settings = definePluginSettings({
 
 export default definePlugin({
     name: "WebKeybinds",
-    description: "Re-adds keybinds missing in the web version of Discord. Only works fully on Vesktop/Legcord, not inside your browser",
+    description: "恢复 Discord 网页版缺少的快捷键。完整支持仅在 Vesktop 和 Legcord 中可用",
     tags: ["Shortcuts"],
     authors: [Devs.Ven, Devs.Davri],
     enabledByDefault: true,

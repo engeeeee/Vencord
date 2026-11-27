@@ -39,7 +39,7 @@ const addEditUser: NavContextMenuPatchCallback = (children, { user }: { user?: U
     children.push(
         <Menu.MenuItem
             id="vc-edit-user"
-            label="Edit User"
+            label="编辑用户"
             action={() => openUserEditModal(user)}
             icon={PencilIcon}
             leadingAccessory={{ type: "icon", icon: PencilIcon }}
@@ -96,7 +96,7 @@ const profileCache = new WeakMap<DisplayProfile, {
 
 export default definePlugin({
     name: "EditUsers",
-    description: "Customize how users appear in your Discord client.",
+    description: "自定义其他用户在你的 Discord 客户端中的外观。",
     authors: [Devs.Ven],
     tags: ["Appearance", "Customisation"],
 

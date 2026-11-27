@@ -75,11 +75,12 @@ function decode(bio: string): Array<number> | null {
 
 const settings = definePluginSettings({
     nitroFirst: {
-        description: "Default color source if both are present",
+        displayName: "颜色优先级",
+        description: "两种来源的颜色都可用时，默认使用哪一种",
         type: OptionType.SELECT,
         options: [
-            { label: "Nitro colors", value: true, default: true },
-            { label: "Fake colors", value: false },
+            { label: "Nitro 颜色", value: true, default: true },
+            { label: "自定义颜色", value: false },
         ]
     }
 });
@@ -116,22 +117,21 @@ function SettingsAboutComponent() {
 
     return (
         <section>
-            <Heading className={Margins.bottom8}>Usage</Heading>
+            <Heading className={Margins.bottom8}>用法</Heading>
             <Paragraph>
-                After enabling this plugin, you will see custom colors in
-                the profiles of other people using compatible plugins.{" "}
+                启用此插件后，你将能看到使用兼容插件的其他用户设置的个人资料配色。{" "}
             </Paragraph>
             <Text size="sm" className={Margins.top8}>
-                <strong>To set your own profile theme colors:</strong>
+                <strong>设置自己的个人资料主题配色：</strong>
                 <ul>
-                    <li>&mdash; use the color pickers below to choose your colors</li>
-                    <li>&mdash; click the "Copy 3y3" button</li>
-                    <li>&mdash; paste the invisible text anywhere in your bio</li>
+                    <li>&mdash; 使用下方取色器选择颜色</li>
+                    <li>&mdash; 点击「复制 3y3」</li>
+                    <li>&mdash; 将不可见的文字粘贴到个人简介的任意位置</li>
                 </ul>
                 <Divider
                     className={classes(Margins.top8, Margins.bottom8)}
                 />
-                <Heading className={Margins.bottom8}>Color pickers</Heading>
+                <Heading className={Margins.bottom8}>取色器</Heading>
                 <Flex gap="1em">
                     <ColorPicker
                         color={color1}
@@ -140,7 +140,7 @@ function SettingsAboutComponent() {
                                 size="xs"
                                 style={{ marginTop: "4px" }}
                             >
-                                Primary
+                                主色
                             </Paragraph>
                         }
                         onChange={(color: number) => {
@@ -154,7 +154,7 @@ function SettingsAboutComponent() {
                                 size="xs"
                                 style={{ marginTop: "4px" }}
                             >
-                                Accent
+                                强调色
                             </Paragraph>
                         }
                         onChange={(color: number) => {
@@ -169,13 +169,13 @@ function SettingsAboutComponent() {
                         variant="secondary"
                         style={{ marginBottom: "auto" }}
                     >
-                        Copy 3y3
+                        复制 3y3
                     </Button>
                 </Flex>
                 <Divider
                     className={classes(Margins.top8, Margins.bottom8)}
                 />
-                <Heading className={Margins.bottom8}>Preview</Heading>
+                <Heading className={Margins.bottom8}>预览</Heading>
                 <div className="vc-fpt-preview">
                     <ProfileModal
                         user={UserStore.getCurrentUser()}
@@ -194,7 +194,7 @@ function SettingsAboutComponent() {
 
 export default definePlugin({
     name: "FakeProfileThemes",
-    description: "Allows profile theming by hiding the colors in your bio thanks to invisible 3y3 encoding",
+    description: "使用不可见的 3y3 编码将配色存入个人简介，从而自定义资料主题",
     tags: ["Appearance", "Customisation"],
     authors: [Devs.Alyxia, Devs.Remty],
     settings,

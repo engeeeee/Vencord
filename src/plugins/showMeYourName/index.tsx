@@ -25,38 +25,42 @@ interface UsernameProps {
 const settings = definePluginSettings({
     mode: {
         type: OptionType.SELECT,
-        description: "How to display usernames and nicks",
+        displayName: "显示模式",
+        description: "选择显示用户名和昵称的方式",
         options: [
-            { label: "Username then nickname", value: "user-nick", default: true },
-            { label: "Nickname then username", value: "nick-user" },
-            { label: "Username only", value: "user" },
-            { label: "Nickname only", value: "nick" },
+            { label: "先显示用户名，再显示昵称", value: "user-nick", default: true },
+            { label: "先显示昵称，再显示用户名", value: "nick-user" },
+            { label: "仅用户名", value: "user" },
+            { label: "仅昵称", value: "nick" },
         ],
     },
     friendNicknames: {
         type: OptionType.SELECT,
-        description: "How to prioritise friend nicknames over server nicknames",
+        displayName: "好友昵称优先级",
+        description: "选择好友昵称和服务器昵称的优先顺序",
         options: [
-            { label: "Show friend nicknames only in direct messages", value: "dms", default: true },
-            { label: "Prefer friend nicknames over server nicknames", value: "always" },
-            { label: "Prefer server nicknames over friend nicknames", value: "fallback" }
+            { label: "仅在私信中显示好友昵称", value: "dms", default: true },
+            { label: "优先使用好友昵称", value: "always" },
+            { label: "优先使用服务器昵称", value: "fallback" }
         ]
     },
     displayNames: {
         type: OptionType.BOOLEAN,
-        description: "Use display names in place of usernames",
+        displayName: "使用显示名称",
+        description: "用显示名称代替用户名",
         default: false
     },
     inReplies: {
         type: OptionType.BOOLEAN,
         default: false,
-        description: "Also apply functionality to reply previews",
+        displayName: "应用于回复",
+        description: "也在回复预览中应用此设置",
     },
 });
 
 export default definePlugin({
     name: "ShowMeYourName",
-    description: "Display usernames next to nicks, or no nicks at all",
+    description: "在昵称旁显示用户名，也可只显示用户名",
     tags: ["Appearance", "Customisation"],
     authors: [Devs.Rini, Devs.TheKodeToad, Devs.rae],
     patches: [

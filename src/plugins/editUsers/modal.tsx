@@ -20,27 +20,27 @@ const cl = classNameFactory("vc-editUsers-");
 const requireColorPicker = extractAndLoadChunksLazy(['type:"USER_SETTINGS_MODAL_OPEN"']);
 
 const tabs = [
-    { id: "name", label: "Display Name" },
-    { id: "avatar", label: "Avatar" },
-    { id: "banner", label: "Banner" },
-    { id: "profile", label: "Profile" },
+    { id: "name", label: "显示名称" },
+    { id: "avatar", label: "头像" },
+    { id: "banner", label: "横幅" },
+    { id: "profile", label: "个人资料" },
 ] as const;
 
 type Tab = typeof tabs[number]["id"];
 
 const guildOptions = {
-    name: [OverrideFlags.DisableNicks, OverrideFlags.PreferServerNicks, "nicknames"],
-    avatar: [OverrideFlags.DisableServerAvatars, OverrideFlags.KeepServerAvatar, "avatars"],
-    banner: [OverrideFlags.DisableServerBanners, OverrideFlags.KeepServerBanner, "banners"],
+    name: [OverrideFlags.DisableNicks, OverrideFlags.PreferServerNicks, "昵称"],
+    avatar: [OverrideFlags.DisableServerAvatars, OverrideFlags.KeepServerAvatar, "头像"],
+    banner: [OverrideFlags.DisableServerBanners, OverrideFlags.KeepServerBanner, "横幅"],
 } as const;
 
 const tagOptions = [
-    { label: "Default", value: "" },
-    { label: "App", value: "BOT" },
-    { label: "Official", value: "OFFICIAL" },
-    { label: "Server", value: "SERVER" },
-    { label: "Original Poster", value: "ORIGINAL_POSTER" },
-    { label: "Hide tag", value: "NONE" },
+    { label: "默认", value: "" },
+    { label: "应用", value: "BOT" },
+    { label: "官方", value: "OFFICIAL" },
+    { label: "服务器", value: "SERVER" },
+    { label: "楼主", value: "ORIGINAL_POSTER" },
+    { label: "隐藏标签", value: "NONE" },
 ] satisfies { label: string; value: UserTag; }[];
 
 function errorMessage(error: unknown) {
@@ -103,10 +103,10 @@ function ColorField({ label, value, disabled, onChange }: {
                     </ErrorBoundary>
                 </div>
                 <Paragraph size="sm" className={cl("colourValue", !value && "description")}>
-                    {value ? `#${value.toUpperCase()}` : "Default"}
+                    {value ? `#${value.toUpperCase()}` : "默认"}
                 </Paragraph>
                 <Button variant="secondary" disabled={disabled || !value} onClick={() => onChange("")}>
-                    Reset Colour
+                    重置颜色
                 </Button>
             </div>
         </section>
@@ -140,25 +140,25 @@ function ImageEditor({ kind, image, url, placeholder, fallbackColor, onFile, onU
         : url.trim() || placeholder;
     const buttons = (
         <Flex gap="8px">
-            <FileButton label="Choose Image" accept={imageTypes} disabled={disabled} onSelect={onFile} />
+            <FileButton label="选择图片" accept={imageTypes} disabled={disabled} onSelect={onFile} />
             <Button variant="secondary" disabled={disabled || (!image && !url)} onClick={onReset}>
-                Reset Image
+                重置图片
             </Button>
         </Flex>
     );
 
     return (
         <section className={cl("section")}>
-            <Heading>{kind === "avatar" ? "Avatar Image" : "Banner Image"}</Heading>
+            <Heading>{kind === "avatar" ? "头像图片" : "横幅图片"}</Heading>
             {kind === "avatar" ? (
                 <div className={cl("avatarRow")}>
-                    {src && <img key={src} src={src} className={cl("preview", "avatar")} alt="avatar preview" />}
+                    {src && <img key={src} src={src} className={cl("preview", "avatar")} alt="头像预览" />}
                     {buttons}
                 </div>
             ) : (
                 <>
                     {src ? (
-                        <img key={src} src={src} className={cl("preview", "banner")} alt="banner preview" />
+                        <img key={src} src={src} className={cl("preview", "banner")} alt="横幅预览" />
                     ) : fallbackColor ? (
                         <div className={cl("preview", "banner")} style={{ backgroundColor: `#${fallbackColor}` }} />
                     ) : null}
@@ -166,8 +166,8 @@ function ImageEditor({ kind, image, url, placeholder, fallbackColor, onFile, onU
                 </>
             )}
             <TextInput
-                aria-label={`${kind} image URL`}
-                placeholder={`Optional ${kind} URL`}
+                aria-label={`${kind}图片链接`}
+                placeholder={`${kind}链接（可选）`}
                 value={url}
                 disabled={disabled || Boolean(image)}
                 onChange={onUrl}
@@ -242,7 +242,7 @@ function EditModal({ user, modalProps }: { user: User; modalProps: RenderModalPr
             const key = kind === "avatar" ? "avatarUrl" : "bannerUrl";
             const url = next[key];
             if (url && url !== original.current[key] && !/^https?:\/\//i.test(url)) {
-                setError({ tab: kind, message: "Image URLs must start with http:// or https://." });
+                setError({ tab: kind, message: "图片链接必须以 http:// 或 https:// 开头。" });
                 setTab(kind);
                 return false;
             }
@@ -257,7 +257,7 @@ function EditModal({ user, modalProps }: { user: User; modalProps: RenderModalPr
 
             saveUserOverride(user.id, next);
             modalProps.onClose();
-            showToast({ text: "User edits saved.", variant: "success" });
+            showToast({ text: "用户修改已保存。", variant: "success" });
             return true;
         } catch (error) {
             logger.error("Could not save user edits", error);
@@ -274,23 +274,23 @@ function EditModal({ user, modalProps }: { user: User; modalProps: RenderModalPr
                 return (
                     <>
                         <section className={cl("section")}>
-                            <Heading>Display Name</Heading>
+                            <Heading>显示名称</Heading>
                             <TextInput
-                                aria-label="Display name"
+                                aria-label="显示名称"
                                 placeholder={user.globalName || user.username}
                                 value={override.username}
                                 onChange={value => setField("username", value)}
                             />
                         </section>
                         <ColorField
-                            label="Username Colour"
+                            label="用户名颜色"
                             value={override.usernameColor}
                             disabled={busy}
                             onChange={value => setField("usernameColor", value)}
                         />
                         <FormSwitch
-                            title="Override server role colours"
-                            description="Use the custom username colour even when the user has a coloured role."
+                            title="覆盖服务器身份组颜色"
+                            description="即使该用户拥有带颜色的身份组，仍使用自定义用户名颜色。"
                             disabled={!override.usernameColor}
                             value={hasFlag(override.flags, OverrideFlags.OverrideRoleColor)}
                             onChange={value => toggleFlag(OverrideFlags.OverrideRoleColor, value)}
@@ -313,15 +313,15 @@ function EditModal({ user, modalProps }: { user: User; modalProps: RenderModalPr
                     <>
                         {useDefault ? (
                             <section className={cl("section")}>
-                                <Heading>Avatar Image</Heading>
+                                <Heading>头像图片</Heading>
                                 <div className={cl("avatarRow")}>
                                     <img
                                         className={cl("preview", "avatar")}
                                         src={IconUtils.getDefaultAvatarURL(user.id, user.discriminator)}
-                                        alt="Default avatar preview"
+                                        alt="默认头像预览"
                                     />
                                     <Paragraph size="sm" className={cl("description")}>
-                                        Using Discord's default avatar.
+                                        正在使用 Discord 默认头像。
                                     </Paragraph>
                                 </div>
                             </section>
@@ -345,8 +345,8 @@ function EditModal({ user, modalProps }: { user: User; modalProps: RenderModalPr
                         )}
                         {tab === "avatar" ? (
                             <FormSwitch
-                                title="Use Discord’s default avatar"
-                                description="Show the default Discord avatar for this user in every server and DM."
+                                title="使用 Discord 默认头像"
+                                description="在所有服务器和私信中为该用户显示 Discord 默认头像。"
                                 disabled={busy}
                                 value={useDefault}
                                 onChange={value => {
@@ -357,7 +357,7 @@ function EditModal({ user, modalProps }: { user: User; modalProps: RenderModalPr
                             />
                         ) : (
                             <ColorField
-                                label="Banner Colour"
+                                label="横幅颜色"
                                 value={override.bannerColor}
                                 disabled={busy}
                                 onChange={value => setField("bannerColor", value)}
@@ -370,10 +370,10 @@ function EditModal({ user, modalProps }: { user: User; modalProps: RenderModalPr
                 return (
                     <>
                         <section className={cl("section")}>
-                            <Heading>Pronouns</Heading>
+                            <Heading>代词</Heading>
                             <TextInput
-                                aria-label="Pronouns"
-                                placeholder="Enter pronouns"
+                                aria-label="代词"
+                                placeholder="输入代词"
                                 value={override.pronouns}
                                 onChange={value => setField("pronouns", value)}
                             />
@@ -395,13 +395,13 @@ function EditModal({ user, modalProps }: { user: User; modalProps: RenderModalPr
                         </ErrorBoundary>
                         <Divider />
                         <section className={cl("section")}>
-                            <Heading>Message Tag</Heading>
+                            <Heading>消息标签</Heading>
                             <Select
                                 options={tagOptions}
                                 serialize={String}
                                 select={tag => setField("tag", tag)}
                                 isSelected={tag => tag === override.tag}
-                                placeholder="Message tag"
+                                placeholder="消息标签"
                                 closeOnSelect
                             />
                         </section>
@@ -419,7 +419,7 @@ function EditModal({ user, modalProps }: { user: User; modalProps: RenderModalPr
     return (
         <Modal
             {...modalProps}
-            title={`Edit User ${user.username}`}
+            title={`编辑用户 ${user.username}`}
             size="lg"
             notice={notice}
             input={
@@ -439,7 +439,7 @@ function EditModal({ user, modalProps }: { user: User; modalProps: RenderModalPr
             }
             actions={[
                 {
-                    text: "Reset All",
+                    text: "全部重置",
                     variant: "critical-primary",
                     disabled: busy,
                     onClick: () => {
@@ -449,7 +449,7 @@ function EditModal({ user, modalProps }: { user: User; modalProps: RenderModalPr
                     }
                 },
                 {
-                    text: "Save",
+                    text: "保存",
                     variant: "primary",
                     disabled: busy,
                     onClick: save
@@ -463,13 +463,13 @@ function EditModal({ user, modalProps }: { user: User; modalProps: RenderModalPr
                         <Divider />
                         <div className={cl("switches")}>
                             <FormSwitch
-                                title={`Hide server ${guildOption[2]}`}
+                                title={`隐藏服务器${guildOption[2]}`}
                                 disabled={disableGuildOptions}
                                 value={hasFlag(override.flags, guildOption[0])}
                                 onChange={value => toggleFlag(guildOption[0], value)}
                             />
                             <FormSwitch
-                                title={`Prefer server ${guildOption[2]} over the override`}
+                                title={`优先显示服务器${guildOption[2]}`}
                                 disabled={disableGuildOptions || hasFlag(override.flags, guildOption[0])}
                                 value={hasFlag(override.flags, guildOption[1])}
                                 onChange={value => toggleFlag(guildOption[1], value)}
@@ -513,15 +513,15 @@ export function ImageBackup() {
 
     return (
         <div className={cl("backup")}>
-            <Paragraph>Back up local avatars and banners. Import replaces matching images by user ID.</Paragraph>
+            <Paragraph>备份本地头像和横幅。导入时会按用户 ID 替换匹配的图片。</Paragraph>
             <Flex>
                 <FileButton
-                    label="Import Images"
+                    label="导入图片"
                     accept=".json,application/json"
                     disabled={busy}
                     onSelect={file => run(async () => {
                         const count = await importImages(file);
-                        showToast({ text: `Imported images for ${count} ${count === 1 ? "user" : "users"}.`, variant: "success" });
+                        showToast({ text: `已导入 ${count} 位用户的图片。`, variant: "success" });
                     })}
                 />
                 <Button
@@ -529,7 +529,7 @@ export function ImageBackup() {
                     disabled={busy}
                     onClick={() => run(async () => saveFile(await exportImages()))}
                 >
-                    Export Images
+                    导出图片
                 </Button>
             </Flex>
         </div>

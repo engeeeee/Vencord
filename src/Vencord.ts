@@ -59,9 +59,9 @@ async function syncSettings() {
     ) {
         // show a notification letting them know and tell them how to fix it
         showNotification({
-            title: "Cloud Integrations",
-            body: "We've noticed you have cloud integrations enabled in another client! Due to limitations, you will " +
-                "need to re-authenticate to continue using them. Click here to go to the settings page to do so!",
+            title: "云端集成",
+            body: "检测到你已在另一客户端启用云端集成。受客户端限制，" +
+                "你需要重新授权才能继续使用。点击此处前往设置。",
             color: "var(--yellow-360)",
             onClick: () => SettingsRouter.openUserSettings("vencord_cloud_panel"),
             noPersist: true
@@ -82,8 +82,8 @@ async function syncSettings() {
             // there was an error to notify the user, but besides that we only want to show one notification instead of all
             // of the possible ones it has (such as when your settings are newer).
             showNotification({
-                title: "Cloud Settings",
-                body: "Your settings have been updated! Click here to restart to fully apply changes!",
+                title: "云端设置",
+                body: "设置已更新。点击此处重启以应用全部更改。",
                 color: "var(--green-360)",
                 onClick: relaunch
             });
@@ -126,8 +126,8 @@ async function runUpdateCheck() {
             await update();
             if (Settings.autoUpdateNotification) {
                 notify({
-                    title: "Vencord has been updated!",
-                    body: "Click here to restart",
+                    title: "Vencord 已更新",
+                    body: "点击此处重启",
                     onClick: relaunch
                 });
             }
@@ -135,8 +135,8 @@ async function runUpdateCheck() {
         }
 
         notify({
-            title: "A Vencord update is available!",
-            body: "Click here to view the update",
+            title: "Vencord 有新版本",
+            body: "点击此处查看更新",
             onClick: () => openSettingsTabModal(UpdaterTab!)
         });
     } catch (err) {

@@ -38,20 +38,22 @@ const enum MentionOptions {
 const settings = definePluginSettings({
     shouldMention: {
         type: OptionType.SELECT,
-        description: "Ping reply by default",
+        displayName: "回复时提及",
+        description: "默认在回复时提及对方",
         options: [
             {
-                label: "Follow NoReplyMention plugin (if enabled)",
+                label: "遵循 NoReplyMention 插件（启用时）",
                 value: MentionOptions.NO_REPLY_MENTION_PLUGIN,
                 default: true
             },
-            { label: "Enabled", value: MentionOptions.ENABLED },
-            { label: "Disabled", value: MentionOptions.DISABLED },
+            { label: "启用", value: MentionOptions.ENABLED },
+            { label: "禁用", value: MentionOptions.DISABLED },
         ]
     },
     ignoreBlockedAndIgnored: {
         type: OptionType.BOOLEAN,
-        description: "Ignore messages by blocked/ignored users when navigating",
+        displayName: "跳过已屏蔽或已忽略的用户",
+        description: "浏览消息时跳过已屏蔽或已忽略用户的消息",
         default: true
     }
 });
@@ -59,7 +61,7 @@ const settings = definePluginSettings({
 export default definePlugin({
     name: "QuickReply",
     authors: [Devs.fawn, Devs.Ven, Devs.pylix],
-    description: "Reply to (ctrl + up/down) and edit (ctrl + shift + up/down) messages via keybinds",
+    description: "使用快捷键回复（Ctrl + 上下方向键）和编辑（Ctrl + Shift + 上下方向键）消息",
     tags: ["Chat", "Shortcuts"],
     settings,
 

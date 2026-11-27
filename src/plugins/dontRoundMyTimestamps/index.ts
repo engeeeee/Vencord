@@ -23,7 +23,7 @@ import { moment } from "@webpack/common";
 export default definePlugin({
     name: "DontRoundMyTimestamps",
     authors: [Devs.Lexi],
-    description: "Always rounds relative timestamps down, so 7.6y becomes 7y instead of 8y",
+    description: "相对时间始终向下取整，例如 7.6 年会显示为 7 年，而非 8 年",
     tags: ["Appearance", "Utility"],
 
     start() {

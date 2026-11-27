@@ -140,7 +140,7 @@ export function NotificationLog({ log, pending }: { log: PersistentNotificationD
             <div>
                 <div className={cl("empty")} />
                 <Paragraph style={{ textAlign: "center" }}>
-                    No notifications yet
+                    暂无通知
                 </Paragraph>
             </div>
         );
@@ -164,22 +164,22 @@ function LogModal(props: RenderModalProps) {
         <Modal
             {...props}
             size="xl"
-            title="Notification Log"
+            title="通知日志"
             actions={[
                 {
-                    text: "Notification Settings",
+                    text: "通知设置",
                     variant: "primary",
                     onClick: openNotificationSettingsModal
                 },
                 {
-                    text: "Clear Notification Log",
+                    text: "清空通知日志",
                     variant: "critical-primary",
                     disabled: !log.length,
                     onClick() {
                         confirmAction({
-                            title: "Are you sure?",
-                            subtitle: `This will permanently remove ${log.length} notification${log.length === 1 ? "" : "s"}. This action cannot be undone.`,
-                            confirmText: "Do it!",
+                            title: "确定吗？",
+                            subtitle: `这将永久删除 ${log.length} 条通知。此操作无法撤销。`,
+                            confirmText: "确认删除",
                             async onConfirm() {
                                 await DataStore.set(KEY, []);
                                 signals.forEach(x => x());

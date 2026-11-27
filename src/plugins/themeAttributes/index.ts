@@ -13,7 +13,7 @@ import { UserStore } from "@webpack/common";
 
 export default definePlugin({
     name: "ThemeAttributes",
-    description: "Adds data attributes to various elements for theming purposes",
+    description: "为多种元素添加 data 属性，供编写主题时使用",
     tags: ["Appearance", "Customisation"],
     authors: [Devs.Ven, Devs.Board],
 

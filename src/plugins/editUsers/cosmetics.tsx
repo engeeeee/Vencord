@@ -16,10 +16,10 @@ import { CosmeticType, getShopProduct } from "./shop";
 const cl = classNameFactory("vc-editUsers-");
 
 const cosmeticTypes = [
-    { key: "decoration", label: "Avatar Decoration", type: CosmeticType.AvatarDecoration },
-    { key: "profileEffect", label: "Profile Effect", type: CosmeticType.ProfileEffect },
-    { key: "nameplate", label: "Nameplate", type: CosmeticType.Nameplate },
-    { key: "profileFrame", label: "Profile Frame", type: CosmeticType.ProfileFrame },
+    { key: "decoration", label: "头像装饰", type: CosmeticType.AvatarDecoration },
+    { key: "profileEffect", label: "个人资料特效", type: CosmeticType.ProfileEffect },
+    { key: "nameplate", label: "名牌", type: CosmeticType.Nameplate },
+    { key: "profileFrame", label: "资料框", type: CosmeticType.ProfileFrame },
 ] as const;
 
 type Cosmetic = typeof cosmeticTypes[number]["key"];
@@ -168,10 +168,10 @@ function OverrideRow({ title, value, src, onReset, busy }: {
             {src && <img src={src} className={cl("decorationPreview")} alt="" />}
             <div className={cl("cosmeticLabel")}>
                 <Span size="sm" weight="medium">{title}</Span>
-                <Paragraph size="sm" className={cl("description")}>{name || sku || "Discord default"}</Paragraph>
+                <Paragraph size="sm" className={cl("description")}>{name || sku || "Discord 默认"}</Paragraph>
                 {name && <Paragraph size="xs" className={cl("description")}>SKU {sku}</Paragraph>}
             </div>
-            {value && <Button variant="secondary" disabled={busy} onClick={onReset}>Reset</Button>}
+            {value && <Button variant="secondary" disabled={busy} onClick={onReset}>重置</Button>}
         </div>
     );
 }
@@ -192,7 +192,7 @@ export function CosmeticsEditor({ cosmetics, onSelect, onError, onOpenShop, busy
         onError("");
         const sku = getShopSku(link.trim());
         if (!sku) {
-            onError("Paste a Discord Shop share link or enter a SKU ID.");
+            onError("请粘贴 Discord 商店分享链接，或输入 SKU ID。");
             return;
         }
 
@@ -200,7 +200,7 @@ export function CosmeticsEditor({ cosmetics, onSelect, onError, onOpenShop, busy
         try {
             const product = await getShopProduct(sku);
             if (!product) {
-                onError("Could not load that shop item.");
+                onError("无法加载该商品。");
                 return;
             }
 
@@ -224,13 +224,13 @@ export function CosmeticsEditor({ cosmetics, onSelect, onError, onOpenShop, busy
             }
 
             if (!applied) {
-                onError("That shop item has no supported cosmetics.");
+                onError("该商品没有支持的外观装饰。");
                 return;
             }
             setLink("");
         } catch (error) {
             logger.error("Could not load shop item", error);
-            onError("Could not load that shop item.");
+            onError("无法加载该商品。");
         } finally {
             onBusy(false);
         }
@@ -240,7 +240,7 @@ export function CosmeticsEditor({ cosmetics, onSelect, onError, onOpenShop, busy
         onError("");
         const id = userId.trim();
         if (!snowflake.test(id)) {
-            onError("Enter a Discord user ID.");
+            onError("请输入 Discord 用户 ID。");
             return;
         }
 
@@ -248,7 +248,7 @@ export function CosmeticsEditor({ cosmetics, onSelect, onError, onOpenShop, busy
         try {
             const cosmetics = await getProfileCosmetics(id);
             if (!Object.keys(cosmetics).length) {
-                onError("That user has no equipped cosmetics to copy.");
+                onError("该用户未装备可复制的外观装饰。");
                 return;
             }
 
@@ -261,7 +261,7 @@ export function CosmeticsEditor({ cosmetics, onSelect, onError, onOpenShop, busy
             setUserId("");
         } catch (error) {
             logger.error("Could not copy profile cosmetics", error);
-            onError("Could not load that user's profile.");
+            onError("无法加载该用户的个人资料。");
         } finally {
             onBusy(false);
         }
@@ -270,7 +270,7 @@ export function CosmeticsEditor({ cosmetics, onSelect, onError, onOpenShop, busy
     return (
         <>
             <section className={cl("section")}>
-                <Heading>Cosmetic Overrides</Heading>
+                <Heading>外观覆盖</Heading>
                 <Card className={cl("cosmeticList")} defaultPadding={false}>
                     {cosmeticTypes.map(({ key, label }) => (
                         <OverrideRow
@@ -286,19 +286,19 @@ export function CosmeticsEditor({ cosmetics, onSelect, onError, onOpenShop, busy
             </section>
 
             <section className={cl("section")}>
-                <Heading>Add From the Shop</Heading>
+                <Heading>从商店添加</Heading>
                 <Paragraph size="sm" className={cl("description")}>
-                    Use Share on a shop item to copy its link, or enter its SKU ID.
+                    在商店商品上选择「分享」以复制链接，或输入其 SKU ID。
                 </Paragraph>
                 <div className={cl("inputRow")}>
                     <TextInput
-                        aria-label="Shop link or SKU ID"
-                        placeholder="Shop link or SKU ID"
+                        aria-label="商店链接或 SKU ID"
+                        placeholder="商店链接或 SKU ID"
                         value={link}
                         onChange={setLink}
                         disabled={busy}
                     />
-                    <Button variant="secondary" disabled={busy || !link.trim()} onClick={addShopItem}>Apply Item</Button>
+                    <Button variant="secondary" disabled={busy || !link.trim()} onClick={addShopItem}>应用商品</Button>
                 </div>
                 <Button
                     className={cl("shopButton")}
@@ -306,24 +306,24 @@ export function CosmeticsEditor({ cosmetics, onSelect, onError, onOpenShop, busy
                     disabled={busy}
                     onClick={onOpenShop}
                 >
-                    Save and Open Shop
+                    保存并打开商店
                 </Button>
             </section>
 
             <section className={cl("section")}>
-                <Heading>Copy From a User</Heading>
+                <Heading>从用户复制</Heading>
                 <Paragraph size="sm" className={cl("description")}>
-                    Copy someone's cosmetics. Will prefer decorations from the currently selected server's profile if available.
+                    复制其他用户的外观装饰。如果当前服务器中有该用户的服务器资料，则优先使用其中的装饰。
                 </Paragraph>
                 <div className={cl("inputRow")}>
                     <TextInput
-                        aria-label="User ID"
-                        placeholder="User ID"
+                        aria-label="用户 ID"
+                        placeholder="用户 ID"
                         value={userId}
                         onChange={setUserId}
                         disabled={busy}
                     />
-                    <Button variant="secondary" disabled={busy || !userId.trim()} onClick={copyProfile}>Copy Cosmetics</Button>
+                    <Button variant="secondary" disabled={busy || !userId.trim()} onClick={copyProfile}>复制外观装饰</Button>
                 </div>
             </section>
         </>

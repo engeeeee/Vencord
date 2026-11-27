@@ -67,6 +67,30 @@ export const PluginTags = [
 
 export type PluginTag = typeof PluginTags[number];
 
+export const PluginTagLabels: Record<PluginTag, string> = {
+    Accessibility: "辅助功能",
+    Activity: "活动",
+    Appearance: "外观",
+    Chat: "聊天",
+    Commands: "命令",
+    Console: "控制台",
+    Customisation: "自定义",
+    Developers: "开发工具",
+    Emotes: "表情",
+    Friends: "好友",
+    Fun: "趣味",
+    Media: "媒体",
+    Notifications: "通知",
+    Organisation: "整理",
+    Privacy: "隐私",
+    Reactions: "回应",
+    Roles: "身份组",
+    Servers: "服务器",
+    Shortcuts: "快捷操作",
+    Utility: "实用工具",
+    Voice: "语音"
+};
+
 export type ReplaceFn = (match: string, ...groups: string[]) => string;
 
 export interface PatchReplacement {

@@ -1,6 +1,6 @@
 # Character Counter
 
-Adds a character counter to the message input box
+在消息输入框中添加字符计数。
 
 ![](https://github.com/user-attachments/assets/57f8c01e-a122-46d2-afda-679edb7a996b)
 

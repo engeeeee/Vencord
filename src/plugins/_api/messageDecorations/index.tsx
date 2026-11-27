@@ -23,7 +23,7 @@ import managedStyle from "./style.css?managed";
 
 export default definePlugin({
     name: "MessageDecorationsAPI",
-    description: "API to add decorations to messages",
+    description: "为消息添加装饰的 API",
     authors: [Devs.TheSun],
 
     managedStyle,

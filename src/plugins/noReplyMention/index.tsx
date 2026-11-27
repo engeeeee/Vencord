@@ -24,36 +24,40 @@ import { ChannelStore, GuildMemberStore } from "@webpack/common";
 
 const settings = definePluginSettings({
     userList: {
+        displayName: "用户列表",
         description:
-            "List of user ids to allow or exempt pings for (separated by commas or spaces)",
+            "允许或排除提及的用户 ID，用逗号或空格分隔",
         type: OptionType.STRING,
         default: "1234567890123445,1234567890123445",
         multiline: true
     },
     roleList: {
+        displayName: "身份组列表",
         description:
-            "List of role ids to allow or exempt pings for (separated by commas or spaces)",
+            "允许或排除提及的身份组 ID，用逗号或空格分隔",
         type: OptionType.STRING,
         default: "1234567890123445,1234567890123445",
         multiline: true
     },
     shouldPingListed: {
-        description: "Behaviour",
+        displayName: "提及规则",
+        description: "选择如何处理列表中的用户和身份组",
         type: OptionType.SELECT,
         options: [
             {
-                label: "Do not ping the listed users / roles",
+                label: "不提及列表中的用户或身份组",
                 value: false,
             },
             {
-                label: "Only ping the listed users / roles",
+                label: "仅提及列表中的用户或身份组",
                 value: true,
                 default: true,
             },
         ],
     },
     inverseShiftReply: {
-        description: "Invert Discord's shift replying behaviour (enable to make shift reply mention user)",
+        displayName: "反转 Shift 回复行为",
+        description: "反转 Discord 按住 Shift 回复时的行为。启用后，按住 Shift 回复会提及用户",
         type: OptionType.BOOLEAN,
         default: false,
     }
@@ -61,7 +65,7 @@ const settings = definePluginSettings({
 
 export default definePlugin({
     name: "NoReplyMention",
-    description: "Disables reply pings by default",
+    description: "默认关闭回复时的提及提醒",
     tags: ["Chat", "Notifications"],
     authors: [Devs.DustyAngel47, Devs.rae, Devs.pylix, Devs.outfoxxed],
     settings,

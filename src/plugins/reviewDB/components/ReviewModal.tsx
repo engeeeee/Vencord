@@ -50,8 +50,8 @@ function ReviewsModal({ modalProps, modalKey, discordId, name, type }: { modalPr
             size="lg"
             title={
                 <Span size="lg" weight="semibold" className={cl("modal-header")}>
-                    {name}'s Reviews
-                    {!!reviewCount && <span> ({reviewCount} Reviews)</span>}
+                    {name}的评价
+                    {!!reviewCount && <span> ({reviewCount} 条评价）</span>}
                 </Span>
             }
             preview={

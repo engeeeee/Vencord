@@ -37,61 +37,72 @@ export const settings = definePluginSettings({
     },
     volume: {
         type: OptionType.SLIDER,
-        description: "Narrator Volume",
+        displayName: "播报音量",
+        description: "播报音量",
         default: 1,
         markers: [0, 0.25, 0.5, 0.75, 1],
         stickToMarkers: false
     },
     rate: {
         type: OptionType.SLIDER,
-        description: "Narrator Speed",
+        displayName: "播报速度",
+        description: "播报速度",
         default: 1,
         markers: [0.1, 0.5, 1, 2, 5, 10],
         stickToMarkers: false
     },
     sayOwnName: {
-        description: "Say own name",
+        displayName: "播报自己的名字",
+        description: "播报自己的名字",
         type: OptionType.BOOLEAN,
         default: false
     },
     latinOnly: {
-        description: "Strip non latin characters from names before saying them",
+        displayName: "仅播报拉丁字符",
+        description: "播报名之前先移除其中的非拉丁字符",
         type: OptionType.BOOLEAN,
         default: false
     },
     joinMessage: {
         type: OptionType.STRING,
-        description: "Join Message",
+        displayName: "加入频道时播报",
+        description: "加入频道时播报的内容",
         default: "{{USER}} joined"
     },
     leaveMessage: {
         type: OptionType.STRING,
-        description: "Leave Message",
+        displayName: "离开频道时播报",
+        description: "离开频道时播报的内容",
         default: "{{USER}} left"
     },
     moveMessage: {
         type: OptionType.STRING,
-        description: "Move Message",
+        displayName: "切换频道时播报",
+        description: "切换频道时播报的内容",
         default: "{{USER}} moved to {{CHANNEL}}"
     },
     muteMessage: {
         type: OptionType.STRING,
-        description: "Mute Message (only self for now)",
+        displayName: "静音时播报",
+        description: "静音时播报的内容（目前仅对自己生效）",
         default: "{{USER}} muted"
     },
     unmuteMessage: {
         type: OptionType.STRING,
-        description: "Unmute Message (only self for now)",
+        displayName: "取消静音时播报",
+        description: "取消静音时播报的内容（目前仅对自己生效）",
         default: "{{USER}} unmuted"
     },
     deafenMessage: {
         type: OptionType.STRING,
-        description: "Deafen Message (only self for now)",
+        displayName: "拒听时播报",
+        description: "拒听时播报的内容（目前仅对自己生效）",
         default: "{{USER}} deafened"
     },
     undeafenMessage: {
         type: OptionType.STRING,
-        description: "Undeafen Message (only self for now)",
+        displayName: "取消拒听时播报",
+        description: "取消拒听时播报的内容（目前仅对自己生效）",
         default: "{{USER}} undeafened"
     }
 });

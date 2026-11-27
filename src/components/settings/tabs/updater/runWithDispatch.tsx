@@ -10,16 +10,16 @@ import { ConfirmModal, openModal, Parser } from "@webpack/common";
 
 function getErrorMessage(e: any) {
     if (!e?.code || !e.cmd)
-        return "An unknown error occurred.\nPlease try again or see the console for more info.";
+        return "发生了未知错误。\n请重试，或在控制台查看详情。";
 
     const { code, path, cmd, stderr } = e;
 
     if (code === "ENOENT")
-        return `Command \`${path}\` not found.\nPlease install it and try again.`;
+        return `未找到命令 \`${path}\`。\n请安装后重试。`;
 
-    const extra = stderr || `Code \`${code}\`. See the console for more info.`;
+    const extra = stderr || `错误代码 \`${code}\`。请在控制台查看详情。`;
 
-    return `An error occurred while running \`${cmd}\`:\n${extra}`;
+    return `执行 \`${cmd}\` 时发生错误：\n${extra}`;
 }
 
 export function runWithDispatch(dispatch: React.Dispatch<React.SetStateAction<boolean>>, action: () => any) {
@@ -36,8 +36,8 @@ export function runWithDispatch(dispatch: React.Dispatch<React.SetStateAction<bo
             openModal(props => (
                 <ConfirmModal
                     {...props}
-                    title="Oops!"
-                    confirmText="OK"
+                    title="出错了"
+                    confirmText="确定"
                     variant="primary"
                 >
                     <ErrorCard>

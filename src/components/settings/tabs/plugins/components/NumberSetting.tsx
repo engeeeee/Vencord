@@ -37,8 +37,8 @@ export function NumberSetting({ setting, pluginSettings, definedSettings, id, on
         const { min, max } = setting;
         if ((min == null || value >= min) && (max == null || value <= max)) return null;
 
-        if (min != null && max != null) return `Value must be between ${min} and ${max}`;
-        return min != null ? `Value must be at least ${min}` : `Value must be at most ${max}`;
+        if (min != null && max != null) return `请输入 ${min} 到 ${max} 之间的数值`;
+        return min != null ? `请输入大于或等于 ${min} 的数值` : `请输入小于或等于 ${max} 的数值`;
     }
 
     function handleChange(newValue: any) {
@@ -62,7 +62,7 @@ export function NumberSetting({ setting, pluginSettings, definedSettings, id, on
             <TextInput
                 type="number"
                 pattern="-?[0-9]+"
-                placeholder={setting.placeholder ?? "Enter a number"}
+                placeholder={setting.placeholder ?? "请输入数字"}
                 value={state}
                 onChange={handleChange}
                 disabled={isSettingDisabled(definedSettings, setting)}

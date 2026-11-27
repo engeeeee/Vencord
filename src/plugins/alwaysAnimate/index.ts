@@ -21,7 +21,7 @@ import definePlugin from "@utils/types";
 
 export default definePlugin({
     name: "AlwaysAnimate",
-    description: "Animates anything that can be animated",
+    description: "播放所有支持的动画",
     tags: ["Appearance", "Fun"],
     authors: [Devs.FieryFlames],
 

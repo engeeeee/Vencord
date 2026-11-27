@@ -13,7 +13,8 @@ const GifHostRegex = /^(.+?\.)?(tenor|giphy|imgur)\.com$/i;
 
 const settings = definePluginSettings({
     showFullUrl: {
-        description: "Show the full URL of the image instead of just the file name. Always enabled for GIFs because they usually have no meaningful file name",
+        displayName: "显示完整链接",
+        description: "显示图片的完整链接。由于 GIF 通常没有便于识别的文件名，因此始终显示完整链接",
         type: OptionType.BOOLEAN,
         default: false,
     },
@@ -22,7 +23,7 @@ const settings = definePluginSettings({
 export default definePlugin({
     name: "ImageFilename",
     authors: [Devs.Ven],
-    description: "Display the file name of images & GIFs as a tooltip when hovering over them",
+    description: "悬停在图片和 GIF 上时显示文件名",
     tags: ["Media", "Utility"],
     settings,
 

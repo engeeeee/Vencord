@@ -27,22 +27,24 @@ export const enum PronounsFormat {
 export const settings = definePluginSettings({
     pronounsFormat: {
         type: OptionType.SELECT,
-        description: "The format for pronouns to appear in chat",
+        displayName: "代词格式",
+        description: "选择聊天中代词的显示格式",
         options: [
             {
-                label: "Lowercase",
+                label: "小写",
                 value: PronounsFormat.Lowercase,
                 default: true
             },
             {
-                label: "Capitalized",
+                label: "首字母大写",
                 value: PronounsFormat.Capitalized
             }
         ]
     },
     showSelf: {
         type: OptionType.BOOLEAN,
-        description: "Enable or disable showing pronouns for yourself",
+        displayName: "显示自己的代词",
+        description: "是否显示自己的代词",
         default: true
     }
 });

@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name            Vencord
-// @description     A Discord client mod - Web version
+// @description     Discord 客户端模组的网页版本
 // @version         %version%
 // @author          Vendicated (https://github.com/Vendicated)
 // @namespace       https://github.com/Vendicated/Vencord

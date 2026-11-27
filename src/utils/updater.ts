@@ -59,7 +59,7 @@ export async function update() {
     if (res) {
         isOutdated = false;
         if (!await Unwrap(VencordNative.updater.applyUpdate()))
-            throw new Error("Failed to apply the update.");
+            throw new Error("无法应用更新。");
     }
 
     return res;
@@ -75,7 +75,7 @@ export async function maybePromptToUpdate(confirmMessage: string, checkForDev = 
         const isOutdated = await checkForUpdates();
         if (isOutdated) {
             const wantsUpdate = confirm(confirmMessage);
-            if (wantsUpdate && isNewer) return alert("Your local copy has more recent commits. Please stash or reset them.");
+            if (wantsUpdate && isNewer) return alert("本地有更新的提交。请先暂存或重置这些提交。");
             if (wantsUpdate) {
                 await update();
                 relaunch();
@@ -83,6 +83,6 @@ export async function maybePromptToUpdate(confirmMessage: string, checkForDev = 
         }
     } catch (err) {
         UpdateLogger.error(err);
-        alert("That also failed :( Try updating or re-installing with the installer!");
+        alert("更新仍然失败。请尝试使用安装器更新或重新安装。");
     }
 }

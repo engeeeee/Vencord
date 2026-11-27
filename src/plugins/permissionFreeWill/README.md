@@ -1,9 +1,9 @@
 # PermissionFreeWill
 
-Removes the client-side restrictions that prevent editing channel permissions, such as permission lockouts ("Pretty sure
-you don't want to do this") and onboarding requirements ("Making this change will make your server incompatible [...]")
+关闭编辑频道权限的客户端限制，包括防止自己失去访问权限的锁定防护，
+以及新成员引导的权限兼容性要求。
 
-## Warning
+## 注意
 
-This plugin will let you create permissions in servers that **WILL** lock you out of channels until an administrator
-can resolve it for you. Please be careful with the overwrites you are making and check carefully.
+此插件允许创建可能使你**无法访问频道**的权限设置，届时需要管理员帮你恢复。
+请谨慎设置权限覆盖，并仔细检查。

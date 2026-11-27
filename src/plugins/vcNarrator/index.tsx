@@ -159,7 +159,7 @@ function playSample(type: string) {
 
 export default definePlugin({
     name: "VcNarrator",
-    description: "Announces when users join, leave, or move voice channels via narrator",
+    description: "通过语音播报用户加入、离开或切换语音频道",
     tags: ["Voice", "Accessibility"],
     authors: [Devs.Ven],
     reporterTestable: ReporterTestable.None,
@@ -240,27 +240,27 @@ export default definePlugin({
 
         let errorComponent: ReactElement<any> | null = null;
         if (!hasVoices) {
-            let error = "No narrator voices found. ";
+            let error = "未找到可用于播报的语音。";
             error += IS_LINUX
                 ? "Install speech-dispatcher or espeak and run Discord with the --enable-speech-dispatcher flag"
                 : "Try installing some in the Narrator settings of your Operating System";
             errorComponent = <ErrorCard>{error}</ErrorCard>;
         } else if (!hasEnglishVoices) {
-            errorComponent = <ErrorCard>You don't have any English voices installed, so the narrator might sound weird</ErrorCard>;
+            errorComponent = <ErrorCard>设备上没有安装英语语音，播报的发音可能不自然</ErrorCard>;
         }
 
         return (
             <section>
                 <Paragraph>
-                    You can customise the spoken messages below. You can disable specific messages by setting them to nothing
+                    可在下方自定义播报内容。将任一项留空即可禁用对应的播报
                 </Paragraph>
                 <Paragraph>
-                    The special placeholders <code>{"{{USER}}"}</code>, <code>{"{{DISPLAY_NAME}}"}</code>, <code>{"{{NICKNAME}}"}</code> and <code>{"{{CHANNEL}}"}</code>{" "}
-                    will be replaced with the user's name (nothing if it's yourself), the user's display name, the user's nickname on current server and the channel's name respectively
+                    占位符 <code>{"{{USER}}"}</code>, <code>{"{{DISPLAY_NAME}}"}</code>, <code>{"{{NICKNAME}}"}</code> 和 <code>{"{{CHANNEL}}"}</code>{" "}
+                    将依次替换为用户名（自己则为空）、显示名称、用户在当前服务器的昵称以及频道名称
                 </Paragraph>
                 {hasEnglishVoices && (
                     <>
-                        <Heading className={classes(Margins.top20, Margins.bottom8)}>Play Example Sounds</Heading>
+                        <Heading className={classes(Margins.top20, Margins.bottom8)}>播放示例语音</Heading>
                         <div
                             style={{
                                 display: "grid",

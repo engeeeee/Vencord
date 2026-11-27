@@ -1,12 +1,12 @@
 # Fix Images Quality
 
-Improves quality of images by loading them at their original resolution
+以原始分辨率加载图片，提升画质。
 
-### The default behaviour is the following
+### 默认行为
 
-- In chat, optimised but full resolution images will be loaded.
-- In the image modal, the original image will be loaded.
+- 聊天中会加载经过优化的全分辨率图片。
+- 图片弹窗中会加载原图。
 
-You can also enable original image in chat via the plugin settings, but this may cause performance issues!
+也可在插件设置中让聊天界面加载原图，但这可能影响性能。
 
-This plugin does not change how others see your images!
+其他人看到的图片效果与原先相同。

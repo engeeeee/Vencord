@@ -65,7 +65,8 @@ interface FindData {
 
 const settings = definePluginSettings({
     notifyOnAutoConnect: {
-        description: "Whether to notify when Dev Companion has automatically connected.",
+        displayName: "自动连接通知",
+        description: "Dev Companion 自动连接时是否发送通知。",
         type: OptionType.BOOLEAN,
         default: true
     }
@@ -98,8 +99,8 @@ function initWs(isManual = false) {
         logger.info("Connected to WebSocket");
 
         (settings.store.notifyOnAutoConnect || isManual) && showNotification({
-            title: "Dev Companion Connected",
-            body: "Connected to WebSocket",
+            title: "Dev Companion 已连接",
+            body: "已连接到 WebSocket",
             noPersist: true
         });
     });
@@ -112,8 +113,8 @@ function initWs(isManual = false) {
         logger.error("Dev Companion Error:", e);
 
         showNotification({
-            title: "Dev Companion Error",
-            body: (e as ErrorEvent).message || "No Error Message",
+            title: "Dev Companion 出错",
+            body: (e as ErrorEvent).message || "没有可用的错误信息",
             color: "var(--status-danger, red)",
             noPersist: true,
         });
@@ -125,8 +126,8 @@ function initWs(isManual = false) {
         logger.info("Dev Companion Disconnected:", e.code, e.reason);
 
         showNotification({
-            title: "Dev Companion Disconnected",
-            body: e.reason || "No Reason provided",
+            title: "Dev Companion 已断开",
+            body: e.reason || "未提供原因",
             color: "var(--status-danger, red)",
             noPersist: true,
         });
@@ -221,7 +222,7 @@ function initWs(isManual = false) {
 
 export default definePlugin({
     name: "DevCompanion",
-    description: "Dev Companion Plugin",
+    description: "Dev Companion 开发辅助插件",
     tags: ["Developers", "Utility"],
     authors: [Devs.Ven],
     reporterTestable: ReporterTestable.None,

@@ -21,7 +21,7 @@ import definePlugin from "@utils/types";
 
 export default definePlugin({
     name: "F8Break",
-    description: "Pause the client when you press F8 with DevTools (+ breakpoints) open.",
+    description: "打开开发者工具并设置断点后，按 F8 暂停客户端。",
     tags: ["Developers", "Shortcuts"],
     authors: [Devs.lewisakura],
 

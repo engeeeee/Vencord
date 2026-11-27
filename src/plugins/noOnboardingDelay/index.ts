@@ -21,7 +21,7 @@ import definePlugin from "@utils/types";
 
 export default definePlugin({
     name: "NoOnboardingDelay",
-    description: "Skips the slow and annoying onboarding delay",
+    description: "跳过新成员引导时的等待",
     tags: ["Utility", "Servers"],
     authors: [Devs.nekohaxx],
     patches: [

@@ -23,19 +23,22 @@ const Classes = findCssClassesLazy("animating", "baseLayer", "bg", "layer", "lay
 
 const settings = definePluginSettings({
     disableFade: {
-        description: "Disable the crossfade animation",
+        displayName: "禁用淡入淡出",
+        description: "关闭交叉淡入淡出动画",
         type: OptionType.BOOLEAN,
         default: true,
         restartNeeded: true
     },
     organizeMenu: {
-        description: "Organizes the settings cog context menu into categories",
+        displayName: "为菜单分类",
+        description: "将设置齿轮的右键菜单按类别整理",
         type: OptionType.BOOLEAN,
         default: true,
         restartNeeded: true
     },
     eagerLoad: {
-        description: "Removes the loading delay when opening the menu for the first time",
+        displayName: "提前加载",
+        description: "消除首次打开菜单时的加载延迟",
         type: OptionType.BOOLEAN,
         default: true,
         restartNeeded: true
@@ -77,7 +80,7 @@ function Layer({ mode, baseLayer = false, ...props }: LayerProps) {
 
 export default definePlugin({
     name: "BetterSettings",
-    description: "Enhances your settings-menu-opening experience",
+    description: "改善设置菜单的打开体验",
     authors: [Devs.Kyuuhachi],
     tags: ["Appearance", "Customisation", "Organisation"],
     settings,

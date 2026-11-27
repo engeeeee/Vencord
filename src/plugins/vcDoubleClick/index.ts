@@ -30,7 +30,7 @@ const timers = {} as Record<string, {
 
 export default definePlugin({
     name: "VoiceChatDoubleClick",
-    description: "Join voice chats via double click instead of single click",
+    description: "双击加入语音频道",
     tags: ["Voice"],
     authors: [Devs.Ven, Devs.D3SOX],
     patches: [

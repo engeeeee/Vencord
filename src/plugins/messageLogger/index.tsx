@@ -57,66 +57,77 @@ const MessageClasses = findCssClassesLazy("edited", "communicationDisabled", "is
 const settings = definePluginSettings({
     deleteStyle: {
         type: OptionType.SELECT,
-        description: "The style of deleted messages",
+        displayName: "删除样式",
+        description: "已删除消息的显示样式",
         default: "text",
         options: [
-            { label: "Red text", value: "text", default: true },
-            { label: "Red overlay", value: "overlay" }
+            { label: "红色文字", value: "text", default: true },
+            { label: "红色遮罩", value: "overlay" }
         ],
         onChange: () => addDeleteStyle()
     },
     logDeletes: {
         type: OptionType.BOOLEAN,
-        description: "Whether to log deleted messages",
+        displayName: "记录删除",
+        description: "是否记录已删除的消息",
         default: true,
     },
     collapseDeleted: {
         type: OptionType.BOOLEAN,
-        description: "Whether to collapse deleted messages, similar to blocked messages",
+        displayName: "折叠已删除的消息",
+        description: "是否按照折叠已屏蔽消息的方式折叠已删除的消息",
         default: false,
         restartNeeded: true,
     },
     logEdits: {
         type: OptionType.BOOLEAN,
-        description: "Whether to log edited messages",
+        displayName: "记录编辑",
+        description: "是否记录已编辑的消息",
         default: true,
     },
     logDeletedAttachments: {
         type: OptionType.BOOLEAN,
-        description: "Whether to log deleted attachments",
+        displayName: "记录删除的附件",
+        description: "是否记录已删除的附件",
         default: true,
         restartNeeded: true,
     },
     inlineEdits: {
         type: OptionType.BOOLEAN,
-        description: "Whether to display edit history as part of message content",
+        displayName: "在消息中显示编辑记录",
+        description: "是否将编辑记录显示在消息正文中",
         default: true
     },
     ignoreBots: {
         type: OptionType.BOOLEAN,
-        description: "Whether to ignore messages by bots",
+        displayName: "忽略机器人",
+        description: "是否忽略由机器人发送的消息",
         default: true
     },
     ignoreSelf: {
         type: OptionType.BOOLEAN,
-        description: "Whether to ignore messages by yourself",
+        displayName: "忽略自己的消息",
+        description: "是否忽略自己发送的消息",
         default: false
     },
     ignoreUsers: {
         type: OptionType.STRING,
-        description: "Comma-separated list of user IDs to ignore",
+        displayName: "忽略的用户",
+        description: "以逗号分隔要忽略的用户 ID",
         default: "",
         multiline: true
     },
     ignoreChannels: {
         type: OptionType.STRING,
-        description: "Comma-separated list of channel IDs to ignore",
+        displayName: "忽略的频道",
+        description: "以逗号分隔要忽略的频道 ID",
         default: "",
         multiline: true
     },
     ignoreGuilds: {
         type: OptionType.STRING,
-        description: "Comma-separated list of guild IDs to ignore",
+        displayName: "忽略的服务器",
+        description: "以逗号分隔要忽略的服务器 ID",
         default: "",
         multiline: true
     },
@@ -204,7 +215,7 @@ const patchMessageContextMenu: NavContextMenuPatchCallback = (children, { messag
             <Menu.MenuItem
                 id={TOGGLE_DELETE_STYLE_ID}
                 key={TOGGLE_DELETE_STYLE_ID}
-                label="Toggle Deleted Highlight"
+                label="切换删除高亮"
                 leadingAccessory={{ type: "icon", icon: EyeIcon }}
                 action={() => domElement.classList.toggle("messagelogger-deleted")}
             />
@@ -215,7 +226,7 @@ const patchMessageContextMenu: NavContextMenuPatchCallback = (children, { messag
         <Menu.MenuItem
             id={REMOVE_HISTORY_ID}
             key={REMOVE_HISTORY_ID}
-            label="Clear Message History"
+            label="清除消息历史"
             leadingAccessory={{ type: "icon", icon: HistoryIcon }}
             color="danger"
             action={() => {
@@ -233,7 +244,7 @@ const patchChannelContextMenu: NavContextMenuPatchCallback = (children, { channe
     group.push(
         <Menu.MenuItem
             id="vc-ml-clear-channel"
-            label="Clear Message Log"
+            label="清除消息记录"
             color="danger"
             action={() => {
                 messages.forEach(msg => {
@@ -258,7 +269,7 @@ export function parseEditContent(content: string, message: Message) {
 
 export default definePlugin({
     name: "MessageLogger",
-    description: "Temporarily logs deleted and edited messages.",
+    description: "临时记录已删除和已编辑的消息。",
     tags: ["Chat", "Utility"],
     authors: [Devs.rushii, Devs.Ven, Devs.AutumnVN, Devs.Nickyux, Devs.Kyuuhachi, Devs.sadan, Devs.f3tch],
     dependencies: ["MessageUpdaterAPI"],
@@ -284,7 +295,7 @@ export default definePlugin({
                 return null;
 
             return {
-                label: "Clear history",
+                label: "清除历史",
                 icon: HistoryIcon,
                 onClick: () => {
                     const latest = MessageStore.getMessage(message.channel_id, message.id) as MLMessage | undefined;
@@ -437,20 +448,20 @@ export default definePlugin({
             6,
             "count",
             {
-                "=0": ["No deleted messages"],
+                "=0": ["没有已删除的消息"],
                 one: [
                     [
                         1,
                         "count"
                     ],
-                    " deleted message"
+                    "条已删除的消息"
                 ],
                 other: [
                     [
                         1,
                         "count"
                     ],
-                    " deleted messages"
+                    "条已删除的消息"
                 ]
             },
             0,

@@ -26,13 +26,13 @@ import StartupTimingPage from "./StartupTimingPage";
 
 export default definePlugin({
     name: "StartupTimings",
-    description: "Adds Startup Timings to the Settings menu",
+    description: "在设置菜单中添加启动耗时页面",
     tags: ["Developers"],
     authors: [Devs.Megu],
     start() {
         SettingsPlugin.customEntries.push({
             key: "vencord_startup_timings",
-            title: "Startup Timings",
+            title: "启动耗时",
             Component: StartupTimingPage,
             Icon: ClockIcon
         });

@@ -1,3 +1,3 @@
 # StickerPaste
 
-Makes picking a sticker in the sticker picker insert it into the chatbox instead of instantly sending.
+从贴纸选择器选择贴纸后，会将它插入聊天输入框，稍后可手动发送。

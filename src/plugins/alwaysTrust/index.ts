@@ -24,20 +24,22 @@ const settings = definePluginSettings({
     domain: {
         type: OptionType.BOOLEAN,
         default: true,
-        description: "Remove the untrusted domain popup when opening links",
+        displayName: "不受信任的域名",
+        description: "打开链接时不显示不受信任的域名提示",
         restartNeeded: true
     },
     file: {
         type: OptionType.BOOLEAN,
         default: true,
-        description: "Remove the 'Potentially Dangerous Download' popup when opening links",
+        displayName: "可疑文件",
+        description: "打开链接时不显示「可能存在危险的下载」提示",
         restartNeeded: true
     }
 });
 
 export default definePlugin({
     name: "AlwaysTrust",
-    description: "Removes the annoying untrusted domain and suspicious file popup",
+    description: "移除不受信任的域名和可疑文件提示",
     tags: ["Utility"],
     authors: [Devs.zt, Devs.Trwy],
     patches: [

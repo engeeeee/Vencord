@@ -21,7 +21,7 @@ import definePlugin from "@utils/types";
 
 export default definePlugin({
     name: "DisableCallIdle",
-    description: "Disables automatically getting kicked from a DM voice call after 3 minutes and being moved to an AFK voice channel.",
+    description: "私信语音通话中闲置 3 分钟后不再自动被移出，也不会自动被移动到闲置语音频道。",
     tags: ["Voice", "Utility"],
     authors: [Devs.Nuckyz],
     patches: [

@@ -46,7 +46,7 @@ export async function onRelationshipRemove({ relationship: { type, id } }: Relat
         case RelationshipType.FRIEND:
             if (settings.store.friends)
                 notify(
-                    `${getUniqueUsername(user)} removed you as a friend.`,
+                    `${getUniqueUsername(user)} 将你从好友列表中移除。`,
                     user.getAvatarURL(undefined, undefined, false),
                     () => openUserProfile(user.id)
                 );
@@ -54,7 +54,7 @@ export async function onRelationshipRemove({ relationship: { type, id } }: Relat
         case RelationshipType.INCOMING_REQUEST:
             if (settings.store.friendRequestCancels)
                 notify(
-                    `A friend request from ${getUniqueUsername(user)} has been removed.`,
+                    `${getUniqueUsername(user)} 发来的好友请求已被撤回。`,
                     user.getAvatarURL(undefined, undefined, false),
                     () => openUserProfile(user.id)
                 );
@@ -75,7 +75,7 @@ export function onGuildDelete({ guild: { id, unavailable } }: GuildDelete) {
     const guild = getGuild(id);
     if (guild) {
         deleteGuild(id);
-        notify(`You were removed from the server ${guild.name}.`, guild.iconURL);
+        notify(`你已被移出服务器 ${guild.name}。`, guild.iconURL);
     }
 }
 
@@ -92,6 +92,6 @@ export function onChannelDelete({ channel: { id, type } }: ChannelDelete) {
     const group = getGroup(id);
     if (group) {
         deleteGroup(id);
-        notify(`You were removed from the group ${group.name}.`, group.iconURL);
+        notify(`你已被移出群聊 ${group.name}。`, group.iconURL);
     }
 }

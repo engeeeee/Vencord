@@ -20,26 +20,27 @@ export const settings = definePluginSettings({
         type: OptionType.COMPONENT,
         component({ closePluginSettings }) {
             if (!DecorPlugin.started) return <Paragraph>
-                Enable Decor and restart your client to change your avatar decoration.
+                启用 Decor 并重启客户端后即可更改头像装饰。
             </Paragraph>;
 
             return <div>
                 <DecorSection hideTitle hideDivider noMargin />
                 <Paragraph className={classes(Margins.top8, Margins.bottom8)}>
-                    You can also access Decor decorations from the <TextButton
+                    你也可以在 <TextButton
                         variant="link"
                         onClick={async () => {
                             closePluginSettings();
                             SettingsRouter.openUserSettings("profile_panel");
                         }}
-                    >Profiles</TextButton> page.
+                    >个人资料</TextButton> 页面使用 Decor 装饰。
                 </Paragraph>
             </div>;
         }
     },
     agreedToGuidelines: {
         type: OptionType.BOOLEAN,
-        description: "Agreed to guidelines",
+        displayName: "已同意准则",
+        description: "是否已同意准则",
         hidden: true,
         default: false
     }

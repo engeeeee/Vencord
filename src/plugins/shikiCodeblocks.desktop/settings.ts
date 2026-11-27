@@ -33,7 +33,8 @@ export type ShikiSettings = typeof settings.store;
 export const settings = definePluginSettings({
     theme: {
         type: OptionType.SELECT,
-        description: "Default themes",
+        displayName: "主题",
+        description: "内置主题",
         options: themeNames.map(themeName => ({
             label: wordsToTitle(wordsFromPascal(themeName)),
             value: themes[themeName],
@@ -43,7 +44,8 @@ export const settings = definePluginSettings({
     },
     customTheme: {
         type: OptionType.STRING,
-        description: "A link to a custom vscode theme",
+        displayName: "自定义主题",
+        description: "自定义 VS Code 主题的链接",
         placeholder: themes.MaterialCandy,
         onChange: value => {
             shiki.setTheme(value || settings.store.theme);
@@ -51,43 +53,44 @@ export const settings = definePluginSettings({
     },
     tryDiscordHighlighter: {
         type: OptionType.SELECT,
-        displayName: "Try Discord's highlighter",
-        description: "Use the more lightweight default Discord highlighter and theme.",
+        displayName: "尝试使用 Discord 语法高亮",
+        description: "使用更轻量的 Discord 默认语法高亮和主题。",
         options: [
             {
-                label: "Never",
+                label: "从不",
                 value: HighlighterSetting.Never,
             },
             {
-                label: "Prefer Shiki instead of Discord's highlighter",
+                label: "优先使用 Shiki",
                 value: HighlighterSetting.Secondary,
                 default: true,
             },
             {
-                label: "Prefer Discord's highlighter instead of Shiki",
+                label: "优先使用 Discord 语法高亮",
                 value: HighlighterSetting.Primary,
             },
             {
-                label: "Always",
+                label: "始终",
                 value: HighlighterSetting.Always,
             },
         ],
     },
     useDevIcon: {
         type: OptionType.SELECT,
-        description: "How to show language icons on codeblocks",
+        displayName: "语言图标",
+        description: "代码块中编程语言图标的显示方式",
         options: [
             {
-                label: "Disabled",
+                label: "禁用",
                 value: DeviconSetting.Disabled,
             },
             {
-                label: "Colorless",
+                label: "单色",
                 value: DeviconSetting.Greyscale,
                 default: true,
             },
             {
-                label: "Colored",
+                label: "彩色",
                 value: DeviconSetting.Color,
             },
         ],
@@ -98,7 +101,8 @@ export const settings = definePluginSettings({
     },
     bgOpacity: {
         type: OptionType.SLIDER,
-        description: "Background opacity",
+        displayName: "背景不透明度",
+        description: "设置背景不透明度",
         markers: [0, 20, 40, 60, 80, 100],
         default: 100,
         stickToMarkers: false,
@@ -114,9 +118,9 @@ export const settings = definePluginSettings({
         isValid(value) {
             if (!value) return true;
             const url = parseUrl(value);
-            if (!url) return "Must be a valid URL";
+            if (!url) return "必须是有效的链接";
 
-            if (!url.pathname.endsWith(".json")) return "Must be a json file";
+            if (!url.pathname.endsWith(".json")) return "必须是 JSON 文件";
 
             return true;
         },

@@ -75,7 +75,8 @@ function RoleMembersIcon() {
 const settings = definePluginSettings({
     roleIconFileFormat: {
         type: OptionType.SELECT,
-        description: "File format to use when viewing role icons",
+        displayName: "身份组图标格式",
+        description: "查看身份组图标时使用的文件格式",
         options: [
             {
                 label: "png",
@@ -103,7 +104,7 @@ export function buildExtraRoleContextMenuItems(role: Role, guild: Guild, popoutR
             <Menu.MenuItem
                 key="vc-edit-role"
                 id="vc-edit-role"
-                label="Edit Role"
+                label="编辑身份组"
                 action={async () => {
                     await GuildSettingsActions.open(guild.id, "ROLES");
                     GuildSettingsActions.selectRole(role.id);
@@ -116,7 +117,7 @@ export function buildExtraRoleContextMenuItems(role: Role, guild: Guild, popoutR
             <Menu.MenuItem
                 key="vc-copy-role-color"
                 id="vc-copy-role-color"
-                label="Copy Role Color"
+                label="复制身份组颜色"
                 action={() => copyToClipboard(role.colorString!)}
                 icon={AppearanceIcon}
                 leadingAccessory={{ type: "icon", icon: AppearanceIcon }}
@@ -129,7 +130,7 @@ export function buildExtraRoleContextMenuItems(role: Role, guild: Guild, popoutR
             <Menu.MenuItem
                 key="vc-view-role-icon"
                 id="vc-view-role-icon"
-                label="View Role Icon"
+                label="查看身份组图标"
                 action={() => {
                     openImageModal({
                         url: `${location.protocol}//${window.GLOBAL_ENV.CDN_HOST}/role-icons/${role.id}/${role.icon}.${settings.store.roleIconFileFormat}`,
@@ -145,7 +146,7 @@ export function buildExtraRoleContextMenuItems(role: Role, guild: Guild, popoutR
             <Menu.MenuItem
                 key="vc-view-role-members"
                 id="vc-view-role-members"
-                label="View Role Members"
+                label="查看身份组成员"
                 render={() => (
                     <Popout
                         position="right"
@@ -163,7 +164,7 @@ export function buildExtraRoleContextMenuItems(role: Role, guild: Guild, popoutR
                                 role="menuitem"
                                 {...popoutProps}
                             >
-                                <div className={MenuItemClasses.label}>View Role Members</div>
+                                <div className={MenuItemClasses.label}>查看身份组成员</div>
                                 {/* FIXME: update to new icon style */}
                                 <div className={MenuItemClasses.iconContainer}>
                                     <RoleMembersIcon />
@@ -194,7 +195,7 @@ export function openRoleContextMenu(event: React.MouseEvent<HTMLElement>, { guil
             <Menu.Menu
                 navId="vc-better-role-context-member-list"
                 onClose={ContextMenuApi.closeContextMenu}
-                aria-label="Role Actions"
+                aria-label="身份组操作"
             >
                 {before}
                 {after}
@@ -213,7 +214,7 @@ export function openRoleContextMenu(event: React.MouseEvent<HTMLElement>, { guil
 
 export default definePlugin({
     name: "BetterRoleContext",
-    description: "Adds options to copy role color / edit role / view role icon when right clicking roles in the user profile or in the member list",
+    description: "右键点击用户资料或成员列表中的身份组时，可复制颜色、编辑身份组或查看图标",
     tags: ["Roles", "Appearance"],
     authors: [Devs.Ven, Devs.goodbee, Devs.nightmaresan],
     dependencies: ["UserSettingsAPI"],

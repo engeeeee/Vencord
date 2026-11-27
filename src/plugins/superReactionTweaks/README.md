@@ -1,11 +1,11 @@
 # Super Reaction Tweaks
 
-This plugin applies configurable various tweaks to super reactions.
+为超级回应提供可自定义的调整选项。
 
-![Screenshot](https://user-images.githubusercontent.com/22851444/281598795-58f07116-9f95-4f64-940b-23a5499f2302.png)
+![截图](https://user-images.githubusercontent.com/22851444/281598795-58f07116-9f95-4f64-940b-23a5499f2302.png)
 
-## Features:
+## 功能
 
-**Super React By Default** -  The reaction picker will default to super reactions instead of normal reactions.
+**默认使用超级回应**：回应选择器默认选择超级回应。
 
-**Super Reaction Play Limit** - Allows you to decide how many super reaction animations can play at once, including removing the limit entirely.
+**超级回应播放上限**：可设置能同时播放的超级回应动画数量，也可取消上限。

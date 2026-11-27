@@ -22,13 +22,15 @@ import definePlugin, { OptionType } from "@utils/types";
 
 const settings = definePluginSettings({
     noSpotifyAutoPause: {
-        description: "Disable Spotify auto-pause",
+        displayName: "关闭 Spotify 自动暂停",
+        description: "禁用 Spotify 的自动暂停",
         type: OptionType.BOOLEAN,
         default: true,
         restartNeeded: true
     },
     keepSpotifyActivityOnIdle: {
-        description: "Keep Spotify activity playing when idling",
+        displayName: "闲置时继续显示 Spotify 活动",
+        description: "闲置时继续显示 Spotify 收听活动",
         type: OptionType.BOOLEAN,
         default: false,
         restartNeeded: true
@@ -37,7 +39,7 @@ const settings = definePluginSettings({
 
 export default definePlugin({
     name: "SpotifyCrack",
-    description: "Free listen along, no auto-pausing in voice chat, and allows activity to continue playing when idling",
+    description: "可一起听歌，在语音聊天中不会自动暂停，闲置时仍可继续显示活动",
     tags: ["Media", "Utility", "Activity"],
     authors: [Devs.Cyn, Devs.Nuckyz],
     settings,

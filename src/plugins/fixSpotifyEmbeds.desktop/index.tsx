@@ -11,7 +11,8 @@ import definePlugin, { makeRange, OptionType } from "@utils/types";
 const settings = definePluginSettings({
     volume: {
         type: OptionType.SLIDER,
-        description: "The volume % to set for spotify embeds. Anything above 10% is veeeery loud",
+        displayName: "音量",
+        description: "Spotify 嵌入播放器的音量百分比。超过 10% 就会很响",
         markers: makeRange(0, 100, 10),
         stickToMarkers: false,
         default: 10
@@ -21,7 +22,7 @@ const settings = definePluginSettings({
 // The entire code of this plugin can be found in ipcPlugins
 export default definePlugin({
     name: "FixSpotifyEmbeds",
-    description: "Fixes spotify embeds being incredibly loud by letting you customise the volume",
+    description: "允许自行调整 Spotify 嵌入播放器的音量，避免声音过大",
     authors: [Devs.Ven],
     tags: ["Media", "Customisation"],
     settings,

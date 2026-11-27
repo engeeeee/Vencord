@@ -19,29 +19,29 @@ export function WindowsMaterialSettings() {
 
     return (
         <ErrorBoundary noop>
-            <Heading className={Margins.bottom8}>Background Material</Heading>
+            <Heading className={Margins.bottom8}>背景材质</Heading>
             <Paragraph className={Margins.bottom8}>
-                Windows transparent background effects. You need a theme that supports transparency or this will do nothing. A restart is required after changing this setting.
+                Windows 透明背景效果。此选项需要支持透明效果的主题。更改后重启生效。
             </Paragraph>
 
             <Select
-                placeholder="None"
+                placeholder="无"
                 options={[
                     {
-                        label: "None",
+                        label: "无",
                         value: "none",
                         default: true
                     },
                     {
-                        label: "Mica (incorporates system theme + desktop wallpaper to paint the background)",
+                        label: "云母（融合系统主题与桌面壁纸生成背景）",
                         value: "mica"
                     },
                     {
-                        label: "Tabbed (variant of Mica with stronger background tinting)",
+                        label: "选项卡云母（着色更明显的云母材质）",
                         value: "tabbed"
                     },
                     {
-                        label: "Acrylic (blurs the window behind Vesktop for a translucent background)",
+                        label: "亚克力（模糊 Vesktop 窗口后方的内容，呈现半透明效果）",
                         value: "acrylic"
                     }
                 ]}

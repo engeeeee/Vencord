@@ -23,32 +23,37 @@ import definePlugin, { OptionType } from "@utils/types";
 import presetQuotesText from "file://quotes.txt";
 
 const presetQuotes = presetQuotesText.split("\n").map(quote => /^\s*[^#\s]/.test(quote) && quote.trim()).filter(Boolean) as string[];
-const noQuotesQuote = "Did you really disable all loading quotes? What a buffoon you are...";
+const noQuotesQuote = "你真的关闭了所有加载语录？真有你的……";
 
 const settings = definePluginSettings({
     replaceEvents: {
-        description: "Should this plugin also apply during events with special event themed quotes? (e.g. Halloween)",
+        displayName: "替换活动语录",
+        description: "在万圣节等有专属语录的活动期间，是否仍应用此插件？",
         type: OptionType.BOOLEAN,
         default: true
     },
     enablePluginPresetQuotes: {
-        description: "Enable the quotes preset by this plugin",
+        displayName: "启用插件预设语录",
+        description: "显示此插件内置的语录",
         type: OptionType.BOOLEAN,
         default: true
     },
     enableDiscordPresetQuotes: {
-        description: "Enable Discord's preset quotes (including event quotes, during events)",
+        displayName: "启用 Discord 预设语录",
+        description: "显示 Discord 的预设语录，包括活动期间的专属语录",
         type: OptionType.BOOLEAN,
         default: false
     },
     additionalQuotes: {
-        description: "Additional custom quotes to possibly appear, separated by the below delimiter",
+        displayName: "附加语录",
+        description: "可显示的其他自定义语录，按下方的分隔符分隔",
         type: OptionType.STRING,
         default: "",
         multiline: true
     },
     additionalQuotesDelimiter: {
-        description: "Delimiter for additional quotes",
+        displayName: "附加语录分隔符",
+        description: "用于分隔多条附加语录的符号",
         type: OptionType.STRING,
         default: "|",
     },
@@ -56,7 +61,7 @@ const settings = definePluginSettings({
 
 export default definePlugin({
     name: "LoadingQuotes",
-    description: "Replace Discords loading quotes",
+    description: "替换 Discord 加载时显示的语录",
     tags: ["Appearance", "Fun", "Customisation"],
     authors: [Devs.Ven, Devs.KraXen72, Devs.UlyssesZhan],
 
